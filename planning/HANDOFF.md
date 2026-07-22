@@ -4,26 +4,26 @@
 
 1. `planning/CURRENT_TASK.yaml`
 2. `planning/PROJECT_STATUS.md`
-3. `docs/ARCHITECTURE.md`
-4. Only the references named by the Current Task
+3. `docs/STATE_CONTRACTS.md`
+4. `docs/PROJECT_OPERATING_RULES.md`
 
 ## What happened
 
-P1-001 created one canonical project operating contract and concise root entry files for Codex and Claude Code. The contract defines startup order, the Current Task gate, one-task scope, write and approval boundaries, validation/DoD, state and memory handling, one-completed-task/one-commit Git policy, and the end-of-session report. Current official project-guidance and Skill discovery paths were reverified and recorded. No business Skill, component, hook, validator, email, API integration, or production action was created.
+P1-002 defined project state contracts for Current Task, Backlog synchronization, Handoff, Session Log, and append-only Decision Log. It added JSON Schemas for Current Task and Decision Records, conforming examples for all four artifacts, the first operational decision record, and reconciled stale P1-001/P1-002 Backlog state. No validator, hook, Skill, campaign artifact, or email code was implemented.
 
 ## Key decisions
 
-- `docs/PROJECT_OPERATING_RULES.md` is the canonical detailed rule source.
-- `AGENTS.md` and `CLAUDE.md` are short entry points with matching operational duties and one platform-specific discovery note each.
-- Every completed atomic task receives one dedicated Git completion commit after validation and state updates; pushing remains opt-in.
-- Completed tasks stop. A recommended next task is not authorized until Current Task is explicitly changed.
+- `DEC-0001`: use YAML for authorized Current Task state, Markdown for human handoff/session records, and JSONL for append-only operational decisions.
+- Current Task authorizes execution scope; Backlog authorizes dependencies and portfolio state.
+- Completed Current Task remains in place until the user explicitly authorizes its replacement.
+- Project Decision Log and architecture ADRs are complementary, not duplicates.
 
 ## Next task
 
-Recommended only: P1-002, define Current Task, Handoff, Session Log, and Decision Log schemas and examples. It is not authorized yet. Do not start it until `planning/CURRENT_TASK.yaml` is explicitly replaced or updated for P1-002.
+Recommended only: P1-003, create the canonical Skill template and reference-provenance contract. It is not authorized. Do not start it until the user explicitly continues and Current Task is replaced for P1-003.
 
 ## Risks to carry forward
 
-- Guidance and Skill discovery paths are version-sensitive and must be reverified before adapter implementation.
-- Rules in Markdown guide agent behavior but do not deterministically block tools; enforcement hooks are later scoped work.
-- The Backlog still lists P1-001 as ready because `planning/BACKLOG.yaml` was outside P1-001's allowed paths. P1-002 should reconcile task-state schemas and backlog synchronization.
+- Verified risk: schemas parse as JSON, but no JSON Schema/YAML validation dependency is installed; full runtime validation belongs to P1-004.
+- Verified risk: Markdown contracts remain behavioral until deterministic validators and hooks exist.
+- Hypothesis: the P1-004 validator may need explicit configuration to enforce JSON Schema `date-time` formats.

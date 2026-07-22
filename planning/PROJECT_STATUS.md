@@ -1,25 +1,26 @@
 # Project Status
 
 - Overall phase: Phase 1 in progress.
-- Completed tasks: P0-001 research and architecture baseline; P1-001 cross-platform project operating contract.
-- Current task: P1-001 completed. No next task is authorized yet.
+- Completed tasks: P0-001 research and architecture baseline; P1-001 cross-platform project operating contract; P1-002 state and session contracts.
+- Current task: P1-002 completed. No next task is authorized.
 - Architecture: thin orchestrator + bounded canonical Skills + typed artifacts + human gates.
 - Engineering framework: provisional MJML-first evaluation; no final selection.
 - Operating contract: canonical shared rules plus Codex and Claude Code entry files.
-- Git: initialized on `main`; Phase 0 has a rollback baseline and P1-001 receives its own completion commit.
+- State contract: Current Task YAML, human-readable Markdown Handoff and Session Log, append-only JSONL Decision Log.
+- Git: initialized on `main`; every completed atomic task has one dedicated rollback commit.
 - Formal business Skills: none.
 - Production integrations or credentials: none.
 - Campaigns and memory entries: none.
 
 ## Blocking issues
 
-None for P1-001.
+None for P1-002.
 
 ## Validation state
 
-- P1-001 path existence, adapter parity, duplication, and scope checks passed locally.
-- Official Codex and Claude Code project-guidance and Skill discovery paths were reverified on 2026-07-22 and recorded in `docs/PROJECT_OPERATING_RULES.md`.
-- No platform runtime smoke test was required because P1-001 creates guidance files only and no Skill, hook, or adapter implementation.
+- Both JSON Schemas and all JSONL records parse as JSON.
+- Schema root policies, required-field examples, Markdown headings/labels, active-task synchronization, path scope, and diff hygiene passed locally.
+- No validator library was installed; deterministic validator implementation remains P1-004.
 
 ## Open hypotheses
 
@@ -27,3 +28,4 @@ None for P1-001.
 - Merged Brief/strategy Skill trigger quality.
 - Cross-platform adapter generation without drift.
 - Reliable visual anti-template rubric calibration.
+- The P1-004 validator must explicitly enable JSON Schema `date-time` format assertions; support varies by validator.

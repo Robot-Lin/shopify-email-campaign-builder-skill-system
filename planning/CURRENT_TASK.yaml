@@ -1,44 +1,56 @@
-id: P1-001
-title: Define cross-platform project operating contract
+schema_version: 0.1.0
+id: P1-002
+title: Define state and session contracts
 phase: 1
-goal: Create one concise shared operating-rules source and minimal AGENTS.md and CLAUDE.md adapters so a new session reads the same task, scope, approval, validation, and handoff rules on both platforms.
+goal: Define authoritative formats, lifecycle rules, and examples for Current Task, Handoff, Session Log, and project Decision Log so project state remains consistent across sessions and platforms.
 in_scope:
-  - shared stable project rules
-  - startup read order
-  - one-atomic-task enforcement
-  - write and approval boundaries
-  - validation and handoff update rules
-  - minimal AGENTS.md and CLAUDE.md routing
+  - task lifecycle and state authority rules
+  - Current Task JSON Schema and YAML example
+  - Decision Record JSON Schema and JSONL example
+  - required Markdown contracts and examples for Handoff and Session Log
+  - backlog, status, handoff, and session synchronization rules
 out_of_scope:
-  - formal business Skills
-  - hooks or validators
-  - platform installation scripts
-  - campaign artifacts or email code
+  - validator implementation
+  - hooks or automation
+  - canonical Skill template
+  - business Skills or campaign artifacts
 inputs:
-  - docs/ARCHITECTURE.md
-  - docs/FILE_STRUCTURE.md
-  - planning/ROADMAP.md
-  - planning/HANDOFF.md
-expected_outputs:
   - docs/PROJECT_OPERATING_RULES.md
-  - AGENTS.md
-  - CLAUDE.md
-acceptance_criteria:
-  - one canonical detailed rules source exists
-  - AGENTS.md and CLAUDE.md are concise and do not duplicate domain knowledge
-  - both adapters specify identical startup files, task boundary, approval rules, validation, and handoff duties
-  - current official platform path/config documentation is reverified and recorded
-  - no business Skill or hook is implemented
-allowed_paths:
-  - docs/PROJECT_OPERATING_RULES.md
-  - AGENTS.md
-  - CLAUDE.md
+  - docs/DATA_CONTRACTS.md
   - planning/CURRENT_TASK.yaml
+  - planning/BACKLOG.yaml
   - planning/PROJECT_STATUS.md
   - planning/HANDOFF.md
+expected_outputs:
+  - docs/STATE_CONTRACTS.md
+  - schemas/current-task.schema.json
+  - schemas/decision-record.schema.json
+  - fixtures/state-contracts/
+  - planning/DECISION_LOG.jsonl
+acceptance_criteria:
+  - authority and synchronization rules are unambiguous
+  - Current Task and Decision Record schemas are valid JSON
+  - examples contain every required field or heading
+  - task transitions preserve exactly one active task
+  - actual project state is synchronized at completion
+allowed_paths:
+  - docs/STATE_CONTRACTS.md
+  - schemas/current-task.schema.json
+  - schemas/decision-record.schema.json
+  - fixtures/state-contracts/
+  - planning/CURRENT_TASK.yaml
+  - planning/BACKLOG.yaml
+  - planning/PROJECT_STATUS.md
+  - planning/HANDOFF.md
+  - planning/DECISION_LOG.jsonl
   - sessions/
 required_validation:
-  - link/path existence check
-  - duplication review between shared and adapter files
-  - manual cross-platform rule parity checklist
+  - JSON parse and schema structure check
+  - example required-field and required-heading check
+  - state synchronization check
+  - changed-files scope check
+authorized_by: user
+authorized_at: "2026-07-23T00:36:33+08:00"
+started_at: "2026-07-23T00:36:33+08:00"
+completed_at: "2026-07-23T00:39:00+08:00"
 status: completed
