@@ -1,0 +1,4 @@
+directions: fixtures/design/archetypes/lifestyle-outcome-directions.yaml
+design: fixtures/design/archetypes/lifestyle-outcome-design.yaml
+mutation: break-concept-signature
+expected_code: DESIGN_CONCEPT_SIGNATURE

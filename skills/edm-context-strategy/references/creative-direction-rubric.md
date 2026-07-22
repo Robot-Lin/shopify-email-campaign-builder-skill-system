@@ -7,6 +7,7 @@ A direction is a strategic route, not a palette or rewritten headline. Produce t
 Each `concept_id` binds a coherent combination of suggested archetype, message emphasis, opening idea, narrative pattern, proof role, imagery role, offer role, first module, and required lead-Claim role:
 
 - `verified-value-window`: promotional hero, offer-led, factual offer, offer-proof-action, offer first, lead Claim role `offer`.
+- `product-editorial-launch`: product editorial, product-proof-led, feature reveal, story-tension-resolution, product proof first, lead Claim role `primary`.
 - `maintainable-choice`: feature-led technical, product-proof-led, feature reveal, problem-feature-offer, product proof first, lead Claim role `primary`.
 - `confidence-guide`: educational guide, decision-support-led, reader question, question-steps-proof, eligibility first, lead Claim role `offer`.
 - `lifestyle-outcome`: lifestyle story, outcome-led, scene opening, story-tension-resolution, lifestyle scene first, lead Claim role `primary`.

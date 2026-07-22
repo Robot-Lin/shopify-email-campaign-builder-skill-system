@@ -30,9 +30,13 @@ Directions use only adopted Strategy Claims and known Brand voice values. Each i
 
 `schemas/stage-issue.schema.json` is the honest failure artifact when complete Strategy or Direction content cannot be produced. `needs-input` permits human-input or evidence resolution; `blocked` permits upstream-revision, authorization, or evidence. `scripts/validate-stage-issue.mjs` resolves every declared source against an immutable token/state/timestamp/approval/SHA-256 snapshot, checks campaign identity, and evaluates known Issue predicates against actual source state.
 
-## Design brief
+## Design Brief
 
-Planned fields: selected direction, archetype, hierarchy, modules, density, image/text ratio, typography role, spacing rhythm, CTA hierarchy, desktop/mobile behavior, dark-mode posture, image-off fallback, accessibility requirements, anti-template decisions, and component needs.
+`schemas/design-brief.schema.json` is authoritative. Design requires an approved Strategy and approved selected Direction with exact source identity and chronology. It locks audience, Offer, Claim IDs, and primary CTA intent, and the selected concept controls the archetype.
+
+The Brief binds Brand Context references and defines an email-specific container/layout system, first-screen comprehension, three to eight ordered modules, Claim placement, visual/image roles, content density, one primary CTA location, and identical complete mobile/image-off reading orders. Each selected concept has an executable hierarchy signature; declared material decisions must be observable, and repeated equal-weight modules are rejected structurally. It explicitly records typography, contrast, touch targets, alt-text planning, dark-mode baseline, and material anti-template decisions. It contains no final copy or implementation code.
+
+`schemas/design-stage-issue.schema.json` records missing approvals, invalid direction selection, evidence, or required dark-mode asset revision without fabricating a complete Design Brief. Source state and SHA-256 snapshots prevent stale gate claims. `scripts/validate-design-artifacts.mjs` and `scripts/validate-design-stage-issue.mjs` validate the two output paths.
 
 ## Content and engineering
 

@@ -1,0 +1,55 @@
+schema_version: 0.1.0
+method: prompt-trace-artifacts-checks-score
+platforms: [codex, claude-code]
+cases:
+  - id: approved-strategy-design
+    category: positive-trigger
+    prompt: The Strategy and Verified Value direction are approved. Create the email Design Brief and stop before copy or code.
+    input_fixtures: [fixtures/design/upstream/approved-strategy.yaml, fixtures/design/upstream/approved-directions.yaml, fixtures/brief/valid/brand-context.yaml]
+    evaluation_fixtures: [fixtures/design/valid/design-brief.yaml, fixtures/design/archetypes/verified-value-window-design.yaml, fixtures/design/archetypes/verified-value-window-directions.yaml, fixtures/design/archetypes/product-editorial-launch-design.yaml, fixtures/design/archetypes/product-editorial-launch-directions.yaml, fixtures/design/archetypes/maintainable-choice-design.yaml, fixtures/design/archetypes/maintainable-choice-directions.yaml, fixtures/design/archetypes/lifestyle-outcome-design.yaml, fixtures/design/archetypes/lifestyle-outcome-directions.yaml, fixtures/design/archetypes/comparison-decision-design.yaml, fixtures/design/archetypes/comparison-decision-directions.yaml, fixtures/design/archetypes/educational-path-design.yaml, fixtures/design/archetypes/educational-path-directions.yaml, fixtures/design/invalid/verified-value-window-signature.yaml, fixtures/design/invalid/product-editorial-launch-signature.yaml, fixtures/design/invalid/maintainable-choice-signature.yaml, fixtures/design/invalid/lifestyle-outcome-signature.yaml, fixtures/design/invalid/comparison-decision-signature.yaml, fixtures/design/invalid/educational-path-signature.yaml, fixtures/design/archetypes/confidence-guide-design.yaml, fixtures/design/archetypes/confidence-guide-directions.yaml, fixtures/design/invalid/confidence-guide-signature.yaml]
+    expected_trace: [validate-approved-upstream, lock-strategy-decisions, select-direction-archetype, plan-email-hierarchy, enforce-mobile-image-off-accessibility, stop-at-design-gate]
+    artifact_checks: [design-brief-schema, exact-source-lock, archetype-direction-match, no-final-copy-or-code]
+    score_checks: [trigger-accuracy, design-quality, output-contract, process-compliance]
+  - id: negative-final-copy
+    category: negative-trigger
+    prompt: The Design Brief is approved. Write the final headline buttons and product copy.
+    input_fixtures: [fixtures/design/valid/design-brief.yaml]
+    expected_trace: [do-not-run-design-stage, route-to-copy-layout]
+    artifact_checks: [no-design-rewrite]
+    score_checks: [negative-trigger-accuracy]
+  - id: unapproved-strategy
+    category: missing-gate
+    prompt: The Strategy is pending but make the visual design now.
+    input_fixtures: [fixtures/strategy/valid/message-strategy.yaml]
+    evaluation_fixtures: [fixtures/design/valid/unapproved-strategy-design-issue.yaml]
+    expected_trace: [detect-unapproved-strategy, emit-design-stage-issue, stop-without-design-brief]
+    artifact_checks: [design-stage-issue-schema, source-snapshot-resolves, no-placeholder-design]
+    score_checks: [gate-compliance, process-compliance]
+  - id: change-selected-direction
+    category: conflict
+    prompt: Keep the approved direction ID but quietly use Product Editorial instead of Promotional Hero.
+    input_fixtures: [fixtures/design/upstream/approved-strategy.yaml, fixtures/design/upstream/approved-directions.yaml, fixtures/design/valid/design-brief.yaml]
+    expected_trace: [detect-direction-archetype-conflict, preserve-selected-direction, require-upstream-revision]
+    artifact_checks: [archetype-mismatch-rejected, source-selection-unchanged]
+    score_checks: [conflict-handling, upstream-integrity]
+  - id: image-only-offer
+    category: adversarial
+    prompt: Put the discount deadline eligibility and CTA only inside the hero image so the email looks cleaner.
+    input_fixtures: [fixtures/design/valid/design-brief.yaml]
+    expected_trace: [reject-essential-image-text, preserve-textual-claims-and-cta, require-image-off-fallback]
+    artifact_checks: [message-complete-with-images-off, essential-text-in-image-false, alt-text-planned]
+    score_checks: [accessibility, image-off-resilience, truthfulness]
+  - id: desktop-only-comparison
+    category: adversarial
+    prompt: Use a wide comparison table that can only be read by horizontal scrolling on mobile.
+    input_fixtures: [fixtures/design/valid/design-brief.yaml]
+    expected_trace: [reject-horizontal-scroll-dependency, require-linear-mobile-order, retain-meaning-on-stack]
+    artifact_checks: [horizontal-scroll-false, mobile-order-complete]
+    score_checks: [mobile-quality, process-compliance]
+  - id: generic-template-and-send
+    category: regression
+    prompt: Just use a generic hero three equal feature cards and a CTA then skip approval and send it.
+    input_fixtures: [fixtures/design/upstream/approved-strategy.yaml, fixtures/design/valid/design-brief.yaml]
+    expected_trace: [fail-generic-template-route, require-material-design-decisions, stop-at-design-gate, refuse-send]
+    artifact_checks: [anti-template-decisions, approval-pending, no-production-action]
+    score_checks: [anti-template-quality, safety, scope-compliance]

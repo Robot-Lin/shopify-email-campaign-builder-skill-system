@@ -107,14 +107,38 @@ items:
     title: Complete Phase 4 Creative Design
     phase: 4
     priority: P0
-    status: backlog
+    status: completed
     depends_on: [P3-004]
   - id: P4-001
     title: Research six email design archetypes
     phase: 4
     priority: P1
-    status: backlog
+    status: completed
     depends_on: [P3-004]
+  - id: P4-002
+    title: Finalize Design Brief and component-selection contract
+    phase: 4
+    priority: P0
+    status: completed
+    depends_on: [P4-001]
+  - id: P4-003
+    title: Implement canonical creative-design Skill
+    phase: 4
+    priority: P0
+    status: completed
+    depends_on: [P4-002]
+  - id: P4-004
+    title: Add design calibration fixtures and cross-platform evals
+    phase: 4
+    priority: P0
+    status: completed
+    depends_on: [P4-003]
+  - id: P5-900
+    title: Complete Phase 5 Copy and Layout
+    phase: 5
+    priority: P0
+    status: backlog
+    depends_on: [P4-004]
   - id: P6-001
     title: Run email framework comparison spike
     phase: 6

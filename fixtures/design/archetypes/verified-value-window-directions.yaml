@@ -1,0 +1,87 @@
+schema_version: 0.3.0
+artifact_id: DIRECTIONS-SUMMER-2026
+artifact_type: creative-directions
+campaign_id: summer-2026
+version: 1
+status: approved
+created_at: "2026-07-23T02:40:00+08:00"
+updated_at: "2026-07-23T02:45:00+08:00"
+created_by: fixture-author
+source_artifacts: [STRATEGY-SUMMER-2026-v1]
+source_strategy:
+  artifact_id: STRATEGY-SUMMER-2026
+  version: 1
+directions:
+  - direction_id: DIR-VERIFIED-VALUE-WINDOW
+    name: "Verified Value Window"
+    concept_id: verified-value-window
+    suggested_archetype: promotional-hero
+    claim_priority: [SCLAIM-OFFER-VALUE, SCLAIM-REPLACEABLE]
+    message_emphasis_id: offer-led
+    opening_idea_id: factual-offer
+    narrative_pattern_id: offer-proof-action
+    proof_role_id: supporting
+    imagery_role_id: product-clarity
+    offer_role_id: lead
+    module_sequence:
+      - module_id: offer
+        claim_refs: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE]
+      - module_id: product-proof
+        claim_refs: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-WINDOW]
+      - module_id: action
+        claim_refs: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE]
+    brand_voice_refs: [clear, practical]
+    risk_codes: [offer-overshadows-product]
+    exclusion_codes: [false-scarcity, secondary-cta]
+  - direction_id: DIR-MAINTAINABLE-CHOICE
+    name: "Maintainable Choice"
+    concept_id: maintainable-choice
+    suggested_archetype: feature-led-technical
+    claim_priority: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE]
+    message_emphasis_id: product-proof-led
+    opening_idea_id: feature-reveal
+    narrative_pattern_id: problem-feature-offer
+    proof_role_id: central
+    imagery_role_id: technical-evidence
+    offer_role_id: close
+    module_sequence:
+      - module_id: product-proof
+        claim_refs: [SCLAIM-REPLACEABLE]
+      - module_id: offer
+        claim_refs: [SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS]
+      - module_id: action
+        claim_refs: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE]
+    brand_voice_refs: [practical, confident]
+    risk_codes: [technical-density]
+    exclusion_codes: [unsupported-claim, secondary-cta]
+  - direction_id: DIR-CONFIDENCE-GUIDE
+    name: "Confidence Guide"
+    concept_id: confidence-guide
+    suggested_archetype: educational-guide
+    claim_priority: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-REPLACEABLE]
+    message_emphasis_id: decision-support-led
+    opening_idea_id: reader-question
+    narrative_pattern_id: question-steps-proof
+    proof_role_id: decision-point
+    imagery_role_id: instructional-cues
+    offer_role_id: context
+    module_sequence:
+      - module_id: eligibility
+        claim_refs: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-WINDOW]
+      - module_id: guide-step
+        claim_refs: [SCLAIM-REPLACEABLE]
+      - module_id: action
+        claim_refs: [SCLAIM-OFFER-VALUE, SCLAIM-REPLACEABLE]
+    brand_voice_refs: [clear, practical]
+    risk_codes: [module-density]
+    exclusion_codes: [unsupported-interaction, secondary-cta]
+selection:
+  state: selected
+  selected_direction_id: DIR-VERIFIED-VALUE-WINDOW
+  rationale: "Verified Value Window is the approved route for archetype calibration."
+issues: []
+approval:
+  required: true
+  state: approved
+  approved_by: campaign-owner
+  approved_at: "2026-07-23T02:45:00+08:00"

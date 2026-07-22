@@ -1,0 +1,4 @@
+directions: fixtures/design/archetypes/product-editorial-launch-directions.yaml
+design: fixtures/design/archetypes/product-editorial-launch-design.yaml
+mutation: break-concept-signature
+expected_code: DESIGN_CONCEPT_SIGNATURE

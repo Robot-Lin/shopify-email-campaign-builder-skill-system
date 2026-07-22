@@ -1,0 +1,23 @@
+schema_version: 0.1.0
+artifact_id: DESIGN-ISSUE-ASSET-REVISION
+artifact_type: design-stage-issue
+campaign_id: summer-2026
+version: 1
+status: blocked
+created_at: "2026-07-23T03:10:00+08:00"
+created_by: fixture-author
+source_artifacts: [DESIGN-ASSET-RISK-v1]
+source_snapshots:
+  - source_token: DESIGN-ASSET-RISK-v1
+    artifact_type: design-brief
+    status: needs-approval
+    updated_at: "2026-07-23T02:50:00+08:00"
+    approval_state: pending
+    sha256: 7b345e90fcf5f11b50e8e6623493201e5258afc1fea049ed4298cf9f4961640f
+issues:
+  - id: ISSUE-ASSET-REVISION
+    severity: blocking
+    code: ASSET_REVISION_REQUIRED
+    message: "Transparent asset needs a resilient dark-mode treatment."
+    field: dark_mode.transparent_asset_risk
+required_resolution: asset

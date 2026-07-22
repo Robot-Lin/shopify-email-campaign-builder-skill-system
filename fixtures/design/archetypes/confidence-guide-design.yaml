@@ -1,0 +1,119 @@
+schema_version: 0.1.0
+artifact_id: DESIGN-CONFIDENCE-GUIDE
+artifact_type: design-brief
+campaign_id: summer-2026
+version: 1
+status: needs-approval
+created_at: "2026-07-23T02:50:00+08:00"
+updated_at: "2026-07-23T02:50:00+08:00"
+created_by: fixture-author
+source_artifacts: [STRATEGY-SUMMER-2026-v1, DIRECTIONS-SUMMER-2026-v1, brand-example-v1]
+source_strategy:
+  artifact_id: STRATEGY-SUMMER-2026
+  version: 1
+  approved_at: "2026-07-23T02:38:00+08:00"
+source_directions:
+  artifact_id: DIRECTIONS-SUMMER-2026
+  version: 1
+  selected_direction_id: DIR-CONFIDENCE-GUIDE
+  approved_at: "2026-07-23T02:45:00+08:00"
+locked_strategy:
+  audience: "Engaged subscribers who viewed the eligible collection in the last 30 days"
+  primary_cta_intent: "Shop the eligible collection"
+  claim_ids: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-WINDOW]
+  offer_ref: offer-summer-20
+archetype: educational-guide
+design_concept_id: confidence-guide
+layout_system:
+  container_width_px: 620
+  desktop_columns_max: 1
+  mobile_baseline: single-column-compatible
+  spacing_rhythm: balanced
+  background_strategy: section-bands
+first_screen:
+  module_ids: [MOD-GUIDE-STEP]
+  claim_refs: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-VALUE]
+  primary_cta_visible: true
+  comprehension_mode: balanced
+  essential_text_in_image: false
+modules:
+  - module_id: MOD-GUIDE-STEP
+    module_type: guide-step
+    purpose_id: teach
+    claim_refs: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-VALUE]
+    visual_role: instruction-led
+    image_policy: informative
+    image_off_fallback: text-equivalent
+    content_density: medium
+    mobile_order: 1
+    primary_cta: true
+  - module_id: MOD-OFFER
+    module_type: offer
+    purpose_id: present-offer
+    claim_refs: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-WINDOW]
+    visual_role: text-led
+    image_policy: none
+    image_off_fallback: not-needed
+    content_density: low
+    mobile_order: 2
+    primary_cta: false
+  - module_id: MOD-PROOF
+    module_type: product-proof
+    purpose_id: show-proof
+    claim_refs: [SCLAIM-REPLACEABLE]
+    visual_role: evidence-led
+    image_policy: supporting
+    image_off_fallback: text-equivalent
+    content_density: medium
+    mobile_order: 3
+    primary_cta: false
+  - module_id: MOD-FOOTER
+    module_type: footer
+    purpose_id: legal-context
+    claim_refs: []
+    visual_role: utility
+    image_policy: none
+    image_off_fallback: not-needed
+    content_density: low
+    mobile_order: 4
+    primary_cta: false
+mobile:
+  module_order: [MOD-GUIDE-STEP, MOD-OFFER, MOD-PROOF, MOD-FOOTER]
+  stacking_changes_meaning: false
+  comparison_fallback: not-applicable
+  horizontal_scroll_required: false
+typography:
+  web_safe_only: true
+  body_min_px: 16
+  body_line_height: 1.5
+  type_role_count: 3
+accessibility:
+  normal_text_contrast_min: 4.5
+  large_text_contrast_min: 3
+  color_only_cues: false
+  logical_reading_order: true
+  target_width_min_px: 44
+  target_height_min_px: 44
+  alt_text_planned: true
+dark_mode:
+  baseline: resilient-baseline
+  enhancement: enhanced-where-supported
+  transparent_asset_risk: contained
+image_off:
+  message_complete: true
+  cta_complete: true
+  offer_complete: true
+  fallback_order: [MOD-GUIDE-STEP, MOD-OFFER, MOD-PROOF, MOD-FOOTER]
+anti_template:
+  material_decisions: [instructional-sequence, typography-contrast]
+  excluded_patterns: [generic-hero-three-cards, image-only-message]
+issues: []
+approval:
+  required: true
+  state: pending
+  approved_by: null
+  approved_at: null
+brand_expression:
+  visual_identity_refs: [product-led, generous-spacing]
+  voice_refs: [clear, practical]
+  logo_treatment: brand-header

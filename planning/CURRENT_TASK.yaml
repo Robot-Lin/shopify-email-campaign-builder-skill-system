@@ -1,49 +1,52 @@
 schema_version: 0.1.0
-id: P3-900
-title: Complete Phase 3 Message Strategy
-phase: 3
-goal: Deliver validated Message Strategy and creative-direction contracts, extend the canonical Skill behind the approved-Brief gate, and add regression evals.
+id: P4-900
+title: Complete Phase 4 Creative Design
+phase: 4
+goal: Deliver validated email-specific design archetypes and Design Brief contracts, implement the canonical creative-design Skill, and calibrate mobile image-off accessibility and anti-template review behavior.
 in_scope:
-  - P3-001 strategy and claim evidence contracts
-  - P3-002 creative direction differentiation rubric
-  - P3-003 approved Brief strategy stage in edm-context-strategy
-  - P3-004 strategy conflict and regression evals
+  - P4-001 six email design archetypes with provenance
+  - P4-002 design brief and component-selection contract
+  - P4-003 canonical edm-creative-design Skill
+  - P4-004 design calibration fixtures and cross-platform evals
   - generated adapter parity and independent Sub-agent review
 out_of_scope:
-  - email visual design or component selection
-  - subject lines module copy or plain text
-  - HTML MJML Liquid sending publishing or production access
+  - subject lines preview text or final module copy
+  - MJML React Email Maizzle HTML or Liquid
+  - sending publishing credentials or production access
 inputs:
-  - schemas/campaign-brief.schema.json
-  - schemas/product-context.schema.json
-  - skills/edm-context-strategy/SKILL.md
-  - docs/DATA_CONTRACTS.md
-  - evals/brief/
-expected_outputs:
   - schemas/message-strategy.schema.json
   - schemas/creative-directions.schema.json
-  - fixtures/strategy/
-  - fixtures/brief/valid/
-  - evals/strategy/
+  - fixtures/strategy/valid/
+  - docs/REFERENCE_MATRIX.yaml
+  - docs/DATA_CONTRACTS.md
+expected_outputs:
+  - references/email-design/
+  - schemas/design-brief.schema.json
+  - fixtures/design/
+  - evals/design/
+  - evals/strategy/results/
+  - skills/edm-creative-design/
   - skills/edm-context-strategy/
-  - scripts/test-strategy.mjs
+  - scripts/test-design.mjs
 acceptance_criteria:
-  - Strategy requires an approved and validated Brief version
-  - every adopted claim maps to verified evidence
-  - two or three creative directions are materially distinct by deterministic rubric
-  - upstream audience offer goal and prohibitions cannot be silently changed
-  - positive conflict negative and adversarial evals pass on both adapter packages
+  - six archetypes are email-specific sourced and bounded
+  - Design Brief requires an approved Strategy and selected approved Direction
+  - module hierarchy mobile image-off dark-mode and accessibility decisions are explicit
+  - visual routes cannot silently change claims offer audience or primary CTA
+  - anti-template and adversarial evals pass on both adapter packages
   - independent Sub-agent review reports no blocking issues
 allowed_paths:
+  - references/email-design/
   - schemas/
-  - skills/edm-context-strategy/
-  - fixtures/strategy/
-  - evals/strategy/
+  - skills/edm-creative-design/
+  - fixtures/design/
+  - evals/design/
   - scripts/
   - adapters/
   - package.json
   - docs/DATA_CONTRACTS.md
   - docs/SKILL_MAP.md
+  - docs/REFERENCE_MATRIX.md
   - planning/CURRENT_TASK.yaml
   - planning/BACKLOG.yaml
   - planning/ROADMAP.md
@@ -53,11 +56,11 @@ allowed_paths:
   - sessions/
 required_validation:
   - node scripts/validate-project.mjs --all
-  - node scripts/test-strategy.mjs
+  - node scripts/test-design.mjs
   - independent Sub-agent review
   - changed-files scope check
 authorized_by: user
-authorized_at: "2026-07-23T02:25:00+08:00"
-started_at: "2026-07-23T02:25:00+08:00"
-completed_at: "2026-07-23T03:20:00+08:00"
+authorized_at: "2026-07-23T03:25:00+08:00"
+started_at: "2026-07-23T03:25:00+08:00"
 status: completed
+completed_at: "2026-07-23T06:55:00+08:00"

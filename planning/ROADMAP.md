@@ -31,10 +31,10 @@ Default: only one atomic item is current. An explicitly authorized phase batch m
 
 ## Phase 4 — Creative Design
 
-- P4-001: Research and document six email archetypes with provenance and anti-patterns.
-- P4-002: Finalize design brief/component-selection contract.
-- P4-003: Implement creative-design Skill.
-- P4-004: Calibrate mobile/image-off/accessibility/anti-template review fixtures.
+- P4-001: Research and document six email archetypes with provenance and anti-patterns. **Done 2026-07-23.**
+- P4-002: Finalize design brief/component-selection contract. **Done 2026-07-23.**
+- P4-003: Implement creative-design Skill. **Done 2026-07-23.**
+- P4-004: Calibrate mobile/image-off/accessibility/anti-template review fixtures. **Done 2026-07-23.**
 
 ## Phase 5 — Copy and Layout
 

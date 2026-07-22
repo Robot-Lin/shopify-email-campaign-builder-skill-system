@@ -1,0 +1,24 @@
+schema_version: 0.1.0
+source_id: REF-COSMOBLK-EMAIL-DESIGN
+title: CosmoBlk email design Skill
+source_type: community
+source_kind: repository
+canonical_url: https://github.com/CosmoBlk/email-design
+repository: https://github.com/CosmoBlk/email-design
+current_activity: Audited repository commit dated 2026-05-06
+exact_paths_reviewed: [SKILL.md, README.md, LICENSE]
+license: MIT
+license_evidence: https://github.com/CosmoBlk/email-design/blob/c56bfe098203dcf2d77b7bf06e6868363e8647d9/LICENSE
+pinned_commit: c56bfe098203dcf2d77b7bf06e6868363e8647d9
+last_verified: 2026-07-22
+verification_state: verified-fact
+relevant_capabilities: [email archetypes, first-screen reasoning, anti-template critique]
+concepts_to_borrow: [explicit archetype choice, anti-generic review]
+content_not_to_copy: [exact archetype prose, absolute visual rules, tool-specific workflow]
+platform_assumptions: [Claude-style workflow with browser or screenshot tooling]
+known_issues: [single long Skill and uncalibrated visual judgments]
+security_risks: [remote images and brand assets can contain untrusted content]
+compatibility_risks: [design guidance does not establish HTML or Shopify compatibility]
+adoption_decision:
+  status: adapt
+  rationale: Borrow concepts only and use original email-specific contracts and evals.

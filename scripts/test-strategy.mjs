@@ -9,6 +9,7 @@ import { validateBriefBundle } from "./test-brief.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SIGNATURES = {
   "verified-value-window": ["promotional-hero", "offer-led", "factual-offer", "offer-proof-action", "supporting", "product-clarity", "lead", "offer", "offer"],
+  "product-editorial-launch": ["product-editorial", "product-proof-led", "feature-reveal", "story-tension-resolution", "supporting", "product-clarity", "secondary", "product-proof", "primary"],
   "maintainable-choice": ["feature-led-technical", "product-proof-led", "feature-reveal", "problem-feature-offer", "central", "technical-evidence", "close", "product-proof", "primary"],
   "confidence-guide": ["educational-guide", "decision-support-led", "reader-question", "question-steps-proof", "decision-point", "instructional-cues", "context", "eligibility", "offer"],
   "lifestyle-outcome": ["lifestyle-story", "lifestyle-outcome-led", "story-scene", "story-tension-resolution", "supporting", "lifestyle-context", "secondary", "lifestyle-scene", "primary"],

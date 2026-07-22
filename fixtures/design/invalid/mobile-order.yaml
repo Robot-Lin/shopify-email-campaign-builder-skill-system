@@ -1,0 +1,4 @@
+schema_version: 0.1.0
+mutation: mobile.module_order
+value: [MOD-PROOF, MOD-HERO, MOD-TERMS, MOD-FOOTER]
+expected_code: DESIGN_MOBILE_ORDER

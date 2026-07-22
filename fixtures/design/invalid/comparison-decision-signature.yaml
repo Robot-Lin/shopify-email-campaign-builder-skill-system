@@ -1,0 +1,4 @@
+directions: fixtures/design/archetypes/comparison-decision-directions.yaml
+design: fixtures/design/archetypes/comparison-decision-design.yaml
+mutation: break-concept-signature
+expected_code: DESIGN_CONCEPT_SIGNATURE

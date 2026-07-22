@@ -1,0 +1,4 @@
+directions: fixtures/design/archetypes/verified-value-window-directions.yaml
+design: fixtures/design/archetypes/verified-value-window-design.yaml
+mutation: break-concept-signature
+expected_code: DESIGN_CONCEPT_SIGNATURE

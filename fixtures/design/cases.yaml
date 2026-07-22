@@ -1,0 +1,36 @@
+schema_version: 0.1.0
+valid:
+  strategy: fixtures/design/upstream/approved-strategy.yaml
+  directions: fixtures/design/upstream/approved-directions.yaml
+  design: fixtures/design/valid/design-brief.yaml
+  brand: fixtures/brief/valid/brand-context.yaml
+invalid: [fixtures/design/invalid/wrong-archetype.yaml, fixtures/design/invalid/unknown-claim.yaml, fixtures/design/invalid/mobile-order.yaml, fixtures/design/invalid/image-fallback.yaml]
+archetypes:
+  - concept: verified-value-window
+    directions: fixtures/design/archetypes/verified-value-window-directions.yaml
+    design: fixtures/design/archetypes/verified-value-window-design.yaml
+    invalid: fixtures/design/invalid/verified-value-window-signature.yaml
+  - concept: product-editorial-launch
+    directions: fixtures/design/archetypes/product-editorial-launch-directions.yaml
+    design: fixtures/design/archetypes/product-editorial-launch-design.yaml
+    invalid: fixtures/design/invalid/product-editorial-launch-signature.yaml
+  - concept: maintainable-choice
+    directions: fixtures/design/archetypes/maintainable-choice-directions.yaml
+    design: fixtures/design/archetypes/maintainable-choice-design.yaml
+    invalid: fixtures/design/invalid/maintainable-choice-signature.yaml
+  - concept: lifestyle-outcome
+    directions: fixtures/design/archetypes/lifestyle-outcome-directions.yaml
+    design: fixtures/design/archetypes/lifestyle-outcome-design.yaml
+    invalid: fixtures/design/invalid/lifestyle-outcome-signature.yaml
+  - concept: comparison-decision
+    directions: fixtures/design/archetypes/comparison-decision-directions.yaml
+    design: fixtures/design/archetypes/comparison-decision-design.yaml
+    invalid: fixtures/design/invalid/comparison-decision-signature.yaml
+  - concept: educational-path
+    directions: fixtures/design/archetypes/educational-path-directions.yaml
+    design: fixtures/design/archetypes/educational-path-design.yaml
+    invalid: fixtures/design/invalid/educational-path-signature.yaml
+  - concept: confidence-guide
+    directions: fixtures/design/archetypes/confidence-guide-directions.yaml
+    design: fixtures/design/archetypes/confidence-guide-design.yaml
+    invalid: fixtures/design/invalid/confidence-guide-signature.yaml

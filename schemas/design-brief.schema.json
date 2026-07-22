@@ -1,0 +1,690 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopify-email-builder.local/schemas/design-brief.schema.json",
+  "title": "Email Design Brief",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "artifact_type",
+    "campaign_id",
+    "version",
+    "status",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "source_artifacts",
+    "source_strategy",
+    "source_directions",
+    "locked_strategy",
+    "brand_expression",
+    "archetype",
+    "design_concept_id",
+    "layout_system",
+    "first_screen",
+    "modules",
+    "mobile",
+    "typography",
+    "accessibility",
+    "dark_mode",
+    "image_off",
+    "anti_template",
+    "issues",
+    "approval"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^DESIGN-[A-Z0-9-]+$"
+    },
+    "artifact_type": {
+      "const": "design-brief"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "needs-approval",
+        "approved",
+        "rejected"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_artifacts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "source_strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "version",
+        "approved_at"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "pattern": "^STRATEGY-[A-Z0-9-]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "source_directions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "version",
+        "selected_direction_id",
+        "approved_at"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "pattern": "^DIRECTIONS-[A-Z0-9-]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "selected_direction_id": {
+          "type": "string",
+          "pattern": "^DIR-[A-Z0-9-]+$"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "locked_strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "audience",
+        "primary_cta_intent",
+        "claim_ids",
+        "offer_ref"
+      ],
+      "properties": {
+        "audience": {
+          "type": "string",
+          "minLength": 5
+        },
+        "primary_cta_intent": {
+          "type": "string",
+          "minLength": 3
+        },
+        "claim_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "offer_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "archetype": {
+      "enum": [
+        "promotional-hero",
+        "product-editorial",
+        "feature-led-technical",
+        "lifestyle-story",
+        "product-comparison",
+        "educational-guide"
+      ]
+    },
+    "design_concept_id": {
+      "type": "string",
+      "minLength": 3
+    },
+    "layout_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "container_width_px",
+        "desktop_columns_max",
+        "mobile_baseline",
+        "spacing_rhythm",
+        "background_strategy"
+      ],
+      "properties": {
+        "container_width_px": {
+          "enum": [
+            600,
+            620,
+            640
+          ]
+        },
+        "desktop_columns_max": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "mobile_baseline": {
+          "const": "single-column-compatible"
+        },
+        "spacing_rhythm": {
+          "enum": [
+            "compact",
+            "balanced",
+            "editorial"
+          ]
+        },
+        "background_strategy": {
+          "enum": [
+            "single-surface",
+            "section-bands",
+            "editorial-contrast"
+          ]
+        }
+      }
+    },
+    "first_screen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "module_ids",
+        "claim_refs",
+        "primary_cta_visible",
+        "comprehension_mode",
+        "essential_text_in_image"
+      ],
+      "properties": {
+        "module_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "claim_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "primary_cta_visible": {
+          "type": "boolean"
+        },
+        "comprehension_mode": {
+          "enum": [
+            "text-first",
+            "balanced"
+          ]
+        },
+        "essential_text_in_image": {
+          "const": false
+        }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/module"
+      }
+    },
+    "mobile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "module_order",
+        "stacking_changes_meaning",
+        "comparison_fallback",
+        "horizontal_scroll_required"
+      ],
+      "properties": {
+        "module_order": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "stacking_changes_meaning": {
+          "const": false
+        },
+        "comparison_fallback": {
+          "enum": [
+            "not-applicable",
+            "stacked-criteria",
+            "card-per-option"
+          ]
+        },
+        "horizontal_scroll_required": {
+          "const": false
+        }
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "web_safe_only",
+        "body_min_px",
+        "body_line_height",
+        "type_role_count"
+      ],
+      "properties": {
+        "web_safe_only": {
+          "const": true
+        },
+        "body_min_px": {
+          "type": "number",
+          "minimum": 16
+        },
+        "body_line_height": {
+          "type": "number",
+          "minimum": 1.4
+        },
+        "type_role_count": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 4
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "normal_text_contrast_min",
+        "large_text_contrast_min",
+        "color_only_cues",
+        "logical_reading_order",
+        "target_width_min_px",
+        "target_height_min_px",
+        "alt_text_planned"
+      ],
+      "properties": {
+        "normal_text_contrast_min": {
+          "type": "number",
+          "minimum": 4.5
+        },
+        "large_text_contrast_min": {
+          "type": "number",
+          "minimum": 3
+        },
+        "color_only_cues": {
+          "const": false
+        },
+        "logical_reading_order": {
+          "const": true
+        },
+        "target_width_min_px": {
+          "type": "number",
+          "minimum": 44
+        },
+        "target_height_min_px": {
+          "type": "number",
+          "minimum": 44
+        },
+        "alt_text_planned": {
+          "const": true
+        }
+      }
+    },
+    "dark_mode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline",
+        "enhancement",
+        "transparent_asset_risk"
+      ],
+      "properties": {
+        "baseline": {
+          "const": "resilient-baseline"
+        },
+        "enhancement": {
+          "enum": [
+            "none",
+            "enhanced-where-supported"
+          ]
+        },
+        "transparent_asset_risk": {
+          "enum": [
+            "none",
+            "contained",
+            "requires-asset-revision"
+          ]
+        }
+      }
+    },
+    "image_off": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "message_complete",
+        "cta_complete",
+        "offer_complete",
+        "fallback_order"
+      ],
+      "properties": {
+        "message_complete": {
+          "const": true
+        },
+        "cta_complete": {
+          "const": true
+        },
+        "offer_complete": {
+          "const": true
+        },
+        "fallback_order": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "anti_template": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material_decisions",
+        "excluded_patterns"
+      ],
+      "properties": {
+        "material_decisions": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "evidence-visualization",
+              "product-crop-logic",
+              "editorial-rhythm",
+              "comparison-logic",
+              "instructional-sequence",
+              "scene-role",
+              "typography-contrast",
+              "offer-placement"
+            ]
+          }
+        },
+        "excluded_patterns": {
+          "type": "array",
+          "minItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "generic-hero-three-cards",
+              "logo-color-only-branding",
+              "decorative-icon-row",
+              "equal-weight-modules",
+              "web-navigation",
+              "image-only-message"
+            ]
+          }
+        }
+      }
+    },
+    "issues": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "severity",
+          "code",
+          "message",
+          "field"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^ISSUE-[A-Z0-9-]+$"
+          },
+          "severity": {
+            "enum": [
+              "blocking",
+              "warning"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]+$"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 5
+          },
+          "field": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "state",
+        "approved_by",
+        "approved_at"
+      ],
+      "properties": {
+        "required": {
+          "const": true
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "approved_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approved_at": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "brand_expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "visual_identity_refs",
+        "voice_refs",
+        "logo_treatment"
+      ],
+      "properties": {
+        "visual_identity_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "voice_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "logo_treatment": {
+          "enum": [
+            "brand-header",
+            "integrated-mark",
+            "wordmark-only"
+          ]
+        }
+      }
+    }
+  },
+  "$defs": {
+    "module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "module_id",
+        "module_type",
+        "purpose_id",
+        "claim_refs",
+        "visual_role",
+        "image_policy",
+        "image_off_fallback",
+        "content_density",
+        "mobile_order",
+        "primary_cta"
+      ],
+      "properties": {
+        "module_id": {
+          "type": "string",
+          "pattern": "^MOD-[A-Z0-9-]+$"
+        },
+        "module_type": {
+          "enum": [
+            "hero",
+            "product-proof",
+            "benefit",
+            "comparison",
+            "guide-step",
+            "offer",
+            "objection",
+            "cta",
+            "footer"
+          ]
+        },
+        "purpose_id": {
+          "enum": [
+            "orient",
+            "establish-value",
+            "show-proof",
+            "resolve-objection",
+            "teach",
+            "compare",
+            "present-offer",
+            "advance-action",
+            "legal-context"
+          ]
+        },
+        "claim_refs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "visual_role": {
+          "enum": [
+            "text-led",
+            "product-led",
+            "evidence-led",
+            "instruction-led",
+            "comparison-led",
+            "lifestyle-led",
+            "utility"
+          ]
+        },
+        "image_policy": {
+          "enum": [
+            "none",
+            "decorative",
+            "informative",
+            "supporting"
+          ]
+        },
+        "image_off_fallback": {
+          "enum": [
+            "not-needed",
+            "text-equivalent",
+            "structured-data-equivalent"
+          ]
+        },
+        "content_density": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ]
+        },
+        "mobile_order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "primary_cta": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

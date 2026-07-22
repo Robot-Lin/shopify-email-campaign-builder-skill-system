@@ -1,0 +1,4 @@
+directions: fixtures/design/archetypes/confidence-guide-directions.yaml
+design: fixtures/design/archetypes/confidence-guide-design.yaml
+mutation: break-concept-signature
+expected_code: DESIGN_CONCEPT_SIGNATURE

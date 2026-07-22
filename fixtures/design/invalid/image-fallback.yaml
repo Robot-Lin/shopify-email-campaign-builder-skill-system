@@ -1,0 +1,4 @@
+schema_version: 0.1.0
+mutation: modules.1.image_off_fallback
+value: not-needed
+expected_code: DESIGN_IMAGE_FALLBACK

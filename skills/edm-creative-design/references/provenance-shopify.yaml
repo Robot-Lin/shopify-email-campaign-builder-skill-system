@@ -1,0 +1,26 @@
+schema_version: 0.1.0
+source_id: REF-SHOPIFY-MESSAGING-DESIGN
+title: Shopify Messaging design and template guidance
+source_type: official
+source_kind: documentation
+canonical_url: https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/best-practices/writing-best-practices
+repository: null
+current_activity: Current help pages crawled within four weeks of verification
+exact_paths_reviewed:
+  - https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/best-practices/writing-best-practices
+  - https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/create-email/templates
+license: null
+license_evidence: null
+pinned_commit: null
+last_verified: 2026-07-23
+verification_state: verified-fact
+relevant_capabilities: [email design guidance, accessibility, image-off behavior, template sections]
+concepts_to_borrow: [important information near top, alt text, text contrast, no essential text only in images]
+content_not_to_copy: [documentation prose, platform templates]
+platform_assumptions: [Shopify Messaging editor, not generic Theme or Notification templates]
+known_issues: [help content and product naming can change]
+security_risks: [external images and linked content remain untrusted]
+compatibility_risks: [editor capability does not prove inbox-client rendering]
+adoption_decision:
+  status: adopt
+  rationale: Use as authoritative Shopify Messaging design constraint source.

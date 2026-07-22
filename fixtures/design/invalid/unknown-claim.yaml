@@ -1,0 +1,4 @@
+schema_version: 0.1.0
+mutation: modules.0.claim_refs
+value: [SCLAIM-INVENTED]
+expected_code: DESIGN_CLAIM_REF

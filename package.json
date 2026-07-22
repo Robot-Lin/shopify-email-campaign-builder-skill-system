@@ -9,7 +9,10 @@
     "test:brief": "node scripts/test-brief.mjs",
     "test:strategy": "node scripts/test-strategy.mjs",
     "validate:stage-issue": "node scripts/validate-stage-issue.mjs",
-    "test:adapters": "node scripts/test-adapters.mjs"
+    "test:adapters": "node scripts/test-adapters.mjs",
+    "test:design": "node scripts/test-design.mjs",
+    "validate:design": "node scripts/validate-design-artifacts.mjs",
+    "validate:design-issue": "node scripts/validate-design-stage-issue.mjs"
   },
   "engines": {
     "node": ">=20"

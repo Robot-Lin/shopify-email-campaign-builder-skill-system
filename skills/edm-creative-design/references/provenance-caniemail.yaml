@@ -1,0 +1,24 @@
+schema_version: 0.1.0
+source_id: REF-CAN-I-EMAIL-DARK-MODE
+title: Can I Email prefers-color-scheme support data
+source_type: community
+source_kind: compatibility-data
+canonical_url: https://www.caniemail.com/features/css-at-media-prefers-color-scheme/
+repository: https://github.com/HTeuMeuLeu/caniemail
+current_activity: Active compatibility dataset; page crawled within four weeks
+exact_paths_reviewed: [prefers-color-scheme feature support page and test notes]
+license: MIT
+license_evidence: https://github.com/HTeuMeuLeu/caniemail/blob/main/LICENSE
+pinned_commit: 770fc00766a1b40f6fa1de4f15cc890abd57adc1
+last_verified: 2026-07-23
+verification_state: verified-fact
+relevant_capabilities: [email-client dark-mode media-query support]
+concepts_to_borrow: [resilient baseline before optional dark-mode enhancement]
+content_not_to_copy: [support UI, blanket compatibility claims]
+platform_assumptions: [feature-level data, not whole-template certification]
+known_issues: [support observations may lag newest client releases]
+security_risks: [remote data updates require provenance review]
+compatibility_risks: [supported feature can still fail in a composition]
+adoption_decision:
+  status: adopt
+  rationale: Use as compatibility evidence for a conservative dark-mode posture.

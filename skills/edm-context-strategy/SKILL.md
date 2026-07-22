@@ -100,7 +100,9 @@ Record requests, questions, answers, Issues, locked-field conflicts, all conside
 
 ## Version and changelog
 
-Version: 0.2.4
+Version: 0.2.5
+
+- 0.2.5: Add the Product Editorial creative concept signature so all six Phase 4 archetypes are reachable.
 
 - 0.2.4: Bind Offer Claims to statement-level Offer Assertion atoms and include evaluation artifacts in immutable Eval provenance.
 

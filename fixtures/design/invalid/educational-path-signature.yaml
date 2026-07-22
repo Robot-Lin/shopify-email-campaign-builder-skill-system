@@ -1,0 +1,4 @@
+directions: fixtures/design/archetypes/educational-path-directions.yaml
+design: fixtures/design/archetypes/educational-path-design.yaml
+mutation: break-concept-signature
+expected_code: DESIGN_CONCEPT_SIGNATURE

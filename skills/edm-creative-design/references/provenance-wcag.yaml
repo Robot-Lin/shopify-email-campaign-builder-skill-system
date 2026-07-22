@@ -1,0 +1,24 @@
+schema_version: 0.1.0
+source_id: REF-WCAG-22-DESIGN
+title: Web Content Accessibility Guidelines 2.2
+source_type: official
+source_kind: standard
+canonical_url: https://www.w3.org/TR/WCAG22/
+repository: null
+current_activity: W3C Recommendation with current supporting guidance
+exact_paths_reviewed: [contrast minimum, meaningful sequence, use of color, images of text, reflow, non-text contrast]
+license: W3C document license
+license_evidence: https://www.w3.org/copyright/document-license-2023/
+pinned_commit: null
+last_verified: 2026-07-23
+verification_state: verified-fact
+relevant_capabilities: [contrast thresholds, semantic order, color independence, images of text]
+concepts_to_borrow: [4.5 to 1 normal text contrast, 3 to 1 large text contrast, meaningful sequence]
+content_not_to_copy: [standard prose, web-only implementation assumptions]
+platform_assumptions: [technology-neutral visual output requirements interpreted conservatively for email]
+known_issues: [email-client support can limit implementation techniques]
+security_risks: [none beyond stale interpretation]
+compatibility_risks: [conformance intent does not prove every email client preserves semantics]
+adoption_decision:
+  status: adapt
+  rationale: Apply relevant visual and semantic requirements to the email medium.

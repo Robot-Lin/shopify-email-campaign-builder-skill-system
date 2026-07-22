@@ -1,0 +1,4 @@
+schema_version: 0.1.0
+mutation: archetype
+value: product-editorial
+expected_code: DESIGN_ARCHETYPE_MISMATCH

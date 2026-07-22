@@ -1,0 +1,8 @@
+schema_version: 0.1.0
+platform: codex
+canonical_skill: skills/edm-creative-design
+discovery_target: .agents/skills/edm-creative-design
+copy_mode: generated-copy
+business_logic_owner: canonical
+verified_source: references/provenance/openai-codex-skills.yaml
+last_verified: 2026-07-23

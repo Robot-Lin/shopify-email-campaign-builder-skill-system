@@ -5,26 +5,26 @@
 1. `planning/CURRENT_TASK.yaml`
 2. `planning/PROJECT_STATUS.md`
 3. `docs/DATA_CONTRACTS.md`
-4. `skills/edm-context-strategy/SKILL.md`
-5. `evals/strategy/results/`
+4. `skills/edm-creative-design/SKILL.md`
+5. `evals/design/results/`
 
 ## What happened
 
-Phase 3 delivered a structured Message Strategy contract, controlled Creative Directions, honest Stage Issue artifacts, and v0.2.4 of the canonical `edm-context-strategy` Skill. Four independent review cycles exposed and closed unsupported valid-ref assertions, cosmetic direction labeling, approval chronology, stale source state, global Offer-tag leakage, and stale Eval-record risks. No design, copy, HTML, Liquid, send, publish, credential, or production action occurred.
+Phase 4 delivered the email-specific Design Brief and Design Stage Issue contracts, six calibrated archetypes, seven reachable controlled concepts, and v0.1.2 of `edm-creative-design`. Independent reviews exposed and closed incomplete approval evidence, cosmetic concept matching, weak equal-card detection, unresolved asset risk, incomplete failure predicates, missing Brand-required elements, and an unreachable upstream concept. No final copy, code, Liquid, send, publish, credential, or production action occurred.
 
 ## Key decisions
 
-- `DEC-0005`: controlled strategy semantics bind to exact statement-level Product Claims or Offer Assertion atoms.
-- Creative concept signatures enforce archetype, axes, opening module, and lead-Claim role; prose differences alone do not count.
-- Stage Issues bind immutable source state and SHA-256 snapshots; known Issue predicates must match source state.
-- Eval records bind exact check IDs and hashes for Case definitions, all evaluation fixtures, Skill inventory, and evaluator inventory.
+- `DEC-0006`: a selected concept must materially bind hierarchy, Claim semantics, visual role, CTA posture, Brand requirements, and observable anti-template decisions.
+- Mobile and image-off reading orders are complete and identical; essential meaning cannot live only in imagery.
+- Dark-mode asset revision is a blocking typed failure, not a warning that can pass Gate 3.
+- Generated platform packages and Eval results remain hash-bound to canonical Skill, fixtures, cases, and evaluators.
 
 ## Next task
 
-Create and run the bounded Phase 4 completion batch P4-900: research six email-specific archetypes with provenance, define the Design Brief/component-selection contract, implement only the creative-design Skill, and add mobile/image-off/accessibility/anti-template calibration fixtures. Stop before final copy or engineering.
+Create and run P5-900: finalize the layout-bounded content contract, implement only the copy-layout Skill, and add Subject/Preview/Claim/CTA/Alt/Plain-text cross-platform evals. Stop before HTML, MJML, Liquid, send, or publish.
 
 ## Risks to carry forward
 
-- Native Claude Code CLI remains unavailable; retain generated-package semantic simulation and truthful provenance.
-- Email visual guidance must not import generic web UI rules without email-specific evidence.
-- A selected archetype is still a suggestion until the Phase 4 Design Brief passes its human gate.
+- Copy must consume the approved Strategy and Design without changing audience, Offer, Claims, archetype, or module hierarchy.
+- Native Claude Code CLI remains unavailable; preserve truthful generated-package semantic-simulation provenance.
+- Component length budgets must be email-layout-specific and must not become generic prose targets.

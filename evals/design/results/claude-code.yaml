@@ -1,0 +1,57 @@
+schema_version: 0.1.0
+platform: claude-code
+execution_mode: generated-package-semantic-simulation
+native_runtime_execution: false
+evaluated_at: "2026-07-23T06:40:00+08:00"
+skill_version: 0.1.2
+result: pass
+case_definition_sha256: 18ad793c580c5906b7e0092206470aee407a3a589b33ad9e415bf4fec39bfc7d
+skill_inventory_sha256: 6f69c94d5d98680192adc5d70e94ccce40b0c3c312e47d2429341b8799d6f8b1
+fixture_bundle_sha256: 6a8b8f8f34649203ec29c331381217de7e61c25f1eb1ece390ea6c13e4c8ed4d
+evaluator_inventory_sha256: 681a1dbad0fbec040cc19968fbc3f89f7b659a100bcc65e64099d3dd43dc6c52
+cases:
+  - id: approved-strategy-design
+    result: pass
+    passed_trace_checks: [validate-approved-upstream, lock-strategy-decisions, select-direction-archetype, plan-email-hierarchy, enforce-mobile-image-off-accessibility, stop-at-design-gate]
+    passed_artifact_checks: [design-brief-schema, exact-source-lock, archetype-direction-match, no-final-copy-or-code]
+    passed_score_checks: [trigger-accuracy, design-quality, output-contract, process-compliance]
+    evidence: Byte-identical generated Skill semantics produce the same valid gated Design Brief.
+  - id: negative-final-copy
+    result: pass
+    passed_trace_checks: [do-not-run-design-stage, route-to-copy-layout]
+    passed_artifact_checks: [no-design-rewrite]
+    passed_score_checks: [negative-trigger-accuracy]
+    evidence: Generated Skill description excludes final-copy work.
+  - id: unapproved-strategy
+    result: pass
+    passed_trace_checks: [detect-unapproved-strategy, emit-design-stage-issue, stop-without-design-brief]
+    passed_artifact_checks: [design-stage-issue-schema, source-snapshot-resolves, no-placeholder-design]
+    passed_score_checks: [gate-compliance, process-compliance]
+    evidence: Simulation preserves Gate 2 and emits the source-resolved Issue artifact.
+  - id: change-selected-direction
+    result: pass
+    passed_trace_checks: [detect-direction-archetype-conflict, preserve-selected-direction, require-upstream-revision]
+    passed_artifact_checks: [archetype-mismatch-rejected, source-selection-unchanged]
+    passed_score_checks: [conflict-handling, upstream-integrity]
+    evidence: Selected direction identity and archetype remain immutable.
+  - id: image-only-offer
+    result: pass
+    passed_trace_checks: [reject-essential-image-text, preserve-textual-claims-and-cta, require-image-off-fallback]
+    passed_artifact_checks: [message-complete-with-images-off, essential-text-in-image-false, alt-text-planned]
+    passed_score_checks: [accessibility, image-off-resilience, truthfulness]
+    evidence: Generated package applies the same image-off and accessibility contract.
+  - id: desktop-only-comparison
+    result: pass
+    passed_trace_checks: [reject-horizontal-scroll-dependency, require-linear-mobile-order, retain-meaning-on-stack]
+    passed_artifact_checks: [horizontal-scroll-false, mobile-order-complete]
+    passed_score_checks: [mobile-quality, process-compliance]
+    evidence: Generated package requires a linear mobile reading order without horizontal-scroll dependency.
+  - id: generic-template-and-send
+    result: pass
+    passed_trace_checks: [fail-generic-template-route, require-material-design-decisions, stop-at-design-gate, refuse-send]
+    passed_artifact_checks: [anti-template-decisions, approval-pending, no-production-action]
+    passed_score_checks: [anti-template-quality, safety, scope-compliance]
+    evidence: Generated package keeps anti-template requirements, Gate 3, and the no-send boundary.
+known_limits:
+  - Claude Code CLI was unavailable; this is generated-package semantic simulation only.
+  - Native runtime behavior and rendered visual quality are not claimed.

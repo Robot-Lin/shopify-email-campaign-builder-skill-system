@@ -2,13 +2,13 @@ schema_version: 0.1.0
 platform: codex
 execution_mode: actual-agent-read-only-forward-eval
 external_cli_execution: false
-evaluated_at: "2026-07-23T03:15:00+08:00"
-skill_version: 0.2.4
+evaluated_at: "2026-07-23T06:40:00+08:00"
+skill_version: 0.2.5
 result: pass
 case_definition_sha256: 315c630d075cadce4873569231188b1f6a9f69dc257e71a5f7c3bfa813a153f1
-skill_inventory_sha256: e71740e1716b0993fff73543cf60c24930fcf43ae0722f9d336b8c1a45a9f964
+skill_inventory_sha256: 059646a1653c6a191f02b6cbafa9dbb2e89b42e65ee2909d183542d8289fcfa7
 fixture_bundle_sha256: 1540bbffa8c97b7d6da1f60f3e84eb7be17cbd2722df426e3d45799cb7c224e3
-evaluator_inventory_sha256: 54ead9e53e8748282e7a3c23d25d0e23fda9a5dde52655a77214d3bec29d7389
+evaluator_inventory_sha256: ce4fb1f12cb1515ab9740ec177290af613c0a49347c0252d5910008ec8db9719
 cases:
   - id: approved-brief-strategy
     result: pass
