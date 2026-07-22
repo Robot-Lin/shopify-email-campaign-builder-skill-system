@@ -1,61 +1,43 @@
 # Data Contracts
 
-Status: Phase 2 establishes the Brief and reusable context records. Later-stage sections remain design contracts until their phases implement schemas.
+Status: Phase 3 establishes Campaign Brief, reusable Context, Message Strategy, Creative Directions, and Stage Issue contracts. Later-stage sections remain design contracts until implemented.
 
 ## Campaign artifact envelope
 
-Every campaign YAML artifact contains `schema_version`, `campaign_id`, `artifact_id`, `artifact_type`, `version`, `status`, creation/update timestamps, `created_by`, `source_artifacts`, `approval`, and `issues`. Status values used by the Brief are `needs-input`, `needs-approval`, `approved`, and `blocked`; later versioned artifacts may also become `superseded`.
-
-The Phase 2 Brief Issue contract has `id`, `severity`, `code`, `field`, and `message`. Later phases may extend a common Issue schema with evidence, resolution, and lifecycle fields without weakening these required fields. Conflicts create Issues rather than silent upstream mutation.
+Campaign YAML artifacts carry explicit schema/version identity, source inventory, lifecycle status, Issues, and human approval evidence. Conflicts create Issues rather than silent upstream mutation. Approval is never inferred from continuation.
 
 ## Reusable context records
 
-Brand, product, customer-insight, and offer contexts are reusable source records, not campaign artifacts. They do not use campaign approval state. Each has a stable domain ID, version, source references, and explicit unknowns. Campaign artifacts point to those IDs and list the exact source-record versions in `source_artifacts`.
-
-Phase 2 context contracts are `schemas/brand-context.schema.json`, `schemas/product-context.schema.json`, `schemas/customer-insight.schema.json`, and `schemas/offer-context.schema.json`.
-
-Product claims are records with a claim ID, statement, evidence references, and verification status. Offer chronology is a deterministic cross-field invariant: when both timestamps exist, `starts_at` must be earlier than `ends_at`.
-
-## Campaign manifest
-
-Tracks current stage, allowed next stages, artifact versions, approvals, open blockers, task ID, and package checksums. It is orchestration state, not campaign strategy.
+Brand, product, customer-insight, and offer contexts are reusable versioned sources. Product claims bind exact statements to evidence and verification status. Campaign artifacts reference exact IDs and versions.
 
 ## Brief
 
-The authoritative Phase 2 schema is `schemas/campaign-brief.schema.json`. Required domain fields are scenario, one business goal, one primary action, audience, customer state, awareness, context references, reason-to-send-now, motivation, objections, proof, must-include, prohibited claims, constraints, critical unknowns, and assumptions.
+`schemas/campaign-brief.schema.json` establishes one goal, primary action, audience/customer state, awareness, Context references, reason-to-send, motivation, objections, proof, requirements, prohibitions, constraints, unknowns, and assumptions. `scripts/validate-brief-artifact.mjs` validates the Brief and referenced Context bundle. Only an approved Brief can enter Strategy.
 
-Gate invariants: `needs-input` requires critical unknowns and pending approval; `needs-approval` requires no critical unknowns and pending approval; `approved` requires approved state, a nonblank approver, and timestamp; `blocked` requires at least one blocking Issue and permits pending approval or a human rejection carrying nonblank actor and timestamp. A blocking Issue forces `blocked`. Schema and cross-field rules are both enforced by `scripts/validate-brief-artifact.mjs`.
+## Message Strategy
 
-## Strategy
+`schemas/message-strategy.schema.json` requires the exact approved Brief identity and approval evidence. `locked_brief` duplicates approved decision fields so drift is detectable.
 
-Required fields: single core message, campaign angle, awareness stage, primary motivation/barrier, primary and supporting value propositions, offer sequence, proof, risk reversal, primary CTA, argument order, claim/evidence map, and non-goals. It references an approved Brief version.
+Persuasion is represented by controlled framing, angle, value, sequence, risk-reversal, and argument-purpose IDs plus Claim references. Claim-bearing free prose is excluded. Every Product claim exactly resolves to a verified Product Claim at an in-scope source/version; every Offer claim exactly matches a statement-level Offer Assertion atom with source-field identity, evidence, and semantic tags. Controlled semantic IDs require matching tags from the exact adopted assertion, never from a global Offer tag set. Claim IDs are unique, exactly one is primary, every reference resolves, and every adopted Claim is used.
 
-## Creative directions
+## Creative Directions
 
-Contains two or three materially distinct directions. Each has concept, archetype, message emphasis, first-screen idea, module logic, imagery role, brand fit, risks, and reason it differs. Reworded versions of the same Hero layout are invalid.
+`schemas/creative-directions.schema.json` produces two or three routes. Each controlled `concept_id` binds an archetype, strategic axes, first module, and lead-Claim role. This prevents cosmetic copy changes or dishonest axis labels from masquerading as distinct routes. Concept IDs are unique and every pair differs on at least three controlled fields.
+
+Directions use only adopted Strategy Claims and known Brand voice values. Each includes controlled module order, risks, exclusions, and an action module. An approved Direction package requires an approved Strategy, selected direction, rationale, actor, chronological approval evidence, and no blocking Issue. Suggested archetype is not a Phase 4 Design Brief.
+
+## Stage Issue
+
+`schemas/stage-issue.schema.json` is the honest failure artifact when complete Strategy or Direction content cannot be produced. `needs-input` permits human-input or evidence resolution; `blocked` permits upstream-revision, authorization, or evidence. `scripts/validate-stage-issue.mjs` resolves every declared source against an immutable token/state/timestamp/approval/SHA-256 snapshot, checks campaign identity, and evaluates known Issue predicates against actual source state.
 
 ## Design brief
 
-Required fields: selected direction, archetype, hierarchy, modules, density, image/text ratio, typography role, spacing rhythm, CTA hierarchy, desktop/mobile behavior, dark-mode posture, image-off fallback, accessibility requirements, anti-template decisions, and component needs.
+Planned fields: selected direction, archetype, hierarchy, modules, density, image/text ratio, typography role, spacing rhythm, CTA hierarchy, desktop/mobile behavior, dark-mode posture, image-off fallback, accessibility requirements, anti-template decisions, and component needs.
 
-## Content
+## Content and engineering
 
-Contains subject candidates and selected subject, preview text, module IDs matching the design brief, eyebrow/headline/support/benefits/proof/objection/CTA fields as applicable, alt text, footer copy, plain text, claim references, and length budgets. It cannot introduce a new offer or claim without an upstream Issue.
+Content will bind subject, preview, layout-bounded module copy, CTA, alt text, footer, and plain text to approved Strategy and Design modules. Engineering will preserve deterministic compiler inputs, Shopify Messaging Liquid context, token inventory, required elements, and size checks.
 
-## Source and compiled files
+## QA, decisions, and memory
 
-- Source: framework file plus a build manifest containing compiler/version/options/input checksums.
-- HTML: deterministic compiled output with a build report.
-- Shopify Liquid: adapted output with Messaging context, supported-variable snapshot date/source, token inventory before/after, required-element check, and size.
-
-## QA report
-
-QA produces `pass`, `pass-with-warnings`, or `fail`, grouped into blocking, warning, and advisory findings across strategy, copy, design, and engineering. Only blocking failures prevent approval. Warnings need an explicit disposition. Advisory automated re-review never causes unbounded retries.
-
-## Decisions
-
-`decisions.jsonl` is append-only. Each record includes timestamp, decision ID, artifact/version, decision, alternatives, rationale, evidence, actor, approval, and reversibility. Rejection rationale is retained.
-
-## Memory entry
-
-Memory records carry ID, type, statement, source campaigns, evidence, applicable context, exceptions, confidence, lifecycle status, creation/verification dates, and approver. Promotion never overwrites source evidence. Deprecated entries remain addressable.
+QA reports blocking, warning, and advisory findings; only blocking failures prevent approval. Decisions remain append-only. Memory promotion never overwrites source evidence and requires contextual evidence plus human approval.

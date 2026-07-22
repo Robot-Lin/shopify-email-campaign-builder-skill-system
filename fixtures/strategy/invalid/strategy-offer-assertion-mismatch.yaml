@@ -1,0 +1,5 @@
+schema_version: 0.1.0
+fixture_base: fixtures/strategy/valid/message-strategy.yaml
+mutation: claim_map.offer_value.statement
+value: Cannot be combined
+expected_code: STRATEGY_CLAIM_EVIDENCE

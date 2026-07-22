@@ -1,51 +1,47 @@
 schema_version: 0.1.0
-id: P2-900
-title: Complete Phase 2 Brief and Context foundation
-phase: 2
-goal: Deliver validated Campaign Brief and context contracts, the canonical Brief-stage Skill, and equivalent Claude Code and Codex discovery evals.
+id: P3-900
+title: Complete Phase 3 Message Strategy
+phase: 3
+goal: Deliver validated Message Strategy and creative-direction contracts, extend the canonical Skill behind the approved-Brief gate, and add regression evals.
 in_scope:
-  - P2-001 Campaign Brief schema and positive missing conflict fixtures
-  - P2-002 brand product customer insight and offer context contracts
-  - P2-003 edm-context-strategy Brief stage only
-  - P2-004 Codex Brief trigger process output and adversarial evals
-  - P2-005 equivalent Claude Code Brief evals
-  - independent Sub-agent blocking review before commit
+  - P3-001 strategy and claim evidence contracts
+  - P3-002 creative direction differentiation rubric
+  - P3-003 approved Brief strategy stage in edm-context-strategy
+  - P3-004 strategy conflict and regression evals
+  - generated adapter parity and independent Sub-agent review
 out_of_scope:
-  - Message Strategy or creative directions
-  - design copy HTML MJML Liquid or components
-  - email sending publishing credentials or production access
+  - email visual design or component selection
+  - subject lines module copy or plain text
+  - HTML MJML Liquid sending publishing or production access
 inputs:
-  - docs/DATA_CONTRACTS.md
-  - docs/SKILL_MAP.md
-  - docs/SCOPE.md
-  - docs/SKILL_AUTHORING_STANDARD.md
-  - skills/_template/SKILL.md.template
-expected_outputs:
   - schemas/campaign-brief.schema.json
-  - schemas/brand-context.schema.json
   - schemas/product-context.schema.json
-  - schemas/customer-insight.schema.json
-  - schemas/offer-context.schema.json
-  - skills/edm-context-strategy/
-  - fixtures/brief/
+  - skills/edm-context-strategy/SKILL.md
+  - docs/DATA_CONTRACTS.md
   - evals/brief/
-  - adapters/claude-code/
-  - adapters/codex/
-  - scripts/validate-project.mjs
+expected_outputs:
+  - schemas/message-strategy.schema.json
+  - schemas/creative-directions.schema.json
+  - fixtures/strategy/
+  - fixtures/brief/valid/
+  - evals/strategy/
+  - skills/edm-context-strategy/
+  - scripts/test-strategy.mjs
 acceptance_criteria:
-  - all Brief and context fixtures validate or fail for their declared reason
-  - Skill refuses skipped Brief gates unauthorized send and upstream strategy work
-  - Claude Code and Codex adapters discover the same canonical Skill without duplicated business logic
-  - deterministic and behavioral eval evidence covers positive negative missing conflict and adversarial cases
+  - Strategy requires an approved and validated Brief version
+  - every adopted claim maps to verified evidence
+  - two or three creative directions are materially distinct by deterministic rubric
+  - upstream audience offer goal and prohibitions cannot be silently changed
+  - positive conflict negative and adversarial evals pass on both adapter packages
   - independent Sub-agent review reports no blocking issues
 allowed_paths:
   - schemas/
   - skills/edm-context-strategy/
-  - fixtures/brief/
-  - evals/brief/
-  - adapters/claude-code/
-  - adapters/codex/
+  - fixtures/strategy/
+  - evals/strategy/
   - scripts/
+  - adapters/
+  - package.json
   - docs/DATA_CONTRACTS.md
   - docs/SKILL_MAP.md
   - planning/CURRENT_TASK.yaml
@@ -57,12 +53,11 @@ allowed_paths:
   - sessions/
 required_validation:
   - node scripts/validate-project.mjs --all
-  - node scripts/test-brief.mjs
-  - node scripts/test-adapters.mjs
+  - node scripts/test-strategy.mjs
   - independent Sub-agent review
   - changed-files scope check
 authorized_by: user
-authorized_at: "2026-07-23T01:40:00+08:00"
-started_at: "2026-07-23T01:40:00+08:00"
-completed_at: "2026-07-23T02:20:00+08:00"
+authorized_at: "2026-07-23T02:25:00+08:00"
+started_at: "2026-07-23T02:25:00+08:00"
+completed_at: "2026-07-23T03:20:00+08:00"
 status: completed

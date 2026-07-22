@@ -24,10 +24,10 @@ Default: only one atomic item is current. An explicitly authorized phase batch m
 
 ## Phase 3 — Message Strategy
 
-- P3-001: Finalize strategy and claim/evidence contracts.
-- P3-002: Define creative-direction differentiation rubric.
-- P3-003: Extend context/strategy Skill with the approved-Brief strategy stage.
-- P3-004: Add strategy and conflict regression evals.
+- P3-001: Finalize strategy and claim/evidence contracts. **Done 2026-07-23.**
+- P3-002: Define creative-direction differentiation rubric. **Done 2026-07-23.**
+- P3-003: Extend context/strategy Skill with the approved-Brief strategy stage. **Done 2026-07-23.**
+- P3-004: Add strategy and conflict regression evals. **Done 2026-07-23.**
 
 ## Phase 4 — Creative Design
 

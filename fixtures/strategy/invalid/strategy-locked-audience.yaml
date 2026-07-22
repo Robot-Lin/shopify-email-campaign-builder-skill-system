@@ -1,0 +1,5 @@
+schema_version: 0.1.0
+fixture_base: fixtures/strategy/valid/message-strategy.yaml
+mutation: locked_brief.audience
+value: All subscribers regardless of engagement
+expected_code: STRATEGY_LOCKED_BRIEF_DRIFT

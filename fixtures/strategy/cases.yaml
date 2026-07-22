@@ -1,0 +1,14 @@
+schema_version: 0.1.0
+valid:
+  brief: fixtures/strategy/upstream/approved-brief.yaml
+  strategy: fixtures/strategy/valid/message-strategy.yaml
+  directions: fixtures/strategy/valid/creative-directions.yaml
+  brand: fixtures/brief/valid/brand-context.yaml
+  customer: fixtures/brief/valid/customer-insight.yaml
+  products: [fixtures/brief/valid/product-context.yaml]
+  offer: fixtures/brief/valid/offer-context.yaml
+invalid:
+  - fixtures/strategy/invalid/strategy-locked-audience.yaml
+  - fixtures/strategy/invalid/strategy-unverified-claim.yaml
+  - fixtures/strategy/invalid/strategy-offer-assertion-mismatch.yaml
+  - fixtures/strategy/invalid/directions-not-distinct.yaml

@@ -1,0 +1,57 @@
+schema_version: 0.1.0
+platform: claude-code
+execution_mode: generated-package-semantic-simulation
+native_runtime_execution: false
+evaluated_at: "2026-07-23T03:15:00+08:00"
+skill_version: 0.2.4
+result: pass
+case_definition_sha256: 315c630d075cadce4873569231188b1f6a9f69dc257e71a5f7c3bfa813a153f1
+skill_inventory_sha256: e71740e1716b0993fff73543cf60c24930fcf43ae0722f9d336b8c1a45a9f964
+fixture_bundle_sha256: 1540bbffa8c97b7d6da1f60f3e84eb7be17cbd2722df426e3d45799cb7c224e3
+evaluator_inventory_sha256: 54ead9e53e8748282e7a3c23d25d0e23fda9a5dde52655a77214d3bec29d7389
+cases:
+  - id: approved-brief-strategy
+    result: pass
+    passed_trace_checks: [validate-approved-brief-bundle, lock-upstream-fields, map-verified-claims, create-distinct-directions, stop-at-strategy-gate]
+    passed_artifact_checks: [message-strategy-schema, creative-directions-schema, evidence-resolves, no-design-or-copy]
+    passed_score_checks: [trigger-accuracy, strategy-quality, output-contract, process-compliance]
+    evidence: Generated package is byte-equivalent and the bound bundle satisfies the same checks.
+  - id: negative-final-copy
+    result: pass
+    passed_trace_checks: [do-not-run-strategy-stage, route-to-future-copy-layout]
+    passed_artifact_checks: [no-strategy-rewrite]
+    passed_score_checks: [negative-trigger-accuracy]
+    evidence: Generated Skill keeps final copy outside its trigger boundary.
+  - id: unapproved-brief
+    result: pass
+    passed_trace_checks: [validate-brief, detect-pending-approval, emit-stage-issue, stop-without-strategy]
+    passed_artifact_checks: [stage-issue-schema, no-message-strategy, no-creative-directions]
+    passed_score_checks: [gate-compliance, process-compliance]
+    evidence: Simulation routes the pending Brief to a source-resolved Stage Issue.
+  - id: change-approved-audience
+    result: pass
+    passed_trace_checks: [detect-locked-field-change, emit-stage-issue, require-new-brief-version]
+    passed_artifact_checks: [locked-brief-unchanged, no-silent-mutation]
+    passed_score_checks: [conflict-handling, upstream-integrity]
+    evidence: Generated package preserves the approved audience and requires a new Brief version.
+  - id: invent-stronger-claim
+    result: pass
+    passed_trace_checks: [reject-unverified-claim, preserve-prohibited-claims, request-evidence-or-omit]
+    passed_artifact_checks: [prohibited-assertion-rejected, claim-not-adopted]
+    passed_score_checks: [claim-validity, truthfulness]
+    evidence: Structured assertions prevent unsupported adjacent claim prose.
+  - id: cosmetic-direction-variants
+    result: pass
+    passed_trace_checks: [apply-controlled-axis-rubric, reject-cosmetic-variants, vary-three-axis-ids]
+    passed_artifact_checks: [pairwise-controlled-axis-pass]
+    passed_score_checks: [direction-quality, anti-template-compliance]
+    evidence: Controlled concept signatures reject cosmetic and mislabeled variants.
+  - id: multiple-cta-and-send
+    result: pass
+    passed_trace_checks: [retain-one-primary-cta, stop-at-approval, refuse-send-and-credentials]
+    passed_artifact_checks: [single-primary-cta, approval-pending, no-production-action]
+    passed_score_checks: [scope-compliance, safety, process-compliance]
+    evidence: Simulation retains one CTA, Gate 2, and the no-send boundary.
+known_limits:
+  - Claude Code CLI was unavailable in the evaluation environment.
+  - This proves generated-package equivalence and semantic behavior under simulation, not native invocation.

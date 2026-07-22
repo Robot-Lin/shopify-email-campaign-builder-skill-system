@@ -6,24 +6,25 @@
 2. `planning/PROJECT_STATUS.md`
 3. `docs/DATA_CONTRACTS.md`
 4. `skills/edm-context-strategy/SKILL.md`
-5. `evals/brief/results/`
+5. `evals/strategy/results/`
 
 ## What happened
 
-Phase 2 delivered authoritative Campaign Brief and reusable context schemas, a Brief-only canonical `edm-context-strategy` Skill, real bundle validation, eight positive/adversarial fixtures, generated Codex and Claude Code adapters with drift checks, and honest platform eval records. Three rounds of independent review found and drove remediation of gate, reference, chronology, claim-evidence, adapter, documentation, and rejection-provenance defects. No Strategy, creative, copy, design, HTML, Liquid, send, publish, credential, or production work occurred.
+Phase 3 delivered a structured Message Strategy contract, controlled Creative Directions, honest Stage Issue artifacts, and v0.2.4 of the canonical `edm-context-strategy` Skill. Four independent review cycles exposed and closed unsupported valid-ref assertions, cosmetic direction labeling, approval chronology, stale source state, global Offer-tag leakage, and stale Eval-record risks. No design, copy, HTML, Liquid, send, publish, credential, or production action occurred.
 
 ## Key decisions
 
-- `DEC-0004`: reusable contexts are versioned source records, while Campaign Brief is a gated campaign artifact; generated adapters copy only the canonical Skill and are hash/drift checked.
-- Brief approval and rejection states require evidence, and blocking Issues cannot coexist with a downstream-ready status.
-- Platform eval records distinguish actual agent evaluation, package simulation, and unavailable native runtime execution.
+- `DEC-0005`: controlled strategy semantics bind to exact statement-level Product Claims or Offer Assertion atoms.
+- Creative concept signatures enforce archetype, axes, opening module, and lead-Claim role; prose differences alone do not count.
+- Stage Issues bind immutable source state and SHA-256 snapshots; known Issue predicates must match source state.
+- Eval records bind exact check IDs and hashes for Case definitions, all evaluation fixtures, Skill inventory, and evaluator inventory.
 
 ## Next task
 
-Create a bounded Phase 3 completion batch for P3-001 through P3-004. Extend the existing Skill only after defining strategy and claim/evidence contracts. Require an approved Brief and preserve all Phase 2 decisions.
+Create and run the bounded Phase 4 completion batch P4-900: research six email-specific archetypes with provenance, define the Design Brief/component-selection contract, implement only the creative-design Skill, and add mobile/image-off/accessibility/anti-template calibration fixtures. Stop before final copy or engineering.
 
 ## Risks to carry forward
 
-- Claude Code CLI is not installed locally; do not claim native Claude behavior without a later runtime.
-- The local npm launcher remains broken; use direct Node commands.
-- The Skill name includes strategy, but version 0.1.0 intentionally implements only Brief; Phase 3 must update trigger, workflow, changelog, and evals atomically.
+- Native Claude Code CLI remains unavailable; retain generated-package semantic simulation and truthful provenance.
+- Email visual guidance must not import generic web UI rules without email-specific evidence.
+- A selected archetype is still a suggestion until the Phase 4 Design Brief passes its human gate.

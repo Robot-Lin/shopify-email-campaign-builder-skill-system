@@ -1,0 +1,606 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopify-email-builder.local/schemas/message-strategy.schema.json",
+  "title": "Message Strategy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "artifact_type",
+    "campaign_id",
+    "version",
+    "status",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "source_artifacts",
+    "source_brief",
+    "locked_brief",
+    "core_message",
+    "campaign_angle",
+    "awareness_stage",
+    "primary_motivation",
+    "primary_barrier",
+    "primary_value_proposition",
+    "supporting_value_propositions",
+    "offer_sequence",
+    "claim_map",
+    "risk_reversal",
+    "primary_cta",
+    "argument_order",
+    "non_goals",
+    "issues",
+    "approval"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.3.0"
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^STRATEGY-[A-Z0-9-]+$"
+    },
+    "artifact_type": {
+      "const": "message-strategy"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "needs-approval",
+        "approved",
+        "rejected"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_artifacts": {
+      "$ref": "#/$defs/nonEmptyList"
+    },
+    "source_brief": {
+      "$ref": "#/$defs/sourceBrief"
+    },
+    "locked_brief": {
+      "$ref": "#/$defs/lockedBrief"
+    },
+    "core_message": {
+      "$ref": "#/$defs/coreMessage"
+    },
+    "campaign_angle": {
+      "$ref": "#/$defs/angle"
+    },
+    "awareness_stage": {
+      "enum": [
+        "unaware",
+        "problem-aware",
+        "solution-aware",
+        "product-aware",
+        "most-aware"
+      ]
+    },
+    "primary_motivation": {
+      "type": "string",
+      "minLength": 5
+    },
+    "primary_barrier": {
+      "$ref": "#/$defs/barrier"
+    },
+    "primary_value_proposition": {
+      "$ref": "#/$defs/value"
+    },
+    "supporting_value_propositions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/value"
+      }
+    },
+    "offer_sequence": {
+      "$ref": "#/$defs/sequence"
+    },
+    "claim_map": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/claim"
+      }
+    },
+    "risk_reversal": {
+      "$ref": "#/$defs/riskReversal"
+    },
+    "primary_cta": {
+      "$ref": "#/$defs/cta"
+    },
+    "argument_order": {
+      "type": "array",
+      "minItems": 3,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/argumentStep"
+      }
+    },
+    "non_goals": {
+      "$ref": "#/$defs/nonEmptyList"
+    },
+    "issues": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/issue"
+      }
+    },
+    "approval": {
+      "$ref": "#/$defs/approval"
+    }
+  },
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "nonEmptyList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "sourceBrief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "artifact_id",
+        "version",
+        "approved_by",
+        "approved_at"
+      ],
+      "properties": {
+        "artifact_id": {
+          "type": "string",
+          "pattern": "^BRIEF-[A-Z0-9-]+$"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "approved_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "lockedBrief": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "goal",
+        "primary_action",
+        "audience",
+        "customer_state",
+        "awareness_stage",
+        "customer_ref",
+        "product_refs",
+        "offer_ref",
+        "reason_to_send_now",
+        "primary_motivation",
+        "primary_objections",
+        "proof",
+        "must_include",
+        "prohibited_claims",
+        "constraints"
+      ],
+      "properties": {
+        "goal": {
+          "type": "string",
+          "minLength": 10
+        },
+        "primary_action": {
+          "type": "string",
+          "minLength": 3
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 5
+        },
+        "customer_state": {
+          "type": "string",
+          "minLength": 5
+        },
+        "awareness_stage": {
+          "type": "string",
+          "minLength": 3
+        },
+        "customer_ref": {
+          "type": "string",
+          "minLength": 3
+        },
+        "product_refs": {
+          "$ref": "#/$defs/nonEmptyList"
+        },
+        "offer_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason_to_send_now": {
+          "type": "string",
+          "minLength": 5
+        },
+        "primary_motivation": {
+          "type": "string",
+          "minLength": 5
+        },
+        "primary_objections": {
+          "$ref": "#/$defs/nonEmptyList"
+        },
+        "proof": {
+          "$ref": "#/$defs/nonEmptyList"
+        },
+        "must_include": {
+          "$ref": "#/$defs/stringList"
+        },
+        "prohibited_claims": {
+          "$ref": "#/$defs/nonEmptyList"
+        },
+        "constraints": {
+          "$ref": "#/$defs/nonEmptyList"
+        }
+      }
+    },
+    "coreMessage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "framing_id",
+        "assertion_refs"
+      ],
+      "properties": {
+        "framing_id": {
+          "enum": [
+            "timely-choice",
+            "evidence-led-confidence",
+            "problem-solution",
+            "comparison-decision",
+            "education-first"
+          ]
+        },
+        "assertion_refs": {
+          "$ref": "#/$defs/nonEmptyList"
+        }
+      }
+    },
+    "angle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "angle_id",
+        "assertion_refs"
+      ],
+      "properties": {
+        "angle_id": {
+          "enum": [
+            "verified-value",
+            "maintainable-choice",
+            "selection-confidence",
+            "feature-proof",
+            "lifestyle-outcome",
+            "guided-decision"
+          ]
+        },
+        "assertion_refs": {
+          "$ref": "#/$defs/nonEmptyList"
+        }
+      }
+    },
+    "barrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brief_objection"
+      ],
+      "properties": {
+        "brief_objection": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "value": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value_id",
+        "assertion_refs"
+      ],
+      "properties": {
+        "value_id": {
+          "enum": [
+            "verified-value",
+            "maintainability",
+            "selection-confidence",
+            "product-fit",
+            "ease-of-use",
+            "education"
+          ]
+        },
+        "assertion_refs": {
+          "$ref": "#/$defs/nonEmptyList"
+        }
+      }
+    },
+    "sequence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sequence_id",
+        "assertion_refs"
+      ],
+      "properties": {
+        "sequence_id": {
+          "enum": [
+            "product-then-offer",
+            "offer-then-proof",
+            "question-then-evidence",
+            "comparison-then-choice",
+            "teach-then-act"
+          ]
+        },
+        "assertion_refs": {
+          "$ref": "#/$defs/nonEmptyList"
+        }
+      }
+    },
+    "riskReversal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk_reversal_id",
+        "assertion_refs"
+      ],
+      "properties": {
+        "risk_reversal_id": {
+          "enum": [
+            "eligibility-clarity",
+            "terms-clarity",
+            "limitation-clarity",
+            "return-policy"
+          ]
+        },
+        "assertion_refs": {
+          "$ref": "#/$defs/nonEmptyList"
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy_claim_id",
+        "statement",
+        "role",
+        "source_type",
+        "source_ref",
+        "source_version",
+        "source_claim_id",
+        "evidence_refs",
+        "assertion_tags",
+        "verification_status"
+      ],
+      "properties": {
+        "strategy_claim_id": {
+          "type": "string",
+          "pattern": "^SCLAIM-[A-Z0-9-]+$"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 3
+        },
+        "role": {
+          "enum": [
+            "primary",
+            "supporting",
+            "offer"
+          ]
+        },
+        "source_type": {
+          "enum": [
+            "product",
+            "offer"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 3
+        },
+        "source_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "source_claim_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_refs": {
+          "$ref": "#/$defs/nonEmptyList"
+        },
+        "verification_status": {
+          "const": "verified"
+        },
+        "assertion_tags": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "verified-value",
+              "time-bound",
+              "eligibility-clarity",
+              "terms-clarity",
+              "limitation-clarity",
+              "return-policy",
+              "maintainability",
+              "selection-confidence",
+              "product-fit",
+              "ease-of-use",
+              "education",
+              "feature-proof",
+              "lifestyle-outcome",
+              "comparison-support"
+            ]
+          }
+        }
+      }
+    },
+    "cta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intent",
+        "destination"
+      ],
+      "properties": {
+        "intent": {
+          "type": "string",
+          "minLength": 3
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 3
+        }
+      }
+    },
+    "argumentStep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "step_id",
+        "purpose_id",
+        "claim_refs"
+      ],
+      "properties": {
+        "step_id": {
+          "type": "string",
+          "pattern": "^ARG-[A-Z0-9-]+$"
+        },
+        "purpose_id": {
+          "enum": [
+            "relevance",
+            "proof",
+            "offer",
+            "objection",
+            "action"
+          ]
+        },
+        "claim_refs": {
+          "$ref": "#/$defs/nonEmptyList"
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "severity",
+        "code",
+        "message",
+        "field"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^ISSUE-[A-Z0-9-]+$"
+        },
+        "severity": {
+          "enum": [
+            "blocking",
+            "warning"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9_]+$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5
+        },
+        "field": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "state",
+        "approved_by",
+        "approved_at"
+      ],
+      "properties": {
+        "required": {
+          "const": true
+        },
+        "state": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "approved_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approved_at": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

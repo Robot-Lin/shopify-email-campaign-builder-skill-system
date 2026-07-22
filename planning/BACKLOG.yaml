@@ -1,6 +1,12 @@
 schema_version: 0.1.0
 updated_at: 2026-07-23
 items:
+  - id: P3-900
+    title: Complete Phase 3 Message Strategy
+    phase: 3
+    priority: P0
+    status: completed
+    depends_on: [P2-005]
   - id: P2-900
     title: Complete Phase 2 Brief and Context foundation
     phase: 2
@@ -77,8 +83,32 @@ items:
     title: Finalize strategy and claim evidence contracts
     phase: 3
     priority: P0
-    status: backlog
+    status: completed
     depends_on: [P2-005]
+  - id: P3-002
+    title: Define creative-direction differentiation rubric
+    phase: 3
+    priority: P0
+    status: completed
+    depends_on: [P3-001]
+  - id: P3-003
+    title: Extend context strategy Skill behind approved Brief gate
+    phase: 3
+    priority: P0
+    status: completed
+    depends_on: [P3-002]
+  - id: P3-004
+    title: Add strategy conflict and regression evals
+    phase: 3
+    priority: P0
+    status: completed
+    depends_on: [P3-003]
+  - id: P4-900
+    title: Complete Phase 4 Creative Design
+    phase: 4
+    priority: P0
+    status: backlog
+    depends_on: [P3-004]
   - id: P4-001
     title: Research six email design archetypes
     phase: 4

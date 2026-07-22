@@ -9,6 +9,7 @@ claims:
   - claim_id: CLAIM-REPLACEABLE
     statement: The component is replaceable.
     evidence_refs: [product-spec-v3]
+    assertion_tags: [maintainability, feature-proof]
     verification_status: verified
 limitations: [Results depend on correct installation]
 sources: [product-spec-v3]

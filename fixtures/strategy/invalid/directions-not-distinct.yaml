@@ -1,0 +1,4 @@
+schema_version: 0.1.0
+fixture_base: fixtures/strategy/valid/creative-directions.yaml
+mutation: copy-direction-zero-into-direction-one
+expected_code: DIRECTIONS_NOT_DISTINCT

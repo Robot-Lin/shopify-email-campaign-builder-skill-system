@@ -9,6 +9,27 @@ starts_at: "2026-07-25T00:00:00+08:00"
 ends_at: "2026-07-27T23:59:59+08:00"
 urgency_basis: Verified offer end timestamp
 evidence: [approved-offer-sheet-v2]
+assertions:
+  - assertion_id: OFFER-ASSERT-VALUE
+    source_field: value
+    statement: 20 percent off eligible products
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [verified-value]
+  - assertion_id: OFFER-ASSERT-ELIGIBILITY
+    source_field: eligibility
+    statement: Named summer collection only
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [eligibility-clarity]
+  - assertion_id: OFFER-ASSERT-TERMS
+    source_field: term
+    statement: Cannot be combined
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [terms-clarity]
+  - assertion_id: OFFER-ASSERT-WINDOW
+    source_field: urgency_basis
+    statement: Verified offer end timestamp
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [time-bound]
 prohibited_claims: [Lowest price ever]
 sources: [approved-offer-sheet-v2]
 unknowns: []
