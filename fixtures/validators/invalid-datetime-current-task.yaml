@@ -1,0 +1,25 @@
+schema_version: 0.1.0
+id: EXAMPLE-001
+title: Demonstrate one bounded project task
+phase: 1
+goal: Demonstrate the complete Current Task contract without authorizing real project work.
+in_scope:
+  - one state-contract example
+out_of_scope:
+  - production implementation
+inputs:
+  - docs/STATE_CONTRACTS.md
+expected_outputs:
+  - fixtures/state-contracts/current-task.example.yaml
+acceptance_criteria:
+  - every required field is present
+  - paths are repository-relative
+allowed_paths:
+  - fixtures/state-contracts/current-task.example.yaml
+required_validation:
+  - validate against schemas/current-task.schema.json
+authorized_by: fixture-author
+authorized_at: "2026-02-31T09:00:00Z"
+started_at: "2026-07-23T09:01:00+08:00"
+completed_at: "2026-07-23T09:15:00+08:00"
+status: completed

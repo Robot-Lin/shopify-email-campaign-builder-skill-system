@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopify-email-builder.local/schemas/reference-provenance.schema.json",
+  "title": "Reference Provenance Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_id",
+    "title",
+    "source_type",
+    "source_kind",
+    "canonical_url",
+    "repository",
+    "current_activity",
+    "exact_paths_reviewed",
+    "license",
+    "license_evidence",
+    "pinned_commit",
+    "last_verified",
+    "verification_state",
+    "relevant_capabilities",
+    "concepts_to_borrow",
+    "content_not_to_copy",
+    "platform_assumptions",
+    "known_issues",
+    "security_risks",
+    "compatibility_risks",
+    "adoption_decision"
+  ],
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "source_id": {
+      "type": "string",
+      "pattern": "^REF-[A-Z0-9-]+$"
+    },
+    "title": { "type": "string", "minLength": 3 },
+    "source_type": { "enum": ["official", "community"] },
+    "source_kind": {
+      "enum": ["standard", "documentation", "repository", "compatibility-data", "case-study"]
+    },
+    "canonical_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "repository": {
+      "oneOf": [
+        { "type": "string", "format": "uri" },
+        { "type": "null" }
+      ]
+    },
+    "current_activity": { "type": "string", "minLength": 3 },
+    "exact_paths_reviewed": { "$ref": "#/$defs/stringList" },
+    "license": { "type": ["string", "null"] },
+    "license_evidence": { "type": ["string", "null"] },
+    "pinned_commit": {
+      "oneOf": [
+        { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+        { "type": "null" }
+      ]
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    },
+    "verification_state": {
+      "enum": ["verified-fact", "reasonable-inference", "hypothesis"]
+    },
+    "relevant_capabilities": { "$ref": "#/$defs/stringList" },
+    "concepts_to_borrow": { "$ref": "#/$defs/stringList" },
+    "content_not_to_copy": { "$ref": "#/$defs/stringList" },
+    "platform_assumptions": { "$ref": "#/$defs/stringList" },
+    "known_issues": { "$ref": "#/$defs/stringList" },
+    "security_risks": { "$ref": "#/$defs/stringList" },
+    "compatibility_risks": { "$ref": "#/$defs/stringList" },
+    "adoption_decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "rationale"],
+      "properties": {
+        "status": { "enum": ["adopt", "adapt", "reference-only", "reject", "pending"] },
+        "rationale": { "type": "string", "minLength": 10 }
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "stringList": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

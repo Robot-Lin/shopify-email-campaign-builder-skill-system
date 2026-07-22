@@ -1,0 +1,33 @@
+schema_version: 0.1.0
+source_id: REF-{{SOURCE-ID}}
+title: "{{Source title}}"
+source_type: official
+source_kind: documentation
+canonical_url: "https://example.com/canonical-source"
+repository: null
+current_activity: "{{Release, commit, or accessibility evidence}}"
+exact_paths_reviewed:
+  - "{{page, section, or repository path}}"
+license: null
+license_evidence: "{{License file, page, or null}}"
+pinned_commit: null
+last_verified: "YYYY-MM-DD"
+verification_state: verified-fact
+relevant_capabilities:
+  - "{{capability}}"
+concepts_to_borrow:
+  - "{{concept, not copied text}}"
+content_not_to_copy:
+  - "{{source-specific implementation or incompatible rule}}"
+platform_assumptions:
+  - "{{assumption or none}}"
+known_issues:
+  - "{{issue or none known}}"
+security_risks:
+  - "{{risk or none identified after audit}}"
+compatibility_risks:
+  - "{{risk or none identified}}"
+adoption_decision:
+  status: adapt
+  rationale: "{{Why this source is adopted, adapted, reference-only, rejected, or pending.}}"
+notes: "{{Optional clarification}}"

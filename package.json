@@ -1,0 +1,13 @@
+{
+  "name": "shopify-email-campaign-builder-skills",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node scripts/validate-project.mjs --all",
+    "test": "node scripts/test-validators.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

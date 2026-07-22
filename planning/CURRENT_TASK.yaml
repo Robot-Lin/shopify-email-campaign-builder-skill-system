@@ -1,56 +1,74 @@
 schema_version: 0.1.0
-id: P1-002
-title: Define state and session contracts
+id: P1-900
+title: Complete remaining Phase 1 operating system foundation
 phase: 1
-goal: Define authoritative formats, lifecycle rules, and examples for Current Task, Handoff, Session Log, and project Decision Log so project state remains consistent across sessions and platforms.
+goal: Complete Phase 1 by adding the canonical Skill authoring template and provenance contract, dependency-free validators, negative and positive fixtures, and one local validation command.
 in_scope:
-  - task lifecycle and state authority rules
-  - Current Task JSON Schema and YAML example
-  - Decision Record JSON Schema and JSONL example
-  - required Markdown contracts and examples for Handoff and Session Log
-  - backlog, status, handoff, and session synchronization rules
+  - P1-003 canonical Skill template and reference provenance contract
+  - P1-004 basic JSON, YAML-contract, Skill, and project-state validators
+  - P1-005 positive and negative validator fixtures
+  - one dependency-free local validation command
+  - README entry point and Phase 1 state reconciliation
+  - independent Sub-agent review before commit
 out_of_scope:
-  - validator implementation
-  - hooks or automation
-  - canonical Skill template
-  - business Skills or campaign artifacts
+  - formal EDM business Skills
+  - Shopify email components or Liquid
+  - Phase 2 Brief and context implementation
+  - hooks, adapters, production integration, or campaign sending
 inputs:
   - docs/PROJECT_OPERATING_RULES.md
-  - docs/DATA_CONTRACTS.md
-  - planning/CURRENT_TASK.yaml
-  - planning/BACKLOG.yaml
-  - planning/PROJECT_STATUS.md
-  - planning/HANDOFF.md
+  - docs/STATE_CONTRACTS.md
+  - docs/SKILL_MAP.md
+  - planning/ROADMAP.md
+  - schemas/current-task.schema.json
+  - schemas/decision-record.schema.json
 expected_outputs:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - docs/PROJECT_OPERATING_RULES.md
+  - docs/SKILL_AUTHORING_STANDARD.md
   - docs/STATE_CONTRACTS.md
-  - schemas/current-task.schema.json
-  - schemas/decision-record.schema.json
-  - fixtures/state-contracts/
-  - planning/DECISION_LOG.jsonl
+  - schemas/reference-provenance.schema.json
+  - references/provenance/
+  - skills/_template/
+  - scripts/validate-project.mjs
+  - scripts/test-validators.mjs
+  - fixtures/validators/
+  - package.json
 acceptance_criteria:
-  - authority and synchronization rules are unambiguous
-  - Current Task and Decision Record schemas are valid JSON
-  - examples contain every required field or heading
-  - task transitions preserve exactly one active task
-  - actual project state is synchronized at completion
+  - Skill template matches the open Agent Skills core and keeps platform extensions optional
+  - provenance records require exact source, verification, adoption, and risk fields
+  - validators reject malformed JSON, duplicate YAML keys, invalid Skill metadata, and invalid provenance
+  - one command runs fixture tests and validates the repository
+  - independent Sub-agent review reports no blocking issues
+  - P1-003 through P1-005 and Phase 1 are marked complete
 allowed_paths:
+  - README.md
+  - AGENTS.md
+  - CLAUDE.md
+  - docs/PROJECT_OPERATING_RULES.md
+  - docs/SKILL_AUTHORING_STANDARD.md
   - docs/STATE_CONTRACTS.md
-  - schemas/current-task.schema.json
-  - schemas/decision-record.schema.json
-  - fixtures/state-contracts/
+  - schemas/reference-provenance.schema.json
+  - references/provenance/
+  - skills/_template/
+  - scripts/
+  - fixtures/validators/
+  - package.json
   - planning/CURRENT_TASK.yaml
   - planning/BACKLOG.yaml
+  - planning/ROADMAP.md
   - planning/PROJECT_STATUS.md
   - planning/HANDOFF.md
   - planning/DECISION_LOG.jsonl
   - sessions/
 required_validation:
-  - JSON parse and schema structure check
-  - example required-field and required-heading check
-  - state synchronization check
+  - node scripts/validate-project.mjs --all
+  - independent Sub-agent review
   - changed-files scope check
 authorized_by: user
-authorized_at: "2026-07-23T00:36:33+08:00"
-started_at: "2026-07-23T00:36:33+08:00"
-completed_at: "2026-07-23T00:39:00+08:00"
+authorized_at: "2026-07-23T00:47:00+08:00"
+started_at: "2026-07-23T00:47:00+08:00"
+completed_at: "2026-07-23T01:35:00+08:00"
 status: completed

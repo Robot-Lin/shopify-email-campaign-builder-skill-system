@@ -43,23 +43,23 @@ Do not load all campaign history, all references, or all Skills at startup.
 
 ## 3. Current Task gate
 
-- A session may make scoped project changes only when exactly one Current Task exists and its goal, outputs, acceptance criteria, allowed paths, and validation are understandable.
+- A session may make scoped project changes only when exactly one Current Task exists and its goal, outputs, acceptance criteria, allowed paths, and validation are understandable. The task defaults to one atomic item but may be an explicitly authorized bounded phase batch.
 - `ready` permits starting the declared task. Set or report `in_progress` when work begins if the task state format supports it.
 - `completed` means stop implementation. Do not begin the recommended next task until it becomes the explicitly authorized Current Task.
 - When the Current Task is missing, ambiguous, internally contradictory, or requests materially different outcomes, perform only read-only diagnosis and request direction.
 - If safe progress is possible under a narrow reasonable interpretation, state the interpretation and proceed within the declared boundary.
 
-## 4. One atomic task
+## 4. Default atomic work and authorized phase batches
 
-Each session completes at most one atomic task:
+By default, each session completes at most one atomic task. A user may explicitly authorize a bounded phase batch; in that case the phase becomes the review, validation, state-update, and commit boundary:
 
-- one goal;
+- one atomic goal, or one explicitly named phase outcome;
 - limited file ownership;
 - independently verifiable output;
 - no hidden start of the next roadmap item;
 - no opportunistic cleanup outside scope.
 
-Research, review, status updates, validation, session logging, and the task's completion commit are part of that one task. They are not additional roadmap tasks.
+Research, review, status updates, validation, session logging, and the completion commit are part of the authorized boundary. They are not additional roadmap tasks. A persistent multi-phase goal authorizes automatic transition only after the current phase passes blocking review and receives its completion commit.
 
 ## 5. Write boundaries and ownership
 
@@ -124,7 +124,7 @@ Campaign evidence remains in campaign packages. Shared memory preserves `raw`, `
 ## 10. Git and rollback
 
 - Keep the repository recoverable. Inspect Git state before editing and before committing.
-- Every completed atomic task receives one dedicated completion commit after validation and state/Handoff/session updates.
+- Every completed atomic task or explicitly authorized phase batch receives one dedicated completion commit after validation and state/Handoff/session updates.
 - Stage only files belonging to the current task plus explicitly authorized repository metadata.
 - Use a concise commit message that names the task outcome.
 - Do not create a completion commit for unfinished or failing work. If the user explicitly requests an interim checkpoint, label it as a checkpoint rather than completed work.

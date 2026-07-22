@@ -1,0 +1,5 @@
+schema_version: 0.1.0
+source_id: REF-INVALID-FIXTURE
+title: "Invalid provenance fixture"
+source_type: official
+source_kind: documentation

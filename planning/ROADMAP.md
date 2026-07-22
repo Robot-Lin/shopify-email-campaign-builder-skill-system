@@ -1,6 +1,6 @@
-# Atomic Roadmap
+# Roadmap and Completion Boundaries
 
-Only one item may be current. Completing an item does not authorize starting the next.
+Default: only one atomic item is current. An explicitly authorized phase batch may group its dependent items. A persistent user goal authorizes the next phase only after blocking review and the current phase completion commit.
 
 ## Phase 0 — Research and Architecture
 
@@ -8,11 +8,11 @@ Only one item may be current. Completing an item does not authorize starting the
 
 ## Phase 1 — Project Operating System
 
-- P1-001: Define the cross-platform project operating contract in shared rules plus minimal `AGENTS.md` and `CLAUDE.md`.
-- P1-002: Define Current Task, Handoff, Session Log, and Decision Log schemas and examples.
-- P1-003: Create the canonical Skill template and provenance contract.
-- P1-004: Implement basic YAML/JSON and Skill structure validators.
-- P1-005: Add validator fixtures and a single local validation command.
+- P1-001: Define the cross-platform project operating contract in shared rules plus minimal `AGENTS.md` and `CLAUDE.md`. **Done 2026-07-22.**
+- P1-002: Define Current Task, Handoff, Session Log, and Decision Log schemas and examples. **Done 2026-07-23.**
+- P1-003: Create the canonical Skill template and provenance contract. **Done 2026-07-23.**
+- P1-004: Implement basic YAML/JSON and Skill structure validators. **Done 2026-07-23.**
+- P1-005: Add validator fixtures and a single local validation command. **Done 2026-07-23.**
 
 ## Phase 2 — Brief and Context
 

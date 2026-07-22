@@ -1,0 +1,1 @@
+{"schema_version":"9.9.9","id":"bad","timestamp":"not-a-date","scope":"unknown","task_id":"bad","decision":"short","alternatives":[],"rationale":"short","evidence":[],"actor":"","approval":{"required":true,"state":"approved","approved_by":null,"approved_at":null},"reversibility":{"level":"unknown","method":"no"},"status":"active","unexpected":true}

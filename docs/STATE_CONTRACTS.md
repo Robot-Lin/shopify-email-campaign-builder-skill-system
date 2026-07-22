@@ -141,6 +141,26 @@ A conforming example is `fixtures/state-contracts/decision-record.example.jsonl`
 
 Before new writes, compare Current Task, Backlog, Project Status, Handoff, Session Log, and Git status. Repair only the minimum inconsistent state, document the repair in the current Session Log, and run validation again.
 
+## Canonical YAML subset
+
+Project-controlled YAML uses a deterministic subset so validation remains dependency-free and identical on Windows, macOS, and Linux.
+
+Allowed:
+
+- unquoted mapping keys matching letters, digits, underscore, and hyphen;
+- two-space indentation;
+- block mappings and sequences;
+- quoted or plain scalar strings, booleans, null, integers, and decimal numbers;
+- flow sequences containing scalar values.
+
+Rejected:
+
+- duplicate keys at any mapping depth;
+- tabs, odd indentation, trailing whitespace, and inline comments;
+- anchors, aliases, tags, merge keys, and document markers;
+- block scalars, flow mappings, unbalanced collections, and unclosed quotes.
+
+This is a project serialization contract, not a claim to parse arbitrary YAML. External YAML must be normalized or handled by an audited parser before entering authoritative project state.
 ## Validation boundary
 
 P1-002 defines contracts and fixtures only. P1-004 will implement deterministic validation. Until then, required checks are:

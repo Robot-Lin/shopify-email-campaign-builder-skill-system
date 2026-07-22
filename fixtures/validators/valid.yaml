@@ -1,0 +1,6 @@
+schema_version: 0.1.0
+fixture: valid
+items:
+  - one
+quoted_ampersand: "R&D &innovation"
+quoted_alias_text: "use *literal text"

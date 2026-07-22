@@ -1,31 +1,31 @@
 # Project Status
 
-- Overall phase: Phase 1 in progress.
-- Completed tasks: P0-001 research and architecture baseline; P1-001 cross-platform project operating contract; P1-002 state and session contracts.
-- Current task: P1-002 completed. No next task is authorized.
+- Overall phase: Phase 1 complete; Phase 2 is next under the user's persistent multi-phase authorization.
+- Completed tasks: P0-001; P1-001 through P1-005; P1-900 Phase 1 completion batch.
+- Current task: P1-900 completed. Phase 2 begins only after the Phase 1 completion commit exists.
 - Architecture: thin orchestrator + bounded canonical Skills + typed artifacts + human gates.
-- Engineering framework: provisional MJML-first evaluation; no final selection.
-- Operating contract: canonical shared rules plus Codex and Claude Code entry files.
-- State contract: Current Task YAML, human-readable Markdown Handoff and Session Log, append-only JSONL Decision Log.
-- Git: initialized on `main`; every completed atomic task has one dedicated rollback commit.
-- Formal business Skills: none.
-- Production integrations or credentials: none.
-- Campaigns and memory entries: none.
+- Operating contract: supports default atomic tasks and explicitly authorized phase batches with one reviewed completion commit per boundary.
+- Skill authoring: canonical portable template, one-source provenance records, and platform-specific metadata isolated from business Skills.
+- Validation: dependency-free canonical YAML parser, supported JSON Schema evaluator, project/state/Skill/provenance checks, and adversarial fixtures.
+- Formal EDM business Skills: none; implementation begins in Phase 2.
+- Production integrations, credentials, campaigns, and memory entries: none.
 
 ## Blocking issues
 
-None for P1-002.
+None for Phase 1.
 
 ## Validation state
 
-- Both JSON Schemas and all JSONL records parse as JSON.
-- Schema root policies, required-field examples, Markdown headings/labels, active-task synchronization, path scope, and diff hygiene passed locally.
-- No validator library was installed; deterministic validator implementation remains P1-004.
+- `node scripts/validate-project.mjs --all`: PASS, 22 positive/adversarial fixtures and project validation.
+- JavaScript syntax checks passed for all validator modules.
+- Independent Skill portability/provenance review: no blocking or non-blocking issues after remediation.
+- Independent Validator review: no blocking issues after three targeted remediation passes.
+- Changed-path scope and Git diff checks are required again immediately before commit.
+- The local npm launcher is broken outside this repository; the canonical direct Node command works and requires no installed packages.
 
 ## Open hypotheses
 
-- MJML Liquid-token round trip.
-- Merged Brief/strategy Skill trigger quality.
-- Cross-platform adapter generation without drift.
-- Reliable visual anti-template rubric calibration.
-- The P1-004 validator must explicitly enable JSON Schema `date-time` format assertions; support varies by validator.
+- Brief/strategy merged-Skill trigger quality remains untested until Phase 2 behavioral evals.
+- Cross-platform adapter generation without drift remains untested until real canonical Skills exist.
+- MJML Liquid-token round trip and email-client engineering hypotheses remain Phase 6 work.
+- Visual anti-template rubric calibration remains Phase 4/7 work.

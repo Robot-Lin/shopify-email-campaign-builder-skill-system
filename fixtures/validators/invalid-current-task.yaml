@@ -1,0 +1,24 @@
+schema_version: 0.1.0
+id: INVALID-001
+title: Invalid completed task fixture
+phase: 99
+goal: This fixture violates phase, status conditions, and the additional-property policy.
+in_scope:
+  - validation
+out_of_scope:
+  - production
+inputs:
+  - docs/example.md
+expected_outputs:
+  - fixtures/example.yaml
+acceptance_criteria:
+  - fixture is rejected
+allowed_paths:
+  - C:\absolute\path
+required_validation:
+  - reject invalid state
+authorized_by: fixture
+authorized_at: "not-a-date"
+started_at: "2026-07-23T01:00:00+08:00"
+status: completed
+unexpected: forbidden

@@ -1,0 +1,33 @@
+schema_version: 9.9.9
+source_id: invalid
+title: x
+source_type: official
+source_kind: documentation
+canonical_url: "https://"
+repository: "not-a-url"
+current_activity: x
+exact_paths_reviewed:
+  - guide
+license: null
+license_evidence: null
+pinned_commit: bad
+last_verified: "2026-99-99"
+verification_state: verified-fact
+relevant_capabilities:
+  - validation
+concepts_to_borrow:
+  - evidence
+content_not_to_copy:
+  - prose
+platform_assumptions:
+  - none
+known_issues:
+  - none
+security_risks:
+  - none
+compatibility_risks:
+  - none
+adoption_decision:
+  status: reference-only
+  rationale: "This record is intentionally invalid."
+unexpected: forbidden

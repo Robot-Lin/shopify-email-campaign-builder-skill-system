@@ -1,0 +1,34 @@
+schema_version: 0.1.0
+source_id: REF-AGENT-SKILLS-SPEC
+title: "Agent Skills Specification"
+source_type: official
+source_kind: standard
+canonical_url: "https://agentskills.io/specification"
+repository: null
+current_activity: "Verified accessible on 2026-07-23"
+exact_paths_reviewed:
+  - "Specification: directory structure, frontmatter, progressive disclosure, validation"
+license: null
+license_evidence: null
+pinned_commit: null
+last_verified: "2026-07-23"
+verification_state: verified-fact
+relevant_capabilities:
+  - "Portable SKILL.md format"
+  - "Progressive disclosure"
+concepts_to_borrow:
+  - "Required name and description metadata"
+  - "Relative supporting-file references"
+content_not_to_copy:
+  - "Example domain instructions unrelated to EDM"
+platform_assumptions:
+  - "Host implementations may add optional frontmatter fields"
+known_issues:
+  - "allowed-tools is experimental"
+security_risks:
+  - "Bundled scripts remain executable untrusted code until audited"
+compatibility_risks:
+  - "Platform extensions may not be portable"
+adoption_decision:
+  status: adopt
+  rationale: "Use the open core as the only canonical business Skill format."

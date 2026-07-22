@@ -1,0 +1,32 @@
+schema_version: 0.1.0
+source_id: REF-VALID-FIXTURE
+title: "Valid provenance fixture"
+source_type: official
+source_kind: documentation
+canonical_url: "https://example.com/docs"
+repository: null
+current_activity: "Verified accessible on 2026-07-23"
+exact_paths_reviewed:
+  - "guide"
+license: null
+license_evidence: null
+pinned_commit: null
+last_verified: "2026-07-23"
+verification_state: verified-fact
+relevant_capabilities:
+  - "validation"
+concepts_to_borrow:
+  - "structured evidence"
+content_not_to_copy:
+  - "example prose"
+platform_assumptions:
+  - "none"
+known_issues:
+  - "none"
+security_risks:
+  - "none"
+compatibility_risks:
+  - "none"
+adoption_decision:
+  status: reference-only
+  rationale: "Use only as a deterministic positive fixture."
