@@ -1,0 +1,63 @@
+schema_version: 0.1.0
+updated_at: 2026-07-22
+items:
+  - id: P1-001
+    title: Define cross-platform project operating contract
+    phase: 1
+    priority: P0
+    status: ready
+    depends_on: [P0-001]
+  - id: P1-002
+    title: Define state and session schemas
+    phase: 1
+    priority: P0
+    status: backlog
+    depends_on: [P1-001]
+  - id: P1-003
+    title: Create canonical Skill template and provenance contract
+    phase: 1
+    priority: P0
+    status: backlog
+    depends_on: [P1-001]
+  - id: P1-004
+    title: Implement basic artifact and Skill validators
+    phase: 1
+    priority: P0
+    status: backlog
+    depends_on: [P1-002, P1-003]
+  - id: P1-005
+    title: Add validator fixtures and one validation command
+    phase: 1
+    priority: P0
+    status: backlog
+    depends_on: [P1-004]
+  - id: P2-001
+    title: Finalize Campaign Brief schema and fixtures
+    phase: 2
+    priority: P0
+    status: backlog
+    depends_on: [P1-005]
+  - id: P4-001
+    title: Research six email design archetypes
+    phase: 4
+    priority: P1
+    status: backlog
+    depends_on: [P3-004]
+  - id: P6-001
+    title: Run email framework comparison spike
+    phase: 6
+    priority: P0
+    status: backlog
+    depends_on: [P5-003]
+  - id: R-001
+    title: Reverify Shopify Messaging supported variables before adapter work
+    phase: 6
+    priority: P0
+    status: backlog
+    depends_on: []
+  - id: R-002
+    title: Reverify Claude Code and Codex adapter paths/config formats
+    phase: 1
+    priority: P0
+    status: backlog
+    depends_on: []

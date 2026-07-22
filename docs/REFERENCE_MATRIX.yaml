@@ -1,0 +1,388 @@
+schema_version: 0.1.0
+last_verified: 2026-07-22
+verification_note: Repositories were read-only shallow-cloned or reviewed from official file pages. No third-party Skill was installed or executed.
+references:
+  - name: Agent Skills Specification and Best Practices
+    repository: https://agentskills.io/specification
+    exact_paths_reviewed:
+      - https://agentskills.io/specification
+      - https://agentskills.io/skill-creation/best-practices
+    category: agent-skill-standard
+    current_activity: official pages crawled within two months of verification
+    license: documentation terms not audited for content reuse
+    source_type: official
+    relevant_capabilities: [skill format, frontmatter, progressive disclosure, validation]
+    concepts_to_borrow: [concise SKILL.md, conditional references, relative paths, focused resources]
+    content_not_to_copy: [documentation prose]
+    platform_assumptions: implementation-neutral open format; optional fields vary by client
+    known_issues: allowed-tools is experimental; client support is not uniform
+    security_risks: scripts and referenced resources still require independent audit
+    compatibility_risks: spec compliance alone does not prove Claude Code or Codex behavior
+    pinned_commit: not-applicable
+    last_verified: 2026-07-22
+    adoption_decision: adopt format and disclosure principles
+
+  - name: Anthropic Skills and skill-creator
+    repository: https://github.com/anthropics/skills
+    exact_paths_reviewed: [README.md, skills/skill-creator/SKILL.md, template/, THIRD_PARTY_NOTICES.md]
+    category: agent-skill-reference
+    current_activity: active; last audited commit 2026-07-16
+    license: mixed; many examples Apache-2.0, document skills source-available; verify per directory
+    source_type: official
+    relevant_capabilities: [skill anatomy, resource planning, initialization, validation, progressive disclosure]
+    concepts_to_borrow: [degrees of freedom, scripts for deterministic work, forward-testing]
+    content_not_to_copy: [document-skill code, skill-creator prose, platform-specific installation]
+    platform_assumptions: primarily Anthropic/Claude examples
+    known_issues: repository is demonstrative and contains mixed licensing
+    security_risks: installed Skills may include scripts and dependencies
+    compatibility_risks: Anthropic metadata/extensions are not automatically portable
+    pinned_commit: fa0fa64bdc967915dc8399e803be67759e1e62b8
+    last_verified: 2026-07-22
+    adoption_decision: borrow design method only; no installation
+
+  - name: OpenAI Codex Skills, Customization, Subagents, Hooks, and Skill Evals
+    repository: https://learn.chatgpt.com/docs/build-skills
+    exact_paths_reviewed:
+      - https://learn.chatgpt.com/docs/build-skills
+      - https://learn.chatgpt.com/docs/customization/overview
+      - https://learn.chatgpt.com/docs/agent-configuration/subagents
+      - https://learn.chatgpt.com/docs/hooks
+      - https://developers.openai.com/blog/eval-skills
+    category: codex-platform
+    current_activity: current official documentation on verification date
+    license: documentation terms not audited for content reuse
+    source_type: official
+    relevant_capabilities: [repo skills, AGENTS.md, subagents, hooks, sandbox, eval trace]
+    concepts_to_borrow: [complementary customization layers, small AGENTS.md, prompt-trace-artifact-check-score]
+    content_not_to_copy: [sample Skill prose, platform configuration into canonical core]
+    platform_assumptions: Codex and ChatGPT Work-mode surfaces
+    known_issues: paths and feature maturity can change
+    security_risks: non-managed hooks must be reviewed and trusted
+    compatibility_risks: Codex hook and agent schemas differ from Claude Code
+    pinned_commit: not-applicable
+    last_verified: 2026-07-22
+    adoption_decision: authoritative for Codex adapter; reverify before implementation
+
+  - name: Claude Code Skills, Subagents, Memory, and Hooks
+    repository: https://code.claude.com/docs/en/skills
+    exact_paths_reviewed:
+      - https://code.claude.com/docs/en/skills
+      - https://code.claude.com/docs/en/sub-agents
+      - https://code.claude.com/docs/en/hooks
+      - https://code.claude.com/docs/en/hooks-guide
+      - https://code.claude.com/docs/en/memory
+    category: claude-code-platform
+    current_activity: current official documentation on verification date
+    license: documentation terms not audited for content reuse
+    source_type: official
+    relevant_capabilities: [project skills, custom agents, worktrees, permissions, memory, hooks]
+    concepts_to_borrow: [fresh subagent context, scoped tools, command-hook determinism]
+    content_not_to_copy: [platform config into canonical business Skills]
+    platform_assumptions: Claude Code
+    known_issues: some agent/hook features are experimental or version-sensitive
+    security_risks: bypass permission modes and shell hooks can expand write/network scope
+    compatibility_risks: config is not Codex-compatible
+    pinned_commit: not-applicable
+    last_verified: 2026-07-22
+    adoption_decision: authoritative for Claude adapter; reverify before implementation
+
+  - name: marketingskills
+    repository: https://github.com/coreyhaines31/marketingskills
+    exact_paths_reviewed:
+      - skills/product-marketing/SKILL.md
+      - skills/emails/SKILL.md
+      - skills/emails/references/
+      - skills/offers/SKILL.md
+      - skills/copywriting/SKILL.md
+      - skills/copy-editing/SKILL.md
+      - skills/analytics/SKILL.md
+      - skills/ab-testing/SKILL.md
+      - skills/*/evals/evals.json
+      - LICENSE
+    category: marketing-skills
+    current_activity: active; audited commit dated 2026-07-16
+    license: MIT
+    source_type: community
+    relevant_capabilities: [shared marketing context, email strategy, offers, copy, editing, analytics, eval cases]
+    concepts_to_borrow: [explicit skill routing, shared product context, focused references, trigger evals]
+    content_not_to_copy: [generic web-copy rules, sequence templates, exact prose]
+    platform_assumptions: broad agent compatibility; some legacy Claude paths
+    known_issues: email material emphasizes sequences and general marketing more than Shopify campaign production
+    security_risks: installation supply-chain risk; audit every script/dependency at selected commit
+    compatibility_risks: shared context path conventions require adapter translation
+    pinned_commit: 67264763cb107d61749f418d081c56e5bcbc0209
+    last_verified: 2026-07-22
+    adoption_decision: borrow boundaries/context/eval patterns; re-author domain logic
+
+  - name: Email Marketing Bible
+    repository: https://github.com/CosmoBlk/email-marketing-bible
+    exact_paths_reviewed: [SKILL.md, README.md, LICENSE]
+    category: email-marketing-knowledge
+    current_activity: active; audited commit dated 2026-06-30
+    license: MIT
+    source_type: community
+    relevant_capabilities: [lifecycle, segmentation, deliverability, metrics, ecommerce playbooks]
+    concepts_to_borrow: [evidence mindset, lifecycle taxonomy, two-reader email concept]
+    content_not_to_copy: [monolithic knowledge base, sending workflows, exact playbooks]
+    platform_assumptions: broad email operations and Claude-style usage
+    known_issues: one roughly 5,000-word SKILL.md weakens progressive disclosure; scope exceeds MVP
+    security_risks: operational sending guidance must not grant production authority
+    compatibility_risks: platform/ESP assumptions are not Shopify Messaging validation
+    pinned_commit: ff526b0712dad8737caaf0bb8ccf65ac6509140c
+    last_verified: 2026-07-22
+    adoption_decision: research source only
+
+  - name: email-marketing-skill
+    repository: https://github.com/jacquescorbytuech/email-marketing-skill
+    exact_paths_reviewed:
+      - email-marketing/SKILL.md
+      - email-marketing/authentication.md
+      - email-marketing/automation-and-sequences.md
+      - email-marketing/copywriting.md
+      - email-marketing/deliverability.md
+      - email-marketing/segmentation-and-data.md
+      - LICENSE
+    category: email-marketing-knowledge
+    current_activity: maintained; audited commit dated 2026-03-16
+    license: MIT
+    source_type: community
+    relevant_capabilities: [authentication, list, segmentation, copy, automation, deliverability]
+    concepts_to_borrow: [short router file with topic references]
+    content_not_to_copy: [broad course content, lifecycle automation scope]
+    platform_assumptions: Claude Skill; ESP-neutral
+    known_issues: lacks campaign artifact pipeline, Shopify constraints, and visual production depth
+    security_risks: legal/deliverability advice can become stale
+    compatibility_risks: informational guidance is not deterministic validation
+    pinned_commit: f3d90af77591104ebad0cad0b412bc3fab72e01c
+    last_verified: 2026-07-22
+    adoption_decision: borrow disclosure structure only
+
+  - name: email-design
+    repository: https://github.com/CosmoBlk/email-design
+    exact_paths_reviewed: [SKILL.md, README.md, LICENSE]
+    category: email-creative-design
+    current_activity: recent; audited commit dated 2026-05-06
+    license: MIT
+    source_type: community
+    relevant_capabilities: [email archetypes, brand context, anti-template heuristics, screenshot workflow]
+    concepts_to_borrow: [explicit archetype choice, first-screen reasoning, anti-slop review]
+    content_not_to_copy: [absolute visual rules, exact archetype prose, tool-specific workflow]
+    platform_assumptions: Claude Code and browser/screenshot tools
+    known_issues: single 363-line Skill; visual claims need calibrated fixtures and operator validation
+    security_risks: referenced brand assets or remote images may carry untrusted content
+    compatibility_risks: design guidance does not prove client or Shopify compatibility
+    pinned_commit: c56bfe098203dcf2d77b7bf06e6868363e8647d9
+    last_verified: 2026-07-22
+    adoption_decision: borrow concepts; build original email-specific rubric
+
+  - name: interface-design
+    repository: https://github.com/Dammyjay93/interface-design
+    exact_paths_reviewed:
+      - .claude/skills/interface-design/SKILL.md
+      - reference/system-template.md
+      - reference/examples/system-precision.md
+      - reference/examples/system-warmth.md
+      - .githooks/pre-commit
+      - LICENSE
+    category: design-system-reference
+    current_activity: active; audited commit dated 2026-06-20
+    license: MIT
+    source_type: community
+    relevant_capabilities: [persistent design decisions, explicit systems, cross-session consistency]
+    concepts_to_borrow: [decision records, named visual systems, anti-generic critique]
+    content_not_to_copy: [web UI layout rules, component patterns, interface heuristics]
+    platform_assumptions: product-interface design in Claude Code
+    known_issues: wrong medium for marketing email if copied directly
+    security_risks: repository hook must not be installed without audit
+    compatibility_risks: CSS/UI recommendations may fail email clients
+    pinned_commit: 2f9be3206855bcb2d1d0af262c8bae25cba6658d
+    last_verified: 2026-07-22
+    adoption_decision: borrow memory/decision model only
+
+  - name: MJML
+    repository: https://github.com/mjmlio/mjml
+    exact_paths_reviewed: [README.md, LICENSE.md, packages/mjml-core/, packages/mjml-cli/, packages/mjml-validator/, https://documentation.mjml.io/]
+    category: email-engineering-framework
+    current_activity: active; audited v5.4.0 commit dated 2026-06-29
+    license: MIT
+    source_type: community
+    relevant_capabilities: [responsive compilation, table HTML, validation, CSS inline, template token controls]
+    concepts_to_borrow: [semantic source plus deterministic compile, strict validation, token-preservation options]
+    content_not_to_copy: [framework source, untested default components]
+    platform_assumptions: Node-based build; ESP-neutral HTML output
+    known_issues: abstraction can emit large/opaque HTML; compiler success is not inbox proof
+    security_risks: includes/dependencies and remote API use must be constrained; prefer local pinned compiler
+    compatibility_risks: Shopify Liquid constructs require round-trip fixtures; Gmail size and Outlook output need checks
+    pinned_commit: 6c01d35af5da14108b86bbf052232e99de7ca755
+    last_verified: 2026-07-22
+    adoption_decision: first framework to spike; not yet selected
+
+  - name: React Email and official React Email Skill
+    repository: https://github.com/resend/react-email
+    exact_paths_reviewed: [README.md, skills/react-email/SKILL.md, skills/react-email/references/]
+    category: email-engineering-framework
+    current_activity: very active; official pages showed 2026 releases
+    license: MIT
+    source_type: official
+    relevant_capabilities: [React components, local preview, HTML/plain-text render, accessibility, editor]
+    concepts_to_borrow: [component contracts, preview props, plain-text generation, content accessibility checks]
+    content_not_to_copy: [sending integration, React examples, template-variable prohibition]
+    platform_assumptions: Node, React, TypeScript; often transactional email/Resend
+    known_issues: 400-line Skill; statement that raw mustache tokens should not appear in JSX conflicts with direct Shopify Liquid authoring
+    security_risks: sending/API commands and dependency supply chain must be excluded from MVP
+    compatibility_risks: post-render Liquid injection adds a second transformation and regression surface
+    pinned_commit: web-reviewed-canary-2026-07-22
+    last_verified: 2026-07-22
+    adoption_decision: framework-spike comparator and fallback
+
+  - name: Maizzle starter and framework
+    repository: https://github.com/maizzle/maizzle
+    exact_paths_reviewed: [README.md, package.json, emails/, tailwind.css, tsconfig.json]
+    category: email-engineering-framework
+    current_activity: active; audited starter commit dated 2026-06-16
+    license: no root license in audited starter; verify @maizzle/framework package before reuse
+    source_type: community
+    relevant_capabilities: [Tailwind/PostHTML pipeline, build environments, components, transforms]
+    concepts_to_borrow: [configurable build pipeline, source partials, environment-specific builds]
+    content_not_to_copy: [starter templates, latest dependency pin, Tailwind assumptions]
+    platform_assumptions: Node build with @maizzle/framework latest
+    known_issues: audited starter pins latest and is private; license/provenance belongs to framework package, not established by starter
+    security_risks: postinstall script and latest dependency require audit/pinning
+    compatibility_risks: more transforms increase Liquid token and maintenance risk
+    pinned_commit: 9fd85ab68d848c251da2faa39d4c48d9cf5ea056
+    last_verified: 2026-07-22
+    adoption_decision: later spike comparator; do not adopt yet
+
+  - name: Claude-Skills email-template-builder
+    repository: https://github.com/borghei/Claude-Skills
+    exact_paths_reviewed:
+      - marketing/email-template-builder/SKILL.md
+      - marketing/email-template-builder/scripts/render_size_analyzer.py
+      - marketing/email-template-builder/scripts/spam_score_checker.py
+      - marketing/email-template-builder/scripts/template_validator.py
+      - LICENSE
+    category: email-engineering-skill
+    current_activity: very active; audited commit dated 2026-07-21
+    license: Commons Clause condition plus MIT; selling restrictions require legal review
+    source_type: community
+    relevant_capabilities: [HTML validation, render size, spam heuristics, plain text]
+    concepts_to_borrow: [deterministic validator categories, separate scripts]
+    content_not_to_copy: [code, scoring rules, Skill prose]
+    platform_assumptions: multi-agent tools claimed; Python scripts
+    known_issues: Skill is 500+ lines and broad; license is not plain MIT
+    security_risks: scripts and dependencies require line-by-line audit before execution
+    compatibility_risks: generic HTML/ESP validation does not establish Shopify Messaging legality
+    pinned_commit: da5a8626632f08c5513b0f73add1bf8075ef83bd
+    last_verified: 2026-07-22
+    adoption_decision: concepts only; no code reuse
+
+  - name: skill-email-html-mjml
+    repository: https://github.com/framix-team/skill-email-html-mjml
+    exact_paths_reviewed: [README.md, email-html-mjml/SKILL.md]
+    category: email-engineering-skill
+    current_activity: recent; audited commit dated 2026-02-28
+    license: no license file found at audited commit; treat as all-rights-reserved
+    source_type: community
+    relevant_capabilities: [MJML workflow, Outlook heuristics, Liquid/Handlebars preservation ideas]
+    concepts_to_borrow: [head-first defaults, compile-and-size checks, token fixtures]
+    content_not_to_copy: [prose, implementation, absolute compatibility guarantees]
+    platform_assumptions: Claude Code, MJML 4.x, direct generated templates
+    known_issues: claims such as guaranteed rendering and zero stacking are stronger than audited evidence
+    security_risks: install commands and dependencies are unaudited
+    compatibility_risks: wrapping all Liquid in mj-raw may not cover tokens in attributes/CSS; needs Shopify fixtures
+    pinned_commit: 1953eeabc76c78ccd18a856acd5c2cc735d117a4
+    last_verified: 2026-07-22
+    adoption_decision: hypothesis source only; no copying or installation
+
+  - name: Mailchimp Email Blueprints
+    repository: https://github.com/mailchimp/email-blueprints
+    exact_paths_reviewed: [README.md, modular-template-patterns/, responsive-templates/, templates/]
+    category: email-html-patterns
+    current_activity: archived/stale; last audited commit 2014-05-16
+    license: CC BY-SA 3.0 Unported
+    source_type: official
+    relevant_capabilities: [legacy table patterns, responsive examples, modular template ideas]
+    concepts_to_borrow: [historical fallback patterns and test fixtures]
+    content_not_to_copy: [templates, Mailchimp merge tags, stale client assumptions]
+    platform_assumptions: Mailchimp and 2014-era clients
+    known_issues: more than a decade stale; share-alike license; not a current compatibility authority
+    security_risks: minimal code risk but stale guidance risk
+    compatibility_risks: current Outlook/Gmail/mobile behavior may differ
+    pinned_commit: 4d4daa85a8107baf128b88dd3baaf16137befb8e
+    last_verified: 2026-07-22
+    adoption_decision: historical reference only; no template reuse
+
+  - name: Shopify agent-skills
+    repository: https://github.com/Shopify/agent-skills
+    exact_paths_reviewed: [README.md, shopify-dev/SKILL.md, shopify-dev/scripts/search_docs.js, shopify-liquid/SKILL.md, shopify-liquid/scripts/search_docs.js, shopify-liquid/scripts/validate.js]
+    category: shopify-agent-reference
+    current_activity: generated upstream; audited commit dated 2026-04-01
+    license: no root license found at audited commit; verify upstream/per-skill terms
+    source_type: official
+    relevant_capabilities: [Shopify docs search, schema/assets, code validation, promptfoo evals]
+    concepts_to_borrow: [offline schema snapshots, docs search, code validation, generated skills]
+    content_not_to_copy: [Theme Liquid rules as Messaging rules, generated assets, scripts]
+    platform_assumptions: Shopify development surfaces and Claude-style Skills
+    known_issues: `shopify-liquid` is Theme Liquid; it does not establish Shopify Messaging variable legality
+    security_risks: huge generated assets/dependencies and networked docs search require audit
+    compatibility_risks: Windows long-path checkout failed in audit; generated repository is large
+    pinned_commit: 6b9ed0552d5116ee33d0e211dfa6681f2f5bdffe
+    last_verified: 2026-07-22
+    adoption_decision: use docs-search/validation concepts; keep Messaging allowlist separate
+
+  - name: Shopify AI Toolkit
+    repository: https://github.com/Shopify/Shopify-AI-Toolkit
+    exact_paths_reviewed: [README.md, LICENSE, plugin and skill manifests, MCP/tooling documentation]
+    category: shopify-platform-tooling
+    current_activity: active; audited commit dated 2026-07-16
+    license: MIT
+    source_type: official
+    relevant_capabilities: [Shopify docs, schemas, validation, store workflows, platform integration]
+    concepts_to_borrow: [authoritative retrieval, validator integration, optional tooling]
+    content_not_to_copy: [mutation workflows, platform plugin implementation, credentials]
+    platform_assumptions: supported coding agents and Shopify developer tooling
+    known_issues: broader than Messaging; store mutation capabilities exceed MVP authority
+    security_risks: live store access, credentials, network, and mutation tools require explicit approval and are out of scope
+    compatibility_risks: available validators may target themes/APIs rather than Messaging email context
+    pinned_commit: 556811e94dd45c795abe5c0b1bf6b5a4b098149d
+    last_verified: 2026-07-22
+    adoption_decision: optional future docs/validation integration only
+
+  - name: Shopify Messaging Custom Liquid and Email Best Practices
+    repository: https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/create-email/custom-liquid
+    exact_paths_reviewed:
+      - https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/create-email/custom-liquid
+      - https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/create-email/templates
+      - https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/best-practices/writing-best-practices
+    category: shopify-messaging-authority
+    current_activity: current help pages crawled within four weeks of verification
+    license: documentation terms; do not copy text
+    source_type: official
+    relevant_capabilities: [supported variables, required unsubscribe/tracking, size limits, accessibility, template behavior]
+    concepts_to_borrow: [versioned variable allowlist, context-specific variables, required-element checks]
+    content_not_to_copy: [documentation prose or examples as project code]
+    platform_assumptions: Shopify Messaging, not Theme/Flow/Notification Liquid
+    known_issues: supported variables and product naming can change
+    security_risks: incorrect variables may silently render null or fail campaign behavior
+    compatibility_risks: official platform acceptance does not prove all inbox-client rendering
+    pinned_commit: not-applicable
+    last_verified: 2026-07-22
+    adoption_decision: authoritative platform source; snapshot and reverify before adapter work
+
+  - name: Can I Email
+    repository: https://github.com/HTeuMeuLeu/caniemail
+    exact_paths_reviewed: [README.md, LICENSE, _features/, tests/, https://www.caniemail.com/]
+    category: email-client-compatibility-data
+    current_activity: active; audited commit dated 2026-07-20
+    license: MIT
+    source_type: community
+    relevant_capabilities: [feature support data, client/version evidence, test provenance]
+    concepts_to_borrow: [source-backed compatibility checks, versioned client risk references]
+    content_not_to_copy: [site UI, unsupported blanket claims]
+    platform_assumptions: feature-level client support, not whole-template certification
+    known_issues: support tables require interpretation and may lag newest client behavior
+    security_risks: low if consumed as pinned data; remote updates require provenance checks
+    compatibility_risks: a supported CSS feature can still fail in a specific composition
+    pinned_commit: 770fc00766a1b40f6fa1de4f15cc890abd57adc1
+    last_verified: 2026-07-22
+    adoption_decision: primary compatibility evidence source with pinned snapshots

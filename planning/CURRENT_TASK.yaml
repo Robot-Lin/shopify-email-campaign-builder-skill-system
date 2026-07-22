@@ -1,0 +1,44 @@
+id: P1-001
+title: Define cross-platform project operating contract
+phase: 1
+goal: Create one concise shared operating-rules source and minimal AGENTS.md and CLAUDE.md adapters so a new session reads the same task, scope, approval, validation, and handoff rules on both platforms.
+in_scope:
+  - shared stable project rules
+  - startup read order
+  - one-atomic-task enforcement
+  - write and approval boundaries
+  - validation and handoff update rules
+  - minimal AGENTS.md and CLAUDE.md routing
+out_of_scope:
+  - formal business Skills
+  - hooks or validators
+  - platform installation scripts
+  - campaign artifacts or email code
+inputs:
+  - docs/ARCHITECTURE.md
+  - docs/FILE_STRUCTURE.md
+  - planning/ROADMAP.md
+  - planning/HANDOFF.md
+expected_outputs:
+  - docs/PROJECT_OPERATING_RULES.md
+  - AGENTS.md
+  - CLAUDE.md
+acceptance_criteria:
+  - one canonical detailed rules source exists
+  - AGENTS.md and CLAUDE.md are concise and do not duplicate domain knowledge
+  - both adapters specify identical startup files, task boundary, approval rules, validation, and handoff duties
+  - current official platform path/config documentation is reverified and recorded
+  - no business Skill or hook is implemented
+allowed_paths:
+  - docs/PROJECT_OPERATING_RULES.md
+  - AGENTS.md
+  - CLAUDE.md
+  - planning/CURRENT_TASK.yaml
+  - planning/PROJECT_STATUS.md
+  - planning/HANDOFF.md
+  - sessions/
+required_validation:
+  - link/path existence check
+  - duplication review between shared and adapter files
+  - manual cross-platform rule parity checklist
+status: ready
