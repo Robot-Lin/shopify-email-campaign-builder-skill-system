@@ -1,0 +1,13 @@
+schema_version: 0.1.0
+evaluated_at: "2026-07-23T02:03:00+08:00"
+platforms: [codex, claude-code]
+result: pass
+checks:
+  - Both manifests resolve the same canonical Skill source.
+  - Generated destinations match current official project discovery paths.
+  - Sync removes stale destination-only files.
+  - Generated file inventories and SHA-256 hashes equal the canonical source.
+  - Each generated Skill passes the project Skill validator.
+known_limits:
+  - Claude Code CLI is not installed in this environment.
+  - Platform-native invocation is distinct from adapter package equivalence.

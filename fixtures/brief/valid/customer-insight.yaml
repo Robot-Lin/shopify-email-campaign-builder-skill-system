@@ -1,0 +1,12 @@
+schema_version: 0.1.0
+audience_id: engaged-viewers
+version: 1
+segment_definition: Subscribers with an eligible product view in the last 30 days and no purchase.
+customer_state: Product-aware non-purchasers
+awareness_stage: product-aware
+jobs: [Choose an appropriate product confidently]
+motivations: [Verified temporary value]
+objections: [Eligibility uncertainty]
+evidence: [approved-segment-definition]
+sources: [segment-brief-v1]
+unknowns: []

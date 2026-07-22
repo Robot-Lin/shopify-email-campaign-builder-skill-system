@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "https://shopify-email-builder.local/schemas/customer-insight.schema.json", "title": "Customer Insight", "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "audience_id", "version", "segment_definition", "customer_state", "awareness_stage", "jobs", "motivations", "objections", "evidence", "sources", "unknowns"],
+  "properties": { "schema_version": { "const": "0.1.0" }, "audience_id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }, "version": { "type": "integer", "minimum": 1 }, "segment_definition": { "type": "string", "minLength": 5 }, "customer_state": { "type": "string", "minLength": 5 }, "awareness_stage": { "enum": ["unaware", "problem-aware", "solution-aware", "product-aware", "most-aware", "unknown"] }, "jobs": { "$ref": "#/$defs/nonEmptyList" }, "motivations": { "$ref": "#/$defs/nonEmptyList" }, "objections": { "$ref": "#/$defs/nonEmptyList" }, "evidence": { "$ref": "#/$defs/nonEmptyList" }, "sources": { "$ref": "#/$defs/nonEmptyList" }, "unknowns": { "$ref": "#/$defs/stringList" } },
+  "$defs": { "stringList": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }, "nonEmptyList": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } } }
+}

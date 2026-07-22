@@ -1,6 +1,12 @@
 schema_version: 0.1.0
 updated_at: 2026-07-23
 items:
+  - id: P2-900
+    title: Complete Phase 2 Brief and Context foundation
+    phase: 2
+    priority: P0
+    status: completed
+    depends_on: [P1-005]
   - id: P1-900
     title: Complete remaining Phase 1 operating system foundation
     phase: 1
@@ -41,8 +47,38 @@ items:
     title: Finalize Campaign Brief schema and fixtures
     phase: 2
     priority: P0
-    status: backlog
+    status: completed
     depends_on: [P1-005]
+  - id: P2-002
+    title: Define brand product customer and offer context contracts
+    phase: 2
+    priority: P0
+    status: completed
+    depends_on: [P2-001]
+  - id: P2-003
+    title: Implement edm-context-strategy Brief stage
+    phase: 2
+    priority: P0
+    status: completed
+    depends_on: [P2-002]
+  - id: P2-004
+    title: Add Codex Brief behavioral evals
+    phase: 2
+    priority: P0
+    status: completed
+    depends_on: [P2-003]
+  - id: P2-005
+    title: Add Claude Code Brief package evals
+    phase: 2
+    priority: P0
+    status: completed
+    depends_on: [P2-003]
+  - id: P3-001
+    title: Finalize strategy and claim evidence contracts
+    phase: 3
+    priority: P0
+    status: backlog
+    depends_on: [P2-005]
   - id: P4-001
     title: Research six email design archetypes
     phase: 4
@@ -62,8 +98,8 @@ items:
     status: backlog
     depends_on: []
   - id: R-002
-    title: Reverify Claude Code and Codex adapter paths/config formats
+    title: Reverify Claude Code and Codex adapter paths and config formats
     phase: 1
     priority: P0
-    status: backlog
+    status: completed
     depends_on: []

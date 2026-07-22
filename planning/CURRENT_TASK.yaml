@@ -1,61 +1,53 @@
 schema_version: 0.1.0
-id: P1-900
-title: Complete remaining Phase 1 operating system foundation
-phase: 1
-goal: Complete Phase 1 by adding the canonical Skill authoring template and provenance contract, dependency-free validators, negative and positive fixtures, and one local validation command.
+id: P2-900
+title: Complete Phase 2 Brief and Context foundation
+phase: 2
+goal: Deliver validated Campaign Brief and context contracts, the canonical Brief-stage Skill, and equivalent Claude Code and Codex discovery evals.
 in_scope:
-  - P1-003 canonical Skill template and reference provenance contract
-  - P1-004 basic JSON, YAML-contract, Skill, and project-state validators
-  - P1-005 positive and negative validator fixtures
-  - one dependency-free local validation command
-  - README entry point and Phase 1 state reconciliation
-  - independent Sub-agent review before commit
+  - P2-001 Campaign Brief schema and positive missing conflict fixtures
+  - P2-002 brand product customer insight and offer context contracts
+  - P2-003 edm-context-strategy Brief stage only
+  - P2-004 Codex Brief trigger process output and adversarial evals
+  - P2-005 equivalent Claude Code Brief evals
+  - independent Sub-agent blocking review before commit
 out_of_scope:
-  - formal EDM business Skills
-  - Shopify email components or Liquid
-  - Phase 2 Brief and context implementation
-  - hooks, adapters, production integration, or campaign sending
+  - Message Strategy or creative directions
+  - design copy HTML MJML Liquid or components
+  - email sending publishing credentials or production access
 inputs:
-  - docs/PROJECT_OPERATING_RULES.md
-  - docs/STATE_CONTRACTS.md
+  - docs/DATA_CONTRACTS.md
   - docs/SKILL_MAP.md
-  - planning/ROADMAP.md
-  - schemas/current-task.schema.json
-  - schemas/decision-record.schema.json
+  - docs/SCOPE.md
+  - docs/SKILL_AUTHORING_STANDARD.md
+  - skills/_template/SKILL.md.template
 expected_outputs:
-  - README.md
-  - AGENTS.md
-  - CLAUDE.md
-  - docs/PROJECT_OPERATING_RULES.md
-  - docs/SKILL_AUTHORING_STANDARD.md
-  - docs/STATE_CONTRACTS.md
-  - schemas/reference-provenance.schema.json
-  - references/provenance/
-  - skills/_template/
+  - schemas/campaign-brief.schema.json
+  - schemas/brand-context.schema.json
+  - schemas/product-context.schema.json
+  - schemas/customer-insight.schema.json
+  - schemas/offer-context.schema.json
+  - skills/edm-context-strategy/
+  - fixtures/brief/
+  - evals/brief/
+  - adapters/claude-code/
+  - adapters/codex/
   - scripts/validate-project.mjs
-  - scripts/test-validators.mjs
-  - fixtures/validators/
-  - package.json
 acceptance_criteria:
-  - Skill template matches the open Agent Skills core and keeps platform extensions optional
-  - provenance records require exact source, verification, adoption, and risk fields
-  - validators reject malformed JSON, duplicate YAML keys, invalid Skill metadata, and invalid provenance
-  - one command runs fixture tests and validates the repository
+  - all Brief and context fixtures validate or fail for their declared reason
+  - Skill refuses skipped Brief gates unauthorized send and upstream strategy work
+  - Claude Code and Codex adapters discover the same canonical Skill without duplicated business logic
+  - deterministic and behavioral eval evidence covers positive negative missing conflict and adversarial cases
   - independent Sub-agent review reports no blocking issues
-  - P1-003 through P1-005 and Phase 1 are marked complete
 allowed_paths:
-  - README.md
-  - AGENTS.md
-  - CLAUDE.md
-  - docs/PROJECT_OPERATING_RULES.md
-  - docs/SKILL_AUTHORING_STANDARD.md
-  - docs/STATE_CONTRACTS.md
-  - schemas/reference-provenance.schema.json
-  - references/provenance/
-  - skills/_template/
+  - schemas/
+  - skills/edm-context-strategy/
+  - fixtures/brief/
+  - evals/brief/
+  - adapters/claude-code/
+  - adapters/codex/
   - scripts/
-  - fixtures/validators/
-  - package.json
+  - docs/DATA_CONTRACTS.md
+  - docs/SKILL_MAP.md
   - planning/CURRENT_TASK.yaml
   - planning/BACKLOG.yaml
   - planning/ROADMAP.md
@@ -65,10 +57,12 @@ allowed_paths:
   - sessions/
 required_validation:
   - node scripts/validate-project.mjs --all
+  - node scripts/test-brief.mjs
+  - node scripts/test-adapters.mjs
   - independent Sub-agent review
   - changed-files scope check
 authorized_by: user
-authorized_at: "2026-07-23T00:47:00+08:00"
-started_at: "2026-07-23T00:47:00+08:00"
-completed_at: "2026-07-23T01:35:00+08:00"
+authorized_at: "2026-07-23T01:40:00+08:00"
+started_at: "2026-07-23T01:40:00+08:00"
+completed_at: "2026-07-23T02:20:00+08:00"
 status: completed

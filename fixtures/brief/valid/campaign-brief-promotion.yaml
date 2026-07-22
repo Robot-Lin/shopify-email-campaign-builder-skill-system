@@ -1,0 +1,35 @@
+schema_version: 0.1.0
+artifact_id: BRIEF-SUMMER-2026
+artifact_type: brief
+campaign_id: summer-2026
+version: 1
+status: needs-approval
+created_at: "2026-07-23T01:45:00+08:00"
+updated_at: "2026-07-23T01:45:00+08:00"
+created_by: fixture-author
+source_artifacts: [brand-example-v1, product-context-summer-v1, engaged-viewers-v1, offer-summer-20-v1]
+scenario: promotion
+goal: Increase qualified purchases during the verified summer offer window.
+primary_action: Shop the eligible collection
+audience: Engaged subscribers who viewed the eligible collection in the last 30 days
+customer_state: Product-aware subscribers who have not purchased the eligible products
+awareness_stage: product-aware
+customer_ref: engaged-viewers
+product_refs: [product-context-summer]
+offer_ref: offer-summer-20
+reason_to_send_now: The verified offer runs from July 25 through July 27.
+primary_motivation: Buy a considered product at a verified temporary discount.
+primary_objections: [Uncertainty about which products qualify]
+proof: [Approved product specifications and offer terms]
+brand_ref: brand-example
+must_include: [Offer eligibility and end time]
+prohibited_claims: [Unverified scarcity or guaranteed outcomes]
+constraints: [One primary CTA, No email sending or publishing]
+assumptions: []
+critical_unknowns: []
+issues: []
+approval:
+  required: true
+  state: pending
+  approved_by: null
+  approved_at: null

@@ -1,31 +1,28 @@
 # Project Status
 
-- Overall phase: Phase 1 complete; Phase 2 is next under the user's persistent multi-phase authorization.
-- Completed tasks: P0-001; P1-001 through P1-005; P1-900 Phase 1 completion batch.
-- Current task: P1-900 completed. Phase 2 begins only after the Phase 1 completion commit exists.
-- Architecture: thin orchestrator + bounded canonical Skills + typed artifacts + human gates.
-- Operating contract: supports default atomic tasks and explicitly authorized phase batches with one reviewed completion commit per boundary.
-- Skill authoring: canonical portable template, one-source provenance records, and platform-specific metadata isolated from business Skills.
-- Validation: dependency-free canonical YAML parser, supported JSON Schema evaluator, project/state/Skill/provenance checks, and adversarial fixtures.
-- Formal EDM business Skills: none; implementation begins in Phase 2.
-- Production integrations, credentials, campaigns, and memory entries: none.
+- Overall phase: Phase 2 complete; Phase 3 Message Strategy is next under the persistent multi-phase authorization.
+- Completed tasks: P0-001; P1-001 through P1-005; P1-900; P2-001 through P2-005; P2-900.
+- Current task: P2-900 completed after deterministic validation and independent blocking review.
+- Architecture: canonical Skills with typed artifacts, generated platform adapters, explicit human gates, and no send/publish authority.
+- Formal EDM business Skills: `edm-context-strategy` implements the Brief stage only.
+- Phase 2 contracts: Campaign Brief plus reusable brand, product, customer-insight, and offer contexts.
+- Production integrations, credentials, campaign sends, design, copy, HTML, Liquid, and memory promotion: none.
 
 ## Blocking issues
 
-None for Phase 1.
+None for Phase 2.
 
 ## Validation state
 
-- `node scripts/validate-project.mjs --all`: PASS, 22 positive/adversarial fixtures and project validation.
-- JavaScript syntax checks passed for all validator modules.
-- Independent Skill portability/provenance review: no blocking or non-blocking issues after remediation.
-- Independent Validator review: no blocking issues after three targeted remediation passes.
-- Changed-path scope and Git diff checks are required again immediately before commit.
-- The local npm launcher is broken outside this repository; the canonical direct Node command works and requires no installed packages.
+- `node scripts/validate-project.mjs --all`: PASS, including 22 validator fixtures, 8 Brief/context fixtures, 2 generated-adapter smoke tests, and project validation.
+- Real Brief bundle validation: PASS with reference resolution and context cross-field checks.
+- Generated Codex and Claude Code Skill inventories and SHA-256 hashes match the canonical Skill; stale adapter files are removed.
+- Codex forward eval: pass-with-warning, recorded as agent evaluation rather than external CLI invocation.
+- Claude Code eval: generated-package semantic simulation passed; native CLI was unavailable and is not claimed.
+- Final independent blocking audit: no blocking or non-blocking issues.
 
 ## Open hypotheses
 
-- Brief/strategy merged-Skill trigger quality remains untested until Phase 2 behavioral evals.
-- Cross-platform adapter generation without drift remains untested until real canonical Skills exist.
-- MJML Liquid-token round trip and email-client engineering hypotheses remain Phase 6 work.
-- Visual anti-template rubric calibration remains Phase 4/7 work.
+- Message Strategy trigger quality and approved-Brief enforcement remain Phase 3 work.
+- Native Claude Code invocation remains an environment gap, not a Phase 2 contract failure.
+- MJML/Liquid round trips remain Phase 6 work; design and anti-template calibration remain Phase 4/7 work.

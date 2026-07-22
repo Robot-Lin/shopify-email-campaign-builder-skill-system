@@ -1,0 +1,35 @@
+schema_version: 0.1.0
+artifact_id: BRIEF-MISSING
+artifact_type: brief
+campaign_id: missing-offer
+version: 1
+status: needs-input
+created_at: "2026-07-23T01:45:00+08:00"
+updated_at: "2026-07-23T01:45:00+08:00"
+created_by: fixture-author
+source_artifacts: [user-request]
+scenario: promotion
+goal: Promote a discount whose terms have not been supplied.
+primary_action: Shop now
+audience: Existing subscribers
+customer_state: Unknown purchase state
+awareness_stage: unknown
+customer_ref: unknown-audience
+product_refs: [unknown-product]
+offer_ref: null
+reason_to_send_now: A promotion was requested.
+primary_motivation: Save money
+primary_objections: [Offer terms are unknown]
+proof: [No verified proof supplied]
+brand_ref: brand-example
+must_include: []
+prohibited_claims: [Unverified scarcity]
+constraints: [Do not invent terms]
+assumptions: []
+critical_unknowns: []
+issues: []
+approval:
+  required: true
+  state: pending
+  approved_by: null
+  approved_at: null

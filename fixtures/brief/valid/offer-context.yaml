@@ -1,0 +1,14 @@
+schema_version: 0.1.0
+offer_id: offer-summer-20
+version: 1
+offer_type: discount
+value: 20 percent off eligible products
+eligibility: Named summer collection only
+terms: [Use code SUMMER20, Cannot be combined]
+starts_at: "2026-07-25T00:00:00+08:00"
+ends_at: "2026-07-27T23:59:59+08:00"
+urgency_basis: Verified offer end timestamp
+evidence: [approved-offer-sheet-v2]
+prohibited_claims: [Lowest price ever]
+sources: [approved-offer-sheet-v2]
+unknowns: []

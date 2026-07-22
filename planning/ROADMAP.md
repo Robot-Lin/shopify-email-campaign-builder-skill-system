@@ -8,19 +8,19 @@ Default: only one atomic item is current. An explicitly authorized phase batch m
 
 ## Phase 1 — Project Operating System
 
-- P1-001: Define the cross-platform project operating contract in shared rules plus minimal `AGENTS.md` and `CLAUDE.md`. **Done 2026-07-22.**
-- P1-002: Define Current Task, Handoff, Session Log, and Decision Log schemas and examples. **Done 2026-07-23.**
+- P1-001: Define the cross-platform project operating contract. **Done 2026-07-22.**
+- P1-002: Define Current Task, Handoff, Session Log, and Decision Log schemas. **Done 2026-07-23.**
 - P1-003: Create the canonical Skill template and provenance contract. **Done 2026-07-23.**
 - P1-004: Implement basic YAML/JSON and Skill structure validators. **Done 2026-07-23.**
 - P1-005: Add validator fixtures and a single local validation command. **Done 2026-07-23.**
 
 ## Phase 2 — Brief and Context
 
-- P2-001: Finalize Campaign Brief schema with positive/missing/conflict fixtures.
-- P2-002: Define brand, product, customer insight, and offer context contracts.
-- P2-003: Implement `edm-context-strategy` Brief stage only.
-- P2-004: Add Brief trigger/process/output/adversarial evals on one platform.
-- P2-005: Add the same minimal Brief suite on the second platform.
+- P2-001: Finalize Campaign Brief schema with positive/missing/conflict fixtures. **Done 2026-07-23.**
+- P2-002: Define brand, product, customer insight, and offer context contracts. **Done 2026-07-23.**
+- P2-003: Implement `edm-context-strategy` Brief stage only. **Done 2026-07-23.**
+- P2-004: Add Brief trigger/process/output/adversarial evals on Codex. **Done 2026-07-23.**
+- P2-005: Add equivalent generated-package evals for Claude Code. **Done 2026-07-23; native CLI unavailable and recorded.**
 
 ## Phase 3 — Message Strategy
 

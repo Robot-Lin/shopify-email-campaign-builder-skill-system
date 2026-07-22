@@ -15,6 +15,8 @@ import {
 import { parseCanonicalYaml } from "./lib/canonical-yaml.mjs";
 import { validateJsonSchema, validateSupportedSchemaKeywords } from "./lib/json-schema.mjs";
 import { runFixtureTests } from "./test-validators.mjs";
+import { runBriefTests } from "./test-brief.mjs";
+import { runAdapterTests } from "./test-adapters.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const defaultRoot = path.resolve(scriptDir, "..");
@@ -177,7 +179,11 @@ export function validateProject(root = defaultRoot) {
 }
 
 export function run(root = defaultRoot, all = false) {
-  if (all) runFixtureTests(root);
+  if (all) {
+    runFixtureTests(root);
+    runBriefTests();
+    runAdapterTests();
+  }
   const issues = validateProject(root);
   if (issues.length) {
     console.error(formatIssues(issues));

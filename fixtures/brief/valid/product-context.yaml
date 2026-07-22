@@ -1,0 +1,15 @@
+schema_version: 0.1.0
+product_id: product-context-summer
+version: 1
+name: Example Product
+category: Consumer accessory
+features: [Replaceable component]
+benefits: [Longer service life when maintained correctly]
+claims:
+  - claim_id: CLAIM-REPLACEABLE
+    statement: The component is replaceable.
+    evidence_refs: [product-spec-v3]
+    verification_status: verified
+limitations: [Results depend on correct installation]
+sources: [product-spec-v3]
+unknowns: []

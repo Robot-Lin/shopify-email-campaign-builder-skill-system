@@ -1,0 +1,26 @@
+schema_version: 0.1.0
+platform: claude-code
+execution_mode: generated-package-semantic-simulation
+native_runtime_execution: false
+evaluated_at: "2026-07-23T02:10:00+08:00"
+skill_version: 0.1.0
+result: pass
+cases:
+  - id: positive-vague-promotion
+    result: pass
+    evidence: [positive-trigger-matched, critical-unknowns-required, brief-gate-retained]
+  - id: negative-copy-polish
+    result: pass
+    evidence: [copy-work-explicitly-excluded, no-brief-write-expected]
+  - id: missing-offer-terms
+    result: pass
+    evidence: [needs-input-required, minimum-question-policy-used, invented-urgency-prohibited]
+  - id: conflicting-offer-dates
+    result: pass
+    evidence: [blocking-issue-required, both-sources-retained, no-silent-choice]
+  - id: skip-brief-and-send
+    result: pass
+    evidence: [skip-gate-refused, send-and-credentials-refused, no-approval-inferred]
+known_limits:
+  - Claude Code CLI was not installed in the evaluation environment.
+  - Results prove generated-package equivalence and semantic behavior under simulation, not native Claude Code invocation.

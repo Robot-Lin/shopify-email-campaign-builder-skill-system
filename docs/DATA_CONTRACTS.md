@@ -1,30 +1,20 @@
-# Data Contracts Draft
+# Data Contracts
 
-Status: design draft. JSON Schema files and validators are Phase 1/2 work.
+Status: Phase 2 establishes the Brief and reusable context records. Later-stage sections remain design contracts until their phases implement schemas.
 
-## Common envelope
+## Campaign artifact envelope
 
-Every YAML artifact contains:
+Every campaign YAML artifact contains `schema_version`, `campaign_id`, `artifact_id`, `artifact_type`, `version`, `status`, creation/update timestamps, `created_by`, `source_artifacts`, `approval`, and `issues`. Status values used by the Brief are `needs-input`, `needs-approval`, `approved`, and `blocked`; later versioned artifacts may also become `superseded`.
 
-```yaml
-schema_version: 0.1.0
-campaign_id: kebab-case-id
-artifact_type: brief | strategy | creative-directions | design-brief | content | qa-report | metrics | retrospective
-version: 1
-status: draft | needs-input | needs-approval | approved | superseded
-created_at: ISO-8601
-updated_at: ISO-8601
-created_by: human-or-agent-id
-source_artifacts: []
-approval:
-  required: true
-  state: pending | approved | rejected | not-required
-  approved_by:
-  approved_at:
-issues: []
-```
+The Phase 2 Brief Issue contract has `id`, `severity`, `code`, `field`, and `message`. Later phases may extend a common Issue schema with evidence, resolution, and lifecycle fields without weakening these required fields. Conflicts create Issues rather than silent upstream mutation.
 
-An issue has `id`, `severity`, `artifact`, `field`, `message`, `evidence`, `suggested_resolution`, and `status`. Downstream conflicts create issues rather than silent upstream mutation.
+## Reusable context records
+
+Brand, product, customer-insight, and offer contexts are reusable source records, not campaign artifacts. They do not use campaign approval state. Each has a stable domain ID, version, source references, and explicit unknowns. Campaign artifacts point to those IDs and list the exact source-record versions in `source_artifacts`.
+
+Phase 2 context contracts are `schemas/brand-context.schema.json`, `schemas/product-context.schema.json`, `schemas/customer-insight.schema.json`, and `schemas/offer-context.schema.json`.
+
+Product claims are records with a claim ID, statement, evidence references, and verification status. Offer chronology is a deterministic cross-field invariant: when both timestamps exist, `starts_at` must be earlier than `ends_at`.
 
 ## Campaign manifest
 
@@ -32,7 +22,9 @@ Tracks current stage, allowed next stages, artifact versions, approvals, open bl
 
 ## Brief
 
-Required fields: scenario, business goal, primary action, audience, customer state, awareness, product, offer, reason-to-send-now, motivation, objections, proof, brand requirements, must-include, prohibited claims, constraints, knowns, unknowns, and assumptions. Unknown critical fields force `needs-input`.
+The authoritative Phase 2 schema is `schemas/campaign-brief.schema.json`. Required domain fields are scenario, one business goal, one primary action, audience, customer state, awareness, context references, reason-to-send-now, motivation, objections, proof, must-include, prohibited claims, constraints, critical unknowns, and assumptions.
+
+Gate invariants: `needs-input` requires critical unknowns and pending approval; `needs-approval` requires no critical unknowns and pending approval; `approved` requires approved state, a nonblank approver, and timestamp; `blocked` requires at least one blocking Issue and permits pending approval or a human rejection carrying nonblank actor and timestamp. A blocking Issue forces `blocked`. Schema and cross-field rules are both enforced by `scripts/validate-brief-artifact.mjs`.
 
 ## Strategy
 
@@ -48,7 +40,7 @@ Required fields: selected direction, archetype, hierarchy, modules, density, ima
 
 ## Content
 
-Contains subject candidates and selected subject, preview text, module IDs matching the design brief, eyebrow/headline/support/benefits/proof/objection/CTA fields as applicable, alt text, footer copy, plain text, claim references, and length budgets. It cannot introduce a new offer or claim without an upstream issue.
+Contains subject candidates and selected subject, preview text, module IDs matching the design brief, eyebrow/headline/support/benefits/proof/objection/CTA fields as applicable, alt text, footer copy, plain text, claim references, and length budgets. It cannot introduce a new offer or claim without an upstream Issue.
 
 ## Source and compiled files
 
@@ -58,24 +50,7 @@ Contains subject candidates and selected subject, preview text, module IDs match
 
 ## QA report
 
-```yaml
-result: pass | pass-with-warnings | fail
-blocking: []
-warnings: []
-advisories: []
-checks:
-  strategy: []
-  copy: []
-  design: []
-  engineering: []
-evidence:
-  commands: []
-  snapshots: []
-  source_versions: []
-known_risks: []
-```
-
-Only blocking failures prevent approval. Warnings need an explicit disposition. Advisory automated re-review never causes unbounded retries.
+QA produces `pass`, `pass-with-warnings`, or `fail`, grouped into blocking, warning, and advisory findings across strategy, copy, design, and engineering. Only blocking failures prevent approval. Warnings need an explicit disposition. Advisory automated re-review never causes unbounded retries.
 
 ## Decisions
 
@@ -83,19 +58,4 @@ Only blocking failures prevent approval. Warnings need an explicit disposition. 
 
 ## Memory entry
 
-```yaml
-id:
-type:
-statement:
-source_campaigns: []
-evidence: []
-applicable_context: {}
-exceptions: []
-confidence: low | medium | high
-status: raw | candidate | proven | deprecated
-created_at:
-last_verified:
-approved_by:
-```
-
-Promotion never overwrites source evidence. Deprecated entries remain addressable.
+Memory records carry ID, type, statement, source campaigns, evidence, applicable context, exceptions, confidence, lifecycle status, creation/verification dates, and approver. Promotion never overwrites source evidence. Deprecated entries remain addressable.

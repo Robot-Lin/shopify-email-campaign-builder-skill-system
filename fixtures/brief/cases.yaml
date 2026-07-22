@@ -1,0 +1,37 @@
+schema_version: 0.1.0
+cases:
+  - id: brief-valid-promotion
+    file: fixtures/brief/valid/campaign-brief-promotion.yaml
+    schema: schemas/campaign-brief.schema.json
+    expected: pass
+  - id: brand-valid
+    file: fixtures/brief/valid/brand-context.yaml
+    schema: schemas/brand-context.schema.json
+    expected: pass
+  - id: product-valid
+    file: fixtures/brief/valid/product-context.yaml
+    schema: schemas/product-context.schema.json
+    expected: pass
+  - id: customer-valid
+    file: fixtures/brief/valid/customer-insight.yaml
+    schema: schemas/customer-insight.schema.json
+    expected: pass
+  - id: offer-valid
+    file: fixtures/brief/valid/offer-context.yaml
+    schema: schemas/offer-context.schema.json
+    expected: pass
+  - id: brief-missing-critical-unknown
+    file: fixtures/brief/invalid/missing-critical-unknown.yaml
+    schema: schemas/campaign-brief.schema.json
+    expected: fail
+    expected_code: SCHEMA_MIN_ITEMS
+  - id: brief-conflicting-offer
+    file: fixtures/brief/invalid/conflicting-offer.yaml
+    schema: schemas/campaign-brief.schema.json
+    expected: fail
+    expected_code: BRIEF_BLOCKING_STATUS
+  - id: offer-invalid-time-order
+    file: fixtures/brief/invalid/offer-time-order.yaml
+    schema: schemas/offer-context.schema.json
+    expected: fail
+    expected_code: OFFER_TIME_ORDER

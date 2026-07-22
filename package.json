@@ -5,7 +5,9 @@
   "type": "module",
   "scripts": {
     "validate": "node scripts/validate-project.mjs --all",
-    "test": "node scripts/test-validators.mjs"
+    "test": "node scripts/validate-project.mjs --all",
+    "test:brief": "node scripts/test-brief.mjs",
+    "test:adapters": "node scripts/test-adapters.mjs"
   },
   "engines": {
     "node": ">=20"

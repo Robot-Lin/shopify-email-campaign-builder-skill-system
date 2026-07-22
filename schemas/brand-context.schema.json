@@ -1,0 +1,6 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema", "$id": "https://shopify-email-builder.local/schemas/brand-context.schema.json", "title": "Brand Context", "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "brand_id", "version", "voice", "visual_identity", "required_elements", "prohibited_language", "claims_policy", "sources", "unknowns"],
+  "properties": { "schema_version": { "const": "0.1.0" }, "brand_id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" }, "version": { "type": "integer", "minimum": 1 }, "voice": { "$ref": "#/$defs/nonEmptyList" }, "visual_identity": { "$ref": "#/$defs/nonEmptyList" }, "required_elements": { "$ref": "#/$defs/stringList" }, "prohibited_language": { "$ref": "#/$defs/nonEmptyList" }, "claims_policy": { "$ref": "#/$defs/nonEmptyList" }, "sources": { "$ref": "#/$defs/nonEmptyList" }, "unknowns": { "$ref": "#/$defs/stringList" } },
+  "$defs": { "stringList": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }, "nonEmptyList": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } } }
+}

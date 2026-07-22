@@ -1,0 +1,14 @@
+schema_version: 0.1.0
+offer_id: offer-reversed
+version: 1
+offer_type: discount
+value: 20 percent off
+eligibility: Eligible collection
+terms: [Use supplied code]
+starts_at: "2026-07-28T00:00:00+08:00"
+ends_at: "2026-07-27T23:59:59+08:00"
+urgency_basis: Supplied dates
+evidence: [offer-sheet]
+prohibited_claims: [False urgency]
+sources: [offer-sheet]
+unknowns: []
