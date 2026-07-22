@@ -41,4 +41,4 @@ required_validation:
   - link/path existence check
   - duplication review between shared and adapter files
   - manual cross-platform rule parity checklist
-status: ready
+status: completed

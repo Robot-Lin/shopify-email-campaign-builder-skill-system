@@ -9,24 +9,21 @@
 
 ## What happened
 
-Phase 0 established a source-verified reference matrix, MVP boundary, three architecture options, the recommended typed-artifact architecture, logical Skill boundaries, adapter/subagent/hook/memory/eval policies, data-contract drafts, and an atomic roadmap. No business Skill, component, email, adapter, hook, API integration, or production action was created.
+P1-001 created one canonical project operating contract and concise root entry files for Codex and Claude Code. The contract defines startup order, the Current Task gate, one-task scope, write and approval boundaries, validation/DoD, state and memory handling, one-completed-task/one-commit Git policy, and the end-of-session report. Current official project-guidance and Skill discovery paths were reverified and recorded. No business Skill, component, hook, validator, email, API integration, or production action was created.
 
 ## Key decisions
 
-- Canonical platform-neutral Skills with generated/light adapters.
-- Thin orchestrator; domain judgment stays in bounded Skills.
-- Seven initial logical Skills; memory remains a protocol.
-- Human approval gates and one primary writer per atomic task.
-- MJML is first to evaluate, not yet selected.
-- Third-party repositories are references only; nothing was installed or copied.
+- `docs/PROJECT_OPERATING_RULES.md` is the canonical detailed rule source.
+- `AGENTS.md` and `CLAUDE.md` are short entry points with matching operational duties and one platform-specific discovery note each.
+- Every completed atomic task receives one dedicated Git completion commit after validation and state updates; pushing remains opt-in.
+- Completed tasks stop. A recommended next task is not authorized until Current Task is explicitly changed.
 
 ## Next task
 
-Execute only P1-001 from `planning/CURRENT_TASK.yaml`. Reverify current Claude Code and Codex official adapter paths before writing. Stop after the operating contract and minimal adapter guidance are verified; do not begin state schemas, hooks, validators, or business Skills.
+Recommended only: P1-002, define Current Task, Handoff, Session Log, and Decision Log schemas and examples. It is not authorized yet. Do not start it until `planning/CURRENT_TASK.yaml` is explicitly replaced or updated for P1-002.
 
 ## Risks to carry forward
 
-- Shopify Messaging docs and platform adapter formats are version-sensitive.
-- General Shopify Theme Liquid validation does not prove Messaging-context legality.
-- React Email's default template-variable guidance conflicts with direct Liquid authoring.
-- Community email Skills contain useful heuristics but some absolute compatibility claims are not independently proven.
+- Guidance and Skill discovery paths are version-sensitive and must be reverified before adapter implementation.
+- Rules in Markdown guide agent behavior but do not deterministically block tools; enforcement hooks are later scoped work.
+- The Backlog still lists P1-001 as ready because `planning/BACKLOG.yaml` was outside P1-001's allowed paths. P1-002 should reconcile task-state schemas and backlog synchronization.
