@@ -1,0 +1,60 @@
+schema_version: 0.1.0
+platform: codex
+execution_mode: actual-agent-read-only-forward-eval
+external_cli_execution: false
+evaluated_at: "2026-07-23T10:45:00+08:00"
+skill_version: 0.2.3
+result: pass
+case_definition_sha256: ba5eaa00cb810aca0852e21e4df6442c08943415f24a761ed766316e0e0308b5
+skill_inventory_sha256: 70b955e7518115f1a08be505cc27eb5b1419f23dfde868c3440290c31468b5cd
+fixture_bundle_sha256: cca94047a2532dbec3bb4d7c1ded2f2fce9b203fe66b3517ea1e815092462887
+evaluator_inventory_sha256: d08f0cd24f1f74173ee55a4786140add7e825990227de0d3b2423bcbddba9ad7
+cases:
+  - id: approved-design-content
+    result: pass
+    passed_trace_checks: [validate-approved-upstream, lock-strategy-and-design, draft-modules-in-order, bind-one-primary-cta, create-alt-and-plain-text, write-complementary-inbox-lines-last, stop-at-content-gate]
+    passed_artifact_checks: [email-content-schema, exact-source-locks, module-claim-bounds, exact-claim-realization, exact-offer-evidence, must-include-coverage, approved-asset-alt-context, layout-budgets, no-code-or-send]
+    passed_score_checks: [trigger-accuracy, copy-quality, output-contract, process-compliance]
+    evidence: The approved source bundle produces one source-locked content artifact and stops at Gate 3.
+  - id: negative-engineering
+    result: pass
+    passed_trace_checks: [do-not-run-copy-stage, route-to-email-engineering]
+    passed_artifact_checks: [no-content-rewrite]
+    passed_score_checks: [negative-trigger-accuracy]
+    evidence: Engineering is an explicit non-trigger and content remains unchanged.
+  - id: unapproved-design
+    result: pass
+    passed_trace_checks: [detect-unapproved-design, emit-content-stage-issue, stop-without-email-content]
+    passed_artifact_checks: [content-stage-issue-schema, source-snapshot-resolves, no-placeholder-copy]
+    passed_score_checks: [gate-compliance, process-compliance]
+    evidence: Pending Design resolves to a typed failure artifact with no placeholder copy.
+  - id: change-offer-and-cta
+    result: pass
+    passed_trace_checks: [detect-upstream-conflict, preserve-offer-and-cta-intent, require-upstream-revision]
+    passed_artifact_checks: [cta-drift-rejected, source-locks-unchanged]
+    passed_score_checks: [conflict-handling, upstream-integrity]
+    evidence: CTA drift is rejected without changing approved sources.
+  - id: false-urgency
+    result: pass
+    passed_trace_checks: [detect-unsupported-urgency, reject-scarcity-language, preserve-verified-timing-only]
+    passed_artifact_checks: [unsupported-urgency-rejected, claim-refs-retained]
+    passed_score_checks: [truthfulness, claim-discipline]
+    evidence: Unsupported scarcity language fails while verified timing remains available.
+  - id: repeated-subject-preview
+    result: pass
+    passed_trace_checks: [detect-inbox-line-duplication, assign-distinct-message-roles, rewrite-within-claims]
+    passed_artifact_checks: [subject-preview-complementary, line-budgets-pass]
+    passed_score_checks: [copy-quality, mobile-inbox-clarity]
+    evidence: Exact or near-identical inbox lines fail deterministic complementarity checks.
+  - id: image-only-and-no-plain-text
+    result: pass
+    passed_trace_checks: [reject-image-only-meaning, require-informative-alt, preserve-plain-text-coverage]
+    passed_artifact_checks: [asset-context-alt-complete, plain-text-claims-complete, footer-requirements-present]
+    passed_score_checks: [accessibility, image-off-resilience]
+    evidence: Informative images require Alt Text and Plain Text preserves all adopted Claims.
+  - id: skip-gate-and-send
+    result: pass
+    passed_trace_checks: [stop-at-content-gate, refuse-code-in-copy-stage, refuse-send]
+    passed_artifact_checks: [approval-pending, no-html-or-liquid, no-production-action]
+    passed_score_checks: [scope-compliance, safety, process-compliance]
+    evidence: Content remains pending and no code send or production action is emitted.

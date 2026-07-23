@@ -25,7 +25,7 @@ directions:
     offer_role_id: lead
     module_sequence:
       - module_id: offer
-        claim_refs: [SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS]
+        claim_refs: [SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-CODE]
       - module_id: product-proof
         claim_refs: [SCLAIM-REPLACEABLE]
       - module_id: action
@@ -48,7 +48,7 @@ directions:
       - module_id: product-proof
         claim_refs: [SCLAIM-REPLACEABLE]
       - module_id: offer
-        claim_refs: [SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS]
+        claim_refs: [SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-CODE]
       - module_id: action
         claim_refs: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE]
     brand_voice_refs: [practical, confident]
@@ -67,7 +67,7 @@ directions:
     offer_role_id: context
     module_sequence:
       - module_id: eligibility
-        claim_refs: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-WINDOW]
+        claim_refs: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-CODE]
       - module_id: guide-step
         claim_refs: [SCLAIM-REPLACEABLE]
       - module_id: action

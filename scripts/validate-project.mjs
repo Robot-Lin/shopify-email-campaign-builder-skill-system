@@ -18,6 +18,7 @@ import { runFixtureTests } from "./test-validators.mjs";
 import { runBriefTests } from "./test-brief.mjs";
 import { runStrategyTests } from "./test-strategy.mjs";
 import { runDesignTests } from "./test-design.mjs";
+import { runContentTests } from "./test-content.mjs";
 import { runAdapterTests } from "./test-adapters.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -112,6 +113,7 @@ export function run(root = defaultRoot, all = false) {
     runBriefTests();
     runStrategyTests();
     runDesignTests();
+    runContentTests();
     runAdapterTests();
   }
   const issues = validateProject(root);

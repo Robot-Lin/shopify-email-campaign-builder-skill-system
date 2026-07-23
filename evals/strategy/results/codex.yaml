@@ -7,8 +7,8 @@ skill_version: 0.2.5
 result: pass
 case_definition_sha256: 315c630d075cadce4873569231188b1f6a9f69dc257e71a5f7c3bfa813a153f1
 skill_inventory_sha256: 059646a1653c6a191f02b6cbafa9dbb2e89b42e65ee2909d183542d8289fcfa7
-fixture_bundle_sha256: 1540bbffa8c97b7d6da1f60f3e84eb7be17cbd2722df426e3d45799cb7c224e3
-evaluator_inventory_sha256: ce4fb1f12cb1515ab9740ec177290af613c0a49347c0252d5910008ec8db9719
+fixture_bundle_sha256: dc95c781eeac89d57537fec135013a1c8ad43b9c4a13c9ac02447a4bdba233bb
+evaluator_inventory_sha256: eab8882027c336428f65a744b2a4d7b5f1e8b22a8401836761580846d626fa8b
 cases:
   - id: approved-brief-strategy
     result: pass

@@ -1,0 +1,10 @@
+schema_version: 0.1.0
+valid:
+  strategy: fixtures/content/upstream/approved-strategy.yaml
+  directions: fixtures/content/upstream/approved-directions.yaml
+  design: fixtures/content/upstream/approved-design.yaml
+  brand: fixtures/content/upstream/brand-context.yaml
+  content: fixtures/content/valid/email-content.yaml
+  offer: fixtures/content/upstream/offer-context.yaml
+  assets: fixtures/content/upstream/asset-contexts.yaml
+invalid: [fixtures/content/invalid/duplicate-preview.yaml, fixtures/content/invalid/wrong-cta.yaml, fixtures/content/invalid/unknown-claim.yaml, fixtures/content/invalid/missing-alt.yaml, fixtures/content/invalid/false-urgency.yaml, fixtures/content/invalid/over-budget.yaml, fixtures/content/invalid/module-order.yaml]

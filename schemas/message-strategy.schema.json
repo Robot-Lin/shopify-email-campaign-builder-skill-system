@@ -393,7 +393,8 @@
             "eligibility-clarity",
             "terms-clarity",
             "limitation-clarity",
-            "return-policy"
+            "return-policy",
+            "redemption-instruction"
           ]
         },
         "assertion_refs": {
@@ -477,7 +478,8 @@
               "education",
               "feature-proof",
               "lifestyle-outcome",
-              "comparison-support"
+              "comparison-support",
+              "redemption-instruction"
             ]
           }
         }

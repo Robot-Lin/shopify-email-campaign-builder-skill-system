@@ -1,0 +1,136 @@
+schema_version: 0.3.0
+artifact_id: STRATEGY-SUMMER-2026
+artifact_type: message-strategy
+campaign_id: summer-2026
+version: 1
+status: approved
+created_at: "2026-07-23T02:35:00+08:00"
+updated_at: "2026-07-23T02:38:00+08:00"
+created_by: fixture-author
+source_artifacts: [BRIEF-SUMMER-2026-v1, brand-example-v1, product-context-summer-v1, engaged-viewers-v1, offer-summer-20-v1]
+source_brief:
+  artifact_id: BRIEF-SUMMER-2026
+  version: 1
+  approved_by: campaign-owner
+  approved_at: "2026-07-23T02:30:00+08:00"
+locked_brief:
+  goal: "Increase qualified purchases during the verified summer offer window."
+  primary_action: "Shop the eligible collection"
+  audience: "Engaged subscribers who viewed the eligible collection in the last 30 days"
+  customer_state: "Product-aware subscribers who have not purchased the eligible products"
+  awareness_stage: product-aware
+  customer_ref: engaged-viewers
+  product_refs: [product-context-summer]
+  offer_ref: offer-summer-20
+  reason_to_send_now: "The verified offer runs from July 25 through July 27."
+  primary_motivation: "Buy a considered product at a verified temporary discount."
+  primary_objections: ["Uncertainty about which products qualify"]
+  proof: ["Approved product specifications and offer terms"]
+  must_include: ["Offer eligibility redemption code and end time"]
+  prohibited_claims: ["Unverified scarcity or guaranteed outcomes"]
+  constraints: ["One primary CTA", "No email sending or publishing"]
+core_message:
+  framing_id: timely-choice
+  assertion_refs: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-WINDOW]
+campaign_angle:
+  angle_id: verified-value
+  assertion_refs: [SCLAIM-OFFER-VALUE]
+awareness_stage: product-aware
+primary_motivation: "Buy a considered product at a verified temporary discount."
+primary_barrier:
+  brief_objection: "Uncertainty about which products qualify"
+primary_value_proposition:
+  value_id: maintainability
+  assertion_refs: [SCLAIM-REPLACEABLE]
+supporting_value_propositions:
+  - value_id: verified-value
+    assertion_refs: [SCLAIM-OFFER-VALUE]
+  - value_id: maintainability
+    assertion_refs: [SCLAIM-REPLACEABLE]
+offer_sequence:
+  sequence_id: product-then-offer
+  assertion_refs: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-CODE]
+claim_map:
+  - strategy_claim_id: SCLAIM-REPLACEABLE
+    statement: "The component is replaceable."
+    role: primary
+    source_type: product
+    source_ref: product-context-summer
+    source_version: 1
+    source_claim_id: CLAIM-REPLACEABLE
+    evidence_refs: [product-spec-v3]
+    assertion_tags: [maintainability, feature-proof]
+    verification_status: verified
+  - strategy_claim_id: SCLAIM-OFFER-VALUE
+    statement: "20 percent off eligible products"
+    role: offer
+    source_type: offer
+    source_ref: offer-summer-20
+    source_version: 1
+    source_claim_id: OFFER-ASSERT-VALUE
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [verified-value]
+    verification_status: verified
+  - strategy_claim_id: SCLAIM-OFFER-ELIGIBILITY
+    statement: "Offer applies only to the named summer collection"
+    role: offer
+    source_type: offer
+    source_ref: offer-summer-20
+    source_version: 1
+    source_claim_id: OFFER-ASSERT-ELIGIBILITY
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [eligibility-clarity]
+    verification_status: verified
+  - strategy_claim_id: SCLAIM-OFFER-TERMS
+    statement: "Cannot be combined"
+    role: offer
+    source_type: offer
+    source_ref: offer-summer-20
+    source_version: 1
+    source_claim_id: OFFER-ASSERT-TERMS
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [terms-clarity]
+    verification_status: verified
+  - strategy_claim_id: SCLAIM-OFFER-CODE
+    statement: "Use code SUMMER20"
+    role: offer
+    source_type: offer
+    source_ref: offer-summer-20
+    source_version: 1
+    source_claim_id: OFFER-ASSERT-CODE
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [redemption-instruction]
+    verification_status: verified
+  - strategy_claim_id: SCLAIM-OFFER-WINDOW
+    statement: "Offer ends July 27 at 11:59 PM HKT"
+    role: offer
+    source_type: offer
+    source_ref: offer-summer-20
+    source_version: 1
+    source_claim_id: OFFER-ASSERT-WINDOW
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [time-bound]
+    verification_status: verified
+risk_reversal:
+  risk_reversal_id: terms-clarity
+  assertion_refs: [SCLAIM-OFFER-TERMS, SCLAIM-OFFER-CODE]
+primary_cta:
+  intent: "Shop the eligible collection"
+  destination: eligible-collection-page
+argument_order:
+  - step_id: ARG-RELEVANCE
+    purpose_id: relevance
+    claim_refs: [SCLAIM-REPLACEABLE]
+  - step_id: ARG-VALUE
+    purpose_id: offer
+    claim_refs: [SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-CODE]
+  - step_id: ARG-ACTION
+    purpose_id: action
+    claim_refs: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE]
+non_goals: ["Create false scarcity", "Introduce a second primary CTA", "Claim guaranteed outcomes"]
+issues: []
+approval:
+  required: true
+  state: approved
+  approved_by: campaign-owner
+  approved_at: "2026-07-23T02:38:00+08:00"

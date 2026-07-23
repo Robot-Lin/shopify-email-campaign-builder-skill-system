@@ -1,0 +1,40 @@
+schema_version: 0.1.0
+artifact_id: ASSETS-SUMMER-2026
+artifact_type: email-asset-contexts
+campaign_id: summer-2026
+version: 1
+status: approved
+updated_at: "2026-07-23T03:06:00+08:00"
+assets:
+  - asset_id: ASSET-HERO-PRODUCTS
+    module_id: MOD-HERO
+    asset_role: product
+    subject_ref: product-context-summer
+    visual_facts:
+      subject_label: summer-collection products
+      quantity: 3
+      background_color: pale blue
+      detail_label: null
+      relation: null
+    depicts: [summer-collection products, pale blue background]
+    composition: arranged-product-group
+    description: Three summer-collection products arranged on a pale blue background.
+    source: human-verified campaign asset brief
+  - asset_id: ASSET-REPLACEABLE-DETAIL
+    module_id: MOD-PROOF
+    asset_role: product-detail
+    subject_ref: product-context-summer
+    visual_facts:
+      subject_label: summer-collection product housing
+      quantity: null
+      background_color: null
+      detail_label: removable component
+      relation: beside the summer-collection product housing
+    depicts: [removable component, product housing]
+    composition: close-up-component-detail
+    description: Close-up of the removable component beside the summer-collection product housing.
+    source: human-verified campaign asset brief
+approval:
+  state: approved
+  approved_by: campaign-owner
+  approved_at: "2026-07-23T03:06:00+08:00"

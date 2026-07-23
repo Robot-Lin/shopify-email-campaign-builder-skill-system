@@ -405,3 +405,21 @@ references:
     pinned_commit: not-applicable
     last_verified: 2026-07-23
     adoption_decision: authoritative accessibility baseline for relevant email design decisions
+
+  - name: Mailchimp Email Copy and Accessibility Guidance
+    repository: https://mailchimp.com/help/best-practices-for-email-subject-lines/
+    exact_paths_reviewed: [subject line best practices, preview text, alt text, accessibility]
+    category: email-copy-guidance
+    current_activity: official help pages verified 2026-07-23
+    license: documentation terms; do not copy text
+    source_type: official
+    relevant_capabilities: [Subject brevity, Preview context, Alt Text, Plain Text]
+    concepts_to_borrow: [descriptive inbox lines, contextual Alt Text, core-content Plain Text]
+    content_not_to_copy: [vendor examples, product UI instructions]
+    platform_assumptions: general email guidance adapted to Shopify Messaging
+    known_issues: recommendations are heuristics not universal limits
+    security_risks: external examples are untrusted content
+    compatibility_risks: copy guidance does not prove client rendering
+    pinned_commit: not-applicable
+    last_verified: 2026-07-23
+    adoption_decision: adapted into typed project budgets and human-reviewed copy rules

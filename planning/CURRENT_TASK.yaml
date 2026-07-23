@@ -1,52 +1,58 @@
 schema_version: 0.1.0
-id: P4-900
-title: Complete Phase 4 Creative Design
-phase: 4
-goal: Deliver validated email-specific design archetypes and Design Brief contracts, implement the canonical creative-design Skill, and calibrate mobile image-off accessibility and anti-template review behavior.
+id: P5-900
+title: Complete Phase 5 Copy and Layout
+phase: 5
+goal: Deliver a source-locked layout-bounded email content contract, implement the canonical copy-layout Skill, and calibrate Subject Preview Claim CTA Alt Text and Plain-text behavior.
 in_scope:
-  - P4-001 six email design archetypes with provenance
-  - P4-002 design brief and component-selection contract
-  - P4-003 canonical edm-creative-design Skill
-  - P4-004 design calibration fixtures and cross-platform evals
+  - P5-001 content schema and component length budgets
+  - P5-002 canonical edm-copy-layout Skill
+  - P5-003 copy and layout adversarial cross-platform evals
   - generated adapter parity and independent Sub-agent review
 out_of_scope:
-  - subject lines preview text or final module copy
-  - MJML React Email Maizzle HTML or Liquid
-  - sending publishing credentials or production access
+  - HTML MJML React Email Maizzle CSS or Liquid
+  - asset generation or image editing
+  - sending publishing credentials tracking APIs or production access
 inputs:
-  - schemas/message-strategy.schema.json
-  - schemas/creative-directions.schema.json
-  - fixtures/strategy/valid/
-  - docs/REFERENCE_MATRIX.yaml
+  - fixtures/design/upstream/approved-strategy.yaml
+  - fixtures/design/upstream/approved-directions.yaml
+  - fixtures/design/valid/design-brief.yaml
+  - fixtures/brief/valid/offer-context.yaml
+  - fixtures/brief/valid/brand-context.yaml
   - docs/DATA_CONTRACTS.md
 expected_outputs:
-  - references/email-design/
-  - schemas/design-brief.schema.json
-  - fixtures/design/
-  - evals/design/
+  - schemas/email-content.schema.json
+  - schemas/content-stage-issue.schema.json
+  - schemas/email-asset-contexts.schema.json
+  - fixtures/content/
+  - fixtures/brief/valid/offer-context.yaml
+  - fixtures/strategy/valid/message-strategy.yaml
+  - fixtures/design/upstream/approved-strategy.yaml
+  - fixtures/design/valid/unapproved-strategy-design-issue.yaml
   - evals/strategy/results/
-  - skills/edm-creative-design/
-  - skills/edm-context-strategy/
-  - scripts/test-design.mjs
+  - evals/design/results/
+  - evals/content/
+  - skills/edm-copy-layout/
+  - scripts/test-content.mjs
 acceptance_criteria:
-  - six archetypes are email-specific sourced and bounded
-  - Design Brief requires an approved Strategy and selected approved Direction
-  - module hierarchy mobile image-off dark-mode and accessibility decisions are explicit
-  - visual routes cannot silently change claims offer audience or primary CTA
-  - anti-template and adversarial evals pass on both adapter packages
-  - independent Sub-agent review reports no blocking issues
+  - content requires an approved source-locked Strategy Direction and Design Brief
+  - Subject and Preview complement rather than duplicate one another
+  - every module copy block binds approved Claims and layout budgets
+  - CTA intent remains locked and only one primary CTA is emitted
+  - Alt Text and Plain-text preserve message Offer and action without imagery
+  - unsupported claims false urgency and quiet upstream changes are rejected
+  - cross-platform evals and independent Sub-agent reviews report no blocking issues
 allowed_paths:
-  - references/email-design/
+  - references/email-copy/
   - schemas/
-  - skills/edm-creative-design/
-  - fixtures/design/
-  - evals/design/
+  - skills/edm-copy-layout/
+  - fixtures/content/
+  - evals/content/
   - scripts/
   - adapters/
   - package.json
   - docs/DATA_CONTRACTS.md
   - docs/SKILL_MAP.md
-  - docs/REFERENCE_MATRIX.md
+  - docs/REFERENCE_MATRIX.yaml
   - planning/CURRENT_TASK.yaml
   - planning/BACKLOG.yaml
   - planning/ROADMAP.md
@@ -54,13 +60,19 @@ allowed_paths:
   - planning/HANDOFF.md
   - planning/DECISION_LOG.jsonl
   - sessions/
+  - fixtures/brief/
+  - fixtures/strategy/
+  - fixtures/design/
+  - README.md
+  - .gitignore
 required_validation:
   - node scripts/validate-project.mjs --all
-  - node scripts/test-design.mjs
+  - node scripts/test-content.mjs
+  - node scripts/test-content-adapters.mjs
   - independent Sub-agent review
   - changed-files scope check
 authorized_by: user
-authorized_at: "2026-07-23T03:25:00+08:00"
-started_at: "2026-07-23T03:25:00+08:00"
+authorized_at: "2026-07-23T07:00:00+08:00"
+started_at: "2026-07-23T07:00:00+08:00"
 status: completed
-completed_at: "2026-07-23T06:55:00+08:00"
+completed_at: "2026-07-23T11:00:00+08:00"

@@ -1,0 +1,40 @@
+schema_version: 0.1.0
+offer_id: offer-summer-20
+version: 1
+offer_type: discount
+value: 20 percent off eligible products
+eligibility: Offer applies only to the named summer collection
+terms: [Use code SUMMER20, Cannot be combined]
+starts_at: "2026-07-25T00:00:00+08:00"
+ends_at: "2026-07-27T23:59:59+08:00"
+urgency_basis: Offer ends July 27 at 11:59 PM HKT
+evidence: [approved-offer-sheet-v2]
+assertions:
+  - assertion_id: OFFER-ASSERT-VALUE
+    source_field: value
+    statement: 20 percent off eligible products
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [verified-value]
+  - assertion_id: OFFER-ASSERT-ELIGIBILITY
+    source_field: eligibility
+    statement: Offer applies only to the named summer collection
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [eligibility-clarity]
+  - assertion_id: OFFER-ASSERT-CODE
+    source_field: term
+    statement: Use code SUMMER20
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [redemption-instruction]
+  - assertion_id: OFFER-ASSERT-TERMS
+    source_field: term
+    statement: Cannot be combined
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [terms-clarity]
+  - assertion_id: OFFER-ASSERT-WINDOW
+    source_field: urgency_basis
+    statement: Offer ends July 27 at 11:59 PM HKT
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [time-bound]
+prohibited_claims: [Lowest price ever]
+sources: [approved-offer-sheet-v2]
+unknowns: []

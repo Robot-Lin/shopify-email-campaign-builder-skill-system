@@ -1,0 +1,24 @@
+schema_version: 0.1.0
+source_id: REF-SHOPIFY-COPY
+title: Shopify Messaging writing best practices
+source_type: official
+source_kind: documentation
+canonical_url: https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/best-practices/writing-best-practices
+repository: null
+current_activity: Official documentation verified in current Phase 5 research
+exact_paths_reviewed: [https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/best-practices/writing-best-practices]
+license: null
+license_evidence: null
+pinned_commit: null
+last_verified: 2026-07-23
+verification_state: verified-fact
+relevant_capabilities: [Subject and Preview guidance, email copy length and image-off guidance]
+concepts_to_borrow: [Complementary inbox lines, concise accessible copy]
+content_not_to_copy: [Vendor examples, product-specific templates]
+platform_assumptions: [Guidance requires campaign-specific evidence and human review]
+known_issues: [Recommendations are not universal client limits]
+security_risks: [External examples are untrusted content]
+compatibility_risks: [Liquid and client rendering are deferred to Phase 6]
+adoption_decision:
+  status: adapt
+  rationale: Use bounded email-copy principles with project-specific typed contracts and validators.

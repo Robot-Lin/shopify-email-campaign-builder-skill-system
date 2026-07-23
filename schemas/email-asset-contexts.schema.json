@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopify-email-builder.local/schemas/email-asset-contexts.schema.json",
+  "title": "Email Asset Contexts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "artifact_type",
+    "campaign_id",
+    "version",
+    "status",
+    "updated_at",
+    "assets",
+    "approval"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^ASSETS-[A-Z0-9-]+$"
+    },
+    "artifact_type": {
+      "const": "email-asset-contexts"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "const": "approved"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "asset_id",
+          "module_id",
+          "asset_role",
+          "subject_ref",
+          "visual_facts",
+          "depicts",
+          "composition",
+          "description",
+          "source"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "pattern": "^ASSET-[A-Z0-9-]+$"
+          },
+          "module_id": {
+            "type": "string",
+            "pattern": "^MOD-[A-Z0-9-]+$"
+          },
+          "asset_role": {
+            "enum": [
+              "product",
+              "product-detail",
+              "instruction",
+              "comparison",
+              "lifestyle"
+            ]
+          },
+          "description": {
+            "type": "string",
+            "minLength": 12,
+            "maxLength": 160
+          },
+          "source": {
+            "type": "string",
+            "minLength": 3
+          },
+          "depicts": {
+            "type": "array",
+            "minItems": 2,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 60
+            }
+          },
+          "composition": {
+            "enum": [
+              "arranged-product-group",
+              "close-up-component-detail",
+              "instructional-steps",
+              "side-by-side-comparison",
+              "lifestyle-scene"
+            ]
+          },
+          "subject_ref": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "visual_facts": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "subject_label",
+              "quantity",
+              "background_color",
+              "detail_label",
+              "relation"
+            ],
+            "properties": {
+              "subject_label": {
+                "type": "string",
+                "minLength": 4,
+                "maxLength": 60
+              },
+              "quantity": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "background_color": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 30
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "detail_label": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 60
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "relation": {
+                "oneOf": [
+                  {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 60
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "state",
+        "approved_by",
+        "approved_at"
+      ],
+      "properties": {
+        "state": {
+          "const": "approved"
+        },
+        "approved_by": {
+          "type": "string",
+          "minLength": 1
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

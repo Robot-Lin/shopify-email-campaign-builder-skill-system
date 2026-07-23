@@ -38,9 +38,9 @@ Default: only one atomic item is current. An explicitly authorized phase batch m
 
 ## Phase 5 — Copy and Layout
 
-- P5-001: Finalize content schema and per-component length budgets.
-- P5-002: Implement copy-layout Skill.
-- P5-003: Add subject/preview/claim/CTA/plain-text/alt-text evals.
+- P5-001: Finalize content schema and per-component length budgets. **Done 2026-07-23.**
+- P5-002: Implement copy-layout Skill. **Done 2026-07-23.**
+- P5-003: Add subject/preview/claim/CTA/plain-text/alt-text evals. **Done 2026-07-23.**
 
 ## Phase 6 — Email Engineering
 

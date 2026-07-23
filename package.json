@@ -12,7 +12,11 @@
     "test:adapters": "node scripts/test-adapters.mjs",
     "test:design": "node scripts/test-design.mjs",
     "validate:design": "node scripts/validate-design-artifacts.mjs",
-    "validate:design-issue": "node scripts/validate-design-stage-issue.mjs"
+    "validate:design-issue": "node scripts/validate-design-stage-issue.mjs",
+    "test:content": "node scripts/test-content.mjs",
+    "validate:content": "node scripts/validate-content-artifacts.mjs",
+    "validate:content-issue": "node scripts/validate-content-stage-issue.mjs",
+    "test:content-adapters": "node scripts/test-content-adapters.mjs"
   },
   "engines": {
     "node": ">=20"

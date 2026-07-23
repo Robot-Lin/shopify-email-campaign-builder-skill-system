@@ -26,7 +26,7 @@ locked_brief:
   primary_motivation: Buy a considered product at a verified temporary discount.
   primary_objections: [Uncertainty about which products qualify]
   proof: [Approved product specifications and offer terms]
-  must_include: [Offer eligibility and end time]
+  must_include: ["Offer eligibility redemption code and end time"]
   prohibited_claims: [Unverified scarcity or guaranteed outcomes]
   constraints: [One primary CTA, No email sending or publishing]
 core_message:
@@ -49,7 +49,7 @@ supporting_value_propositions:
     assertion_refs: [SCLAIM-REPLACEABLE]
 offer_sequence:
   sequence_id: product-then-offer
-  assertion_refs: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY]
+  assertion_refs: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-CODE]
 claim_map:
   - strategy_claim_id: SCLAIM-REPLACEABLE
     statement: The component is replaceable.
@@ -72,7 +72,7 @@ claim_map:
     assertion_tags: [verified-value]
     verification_status: verified
   - strategy_claim_id: SCLAIM-OFFER-ELIGIBILITY
-    statement: Named summer collection only
+    statement: Offer applies only to the named summer collection
     role: offer
     source_type: offer
     source_ref: offer-summer-20
@@ -91,8 +91,18 @@ claim_map:
     evidence_refs: [approved-offer-sheet-v2]
     assertion_tags: [terms-clarity]
     verification_status: verified
+  - strategy_claim_id: SCLAIM-OFFER-CODE
+    statement: "Use code SUMMER20"
+    role: offer
+    source_type: offer
+    source_ref: offer-summer-20
+    source_version: 1
+    source_claim_id: OFFER-ASSERT-CODE
+    evidence_refs: [approved-offer-sheet-v2]
+    assertion_tags: [redemption-instruction]
+    verification_status: verified
   - strategy_claim_id: SCLAIM-OFFER-WINDOW
-    statement: Verified offer end timestamp
+    statement: Offer ends July 27 at 11:59 PM HKT
     role: offer
     source_type: offer
     source_ref: offer-summer-20
@@ -103,7 +113,7 @@ claim_map:
     verification_status: verified
 risk_reversal:
   risk_reversal_id: terms-clarity
-  assertion_refs: [SCLAIM-OFFER-TERMS]
+  assertion_refs: [SCLAIM-OFFER-TERMS, SCLAIM-OFFER-CODE]
 primary_cta:
   intent: Shop the eligible collection
   destination: eligible-collection-page
@@ -113,7 +123,7 @@ argument_order:
     claim_refs: [SCLAIM-REPLACEABLE]
   - step_id: ARG-VALUE
     purpose_id: offer
-    claim_refs: [SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS]
+    claim_refs: [SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-CODE]
   - step_id: ARG-ACTION
     purpose_id: action
     claim_refs: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE]

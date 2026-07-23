@@ -1,0 +1,3 @@
+mutation: cta-intent
+value: "Browse everything"
+expected_code: CONTENT_CTA_DRIFT

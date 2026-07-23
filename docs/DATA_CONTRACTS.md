@@ -38,9 +38,15 @@ The Brief binds Brand Context references and defines an email-specific container
 
 `schemas/design-stage-issue.schema.json` records missing approvals, invalid direction selection, evidence, or required dark-mode asset revision without fabricating a complete Design Brief. Source state and SHA-256 snapshots prevent stale gate claims. `scripts/validate-design-artifacts.mjs` and `scripts/validate-design-stage-issue.mjs` validate the two output paths.
 
-## Content and engineering
+## Email Content
 
-Content will bind subject, preview, layout-bounded module copy, CTA, alt text, footer, and plain text to approved Strategy and Design modules. Engineering will preserve deterministic compiler inputs, Shopify Messaging Liquid context, token inventory, required elements, and size checks.
+`schemas/email-content.schema.json` binds Subject, complementary Preview, layout-bounded module copy, one primary CTA, contextual Alt Text, Footer requirements, and Plain Text to exact approved Strategy, selected Direction, Design, Brand, Offer evidence, Email Asset Contexts, Claims, and module order. Offer and Asset sources carry SHA-256 locks. The MVP uses exact controlled Claim realization for factual inbox and module copy until a separately approved paraphrase-review artifact exists. Deterministic validation checks must-include semantics, counts, budgets, Claim scope, scarcity, CTA equality, approved visual-description Alt Text, Plain-text and footer-sentinel parity, and Gate 3 state.
+
+`schemas/content-stage-issue.schema.json` records invalid upstream gates with immutable state and content hashes rather than producing placeholder copy.
+
+## Engineering
+
+Engineering will preserve deterministic compiler inputs, Shopify Messaging Liquid context, token inventory, required elements, and size checks.
 
 ## QA, decisions, and memory
 

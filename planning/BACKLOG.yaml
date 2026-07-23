@@ -137,8 +137,26 @@ items:
     title: Complete Phase 5 Copy and Layout
     phase: 5
     priority: P0
-    status: backlog
+    status: completed
     depends_on: [P4-004]
+  - id: P5-001
+    title: Finalize content schema and layout budgets
+    phase: 5
+    priority: P0
+    status: completed
+    depends_on: [P4-004]
+  - id: P5-002
+    title: Implement canonical copy-layout Skill
+    phase: 5
+    priority: P0
+    status: completed
+    depends_on: [P5-001]
+  - id: P5-003
+    title: Add content adversarial and cross-platform evals
+    phase: 5
+    priority: P0
+    status: completed
+    depends_on: [P5-002]
   - id: P6-001
     title: Run email framework comparison spike
     phase: 6

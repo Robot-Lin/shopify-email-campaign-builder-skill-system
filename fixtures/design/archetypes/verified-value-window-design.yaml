@@ -20,7 +20,7 @@ source_directions:
 locked_strategy:
   audience: "Engaged subscribers who viewed the eligible collection in the last 30 days"
   primary_cta_intent: "Shop the eligible collection"
-  claim_ids: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-WINDOW]
+  claim_ids: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-CODE, SCLAIM-OFFER-WINDOW]
   offer_ref: offer-summer-20
 archetype: promotional-hero
 design_concept_id: verified-value-window
@@ -50,7 +50,7 @@ modules:
   - module_id: MOD-OFFER
     module_type: offer
     purpose_id: present-offer
-    claim_refs: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-WINDOW]
+    claim_refs: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-CODE, SCLAIM-OFFER-WINDOW]
     visual_role: text-led
     image_policy: none
     image_off_fallback: not-needed

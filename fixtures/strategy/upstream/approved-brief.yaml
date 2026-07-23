@@ -22,7 +22,7 @@ primary_motivation: Buy a considered product at a verified temporary discount.
 primary_objections: [Uncertainty about which products qualify]
 proof: [Approved product specifications and offer terms]
 brand_ref: brand-example
-must_include: [Offer eligibility and end time]
+must_include: [Offer eligibility redemption code and end time]
 prohibited_claims: [Unverified scarcity or guaranteed outcomes]
 constraints: [One primary CTA, No email sending or publishing]
 assumptions: []

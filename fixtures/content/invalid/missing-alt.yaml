@@ -1,0 +1,3 @@
+mutation: missing-alt
+value: null
+expected_code: CONTENT_ALT_TEXT

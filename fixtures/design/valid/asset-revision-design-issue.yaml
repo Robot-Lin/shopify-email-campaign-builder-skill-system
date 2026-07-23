@@ -13,7 +13,7 @@ source_snapshots:
     status: needs-approval
     updated_at: "2026-07-23T02:50:00+08:00"
     approval_state: pending
-    sha256: 7b345e90fcf5f11b50e8e6623493201e5258afc1fea049ed4298cf9f4961640f
+    sha256: 5b583fdb220f9c4b94ebfadba388225ce76ff9b708033f3848922d05478bc7f6
 issues:
   - id: ISSUE-ASSET-REVISION
     severity: blocking

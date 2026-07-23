@@ -1,0 +1,3 @@
+mutation: preview-equals-subject
+value: null
+expected_code: CONTENT_INBOX_DUPLICATION

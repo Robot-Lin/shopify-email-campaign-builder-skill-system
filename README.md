@@ -4,7 +4,13 @@ A portable Agent Skills system that turns an ambiguous Shopify EDM request into 
 
 ## Current status
 
-Phase 1 establishes the project operating system. No production campaign can be sent, published, or connected to credentials. Canonical business Skills begin in Phase 2.
+Phases 0-5 are complete: research/architecture, project operating contracts, Campaign Brief and Context, Message Strategy, email creative design, and layout-bounded copy. Phase 6 email engineering, Phase 7 Quality Gate, and Phase 8 Campaign Memory remain on the roadmap.
+
+Implemented canonical Skills:
+
+- `edm-context-strategy`: gated Brief, Strategy, Claim evidence, and Creative Directions.
+- `edm-creative-design`: source-locked email archetype, module hierarchy, mobile/image-off/accessibility decisions, and anti-template checks.
+- `edm-copy-layout`: exact Claim-bound Subject, Preview, module copy, CTA, approved Asset-context Alt Text, Footer sentinels, and Plain Text.
 
 Read in this order when resuming work:
 
@@ -22,9 +28,9 @@ Requires Node.js 20 or newer and no installed packages:
 node scripts/validate-project.mjs --all
 ```
 
-The command runs positive/negative validator fixtures, then validates project JSON, JSONL, YAML contracts, state synchronization, provenance records, the canonical Skill template, and any real Skills under `skills/`.
+The command runs positive, negative, conflict, and adversarial fixtures; then validates project JSON, JSONL, YAML contracts, state synchronization, provenance records, the canonical Skill template, and every implemented Skill under `skills/`.
 
-`npm run validate` is provided as a convenience where npm is healthy, but the direct Node command is canonical.
+Stage-specific adapter parity and Eval provenance checks are available through the scripts in `package.json`. Claude Code native execution is not claimed where unavailable; its stored results are explicitly labeled generated-package semantic simulations.
 
 ## Architecture boundaries
 
@@ -48,3 +54,7 @@ This repository never treats drafting or building as authorization to:
 - install unaudited third-party Skills or dependencies.
 
 Human approval remains required at every defined campaign gate.
+
+## License and third-party sources
+
+The project is published for research and iterative development. Third-party repositories and official documentation are referenced with provenance in `docs/REFERENCE_MATRIX.yaml`; their content is not vendored or relicensed here. Add a project license only after the repository owner selects one explicitly.

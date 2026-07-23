@@ -1,0 +1,10 @@
+schema_version: 0.1.0
+brand_id: brand-example
+version: 1
+voice: [clear, practical, confident]
+visual_identity: [product-led, generous-spacing]
+required_elements: [legal-footer]
+prohibited_language: [miracle, guaranteed]
+claims_policy: ["Use only claims linked to supplied evidence"]
+sources: [brand-guidelines-v1]
+unknowns: []
