@@ -1,0 +1,257 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_id": "BUILD-SUMMER-2026-P6",
+  "artifact_type": "email-build-manifest",
+  "campaign_id": "summer-2026",
+  "build_id": "summer-2026-p6",
+  "created_at": "2026-07-23T11:30:00+08:00",
+  "builder_version": "0.1.0",
+  "compiler": {
+    "name": "mjml",
+    "version": "5.4.0"
+  },
+  "inputs": [
+    {
+      "path": "fixtures/engineering/valid/build-request.yaml",
+      "sha256": "47611b36119ad6541c088968ad763b7b762f69b5b1f35ef4a61a2de95dbc0e7b"
+    },
+    {
+      "path": "fixtures/engineering/upstream/approved-content.yaml",
+      "sha256": "80dbfca8e3ecfdcfa35b2b63add9a63d7783820987c36c3d368207227506cac5"
+    },
+    {
+      "path": "fixtures/content/upstream/approved-design.yaml",
+      "sha256": "aee2d44004735101d91d0f0db29ef0150a755ad8e45ecff78a8a5153a51a6812"
+    },
+    {
+      "path": "fixtures/engineering/upstream/engineering-assets.yaml",
+      "sha256": "5e45a30d5991a70d9e2c8244fcfdd96e567683974448df640fbc6b6a8e8423cb"
+    },
+    {
+      "path": "fixtures/content/upstream/approved-strategy.yaml",
+      "sha256": "568517e32f4fcce9f4aa318f2ae22d4f54a59b90472d2a7389aa3b16440c6a6d"
+    },
+    {
+      "path": "fixtures/content/upstream/approved-directions.yaml",
+      "sha256": "c57f8bbb222c646c69fb99af6e6a529405ff1b940ab2d4fbef647c80987a5554"
+    },
+    {
+      "path": "fixtures/content/upstream/brand-context.yaml",
+      "sha256": "79273bf47ac08b8b9db873cd06cbcb1c79007ca802831dd93428067c9705f650"
+    },
+    {
+      "path": "fixtures/content/upstream/offer-context.yaml",
+      "sha256": "de43d574096146273a78d515be3f82ee7210d3d13b2bf597d05096925d623e4d"
+    },
+    {
+      "path": "fixtures/content/upstream/asset-contexts.yaml",
+      "sha256": "e79a4015666da89ed725915c7a8ab080e55bd31ef02d17d79eab04725c89825c"
+    },
+    {
+      "path": "fixtures/engineering/shopify-liquid/general-campaign-v1.yaml",
+      "sha256": "127b9e84e5289a76d3a997df1681204d8891f252a0e3b52cd23898a717871fe0"
+    }
+  ],
+  "configuration": {
+    "validation_level": "strict",
+    "minify": false,
+    "allow_includes": false,
+    "liquid_context": "general-campaign",
+    "open_tracking_enabled": true
+  },
+  "sentinels": [
+    {
+      "id": "SHOP_NAME",
+      "placeholder": "__SHOPIFY_LIQUID_SHOP_NAME__",
+      "placement": "text",
+      "source_count": 2,
+      "compiled_count": 2
+    },
+    {
+      "id": "SHOP_ADDRESS1",
+      "placeholder": "__SHOPIFY_LIQUID_SHOP_ADDRESS1__",
+      "placement": "text",
+      "source_count": 1,
+      "compiled_count": 1
+    },
+    {
+      "id": "SHOP_CITY",
+      "placeholder": "__SHOPIFY_LIQUID_SHOP_CITY__",
+      "placement": "text",
+      "source_count": 1,
+      "compiled_count": 1
+    },
+    {
+      "id": "SHOP_PROVINCE",
+      "placeholder": "__SHOPIFY_LIQUID_SHOP_PROVINCE__",
+      "placement": "text",
+      "source_count": 1,
+      "compiled_count": 1
+    },
+    {
+      "id": "SHOP_ZIP",
+      "placeholder": "__SHOPIFY_LIQUID_SHOP_ZIP__",
+      "placement": "text",
+      "source_count": 1,
+      "compiled_count": 1
+    },
+    {
+      "id": "SHOP_COUNTRY",
+      "placeholder": "__SHOPIFY_LIQUID_SHOP_COUNTRY__",
+      "placement": "text",
+      "source_count": 1,
+      "compiled_count": 1
+    },
+    {
+      "id": "UNSUBSCRIBE_URL",
+      "placeholder": "__SHOPIFY_LIQUID_UNSUBSCRIBE_URL__",
+      "placement": "href",
+      "source_count": 1,
+      "compiled_count": 1
+    },
+    {
+      "id": "OPEN_TRACKING",
+      "placeholder": "__SHOPIFY_LIQUID_OPEN_TRACKING__",
+      "placement": "raw-body",
+      "source_count": 1,
+      "compiled_count": 1
+    }
+  ],
+  "liquid_tokens": [
+    {
+      "expression": "shop.name",
+      "count": 2,
+      "profile_entry": "shop.name"
+    },
+    {
+      "expression": "shop.address.address1",
+      "count": 1,
+      "profile_entry": "shop.address.address1"
+    },
+    {
+      "expression": "shop.address.city",
+      "count": 1,
+      "profile_entry": "shop.address.city"
+    },
+    {
+      "expression": "shop.address.province",
+      "count": 1,
+      "profile_entry": "shop.address.province"
+    },
+    {
+      "expression": "shop.address.zip",
+      "count": 1,
+      "profile_entry": "shop.address.zip"
+    },
+    {
+      "expression": "shop.address.country",
+      "count": 1,
+      "profile_entry": "shop.address.country"
+    },
+    {
+      "expression": "unsubscribe_url",
+      "count": 1,
+      "profile_entry": "unsubscribe_url"
+    },
+    {
+      "expression": "open_tracking",
+      "count": 1,
+      "profile_entry": "open_tracking"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "fixtures/engineering/valid/output/email.mjml",
+      "bytes": 3234,
+      "sha256": "c29729c6b03b46d7195bd7ccf855b6c5f8c52939b51823830dc73a83a68fb0f6"
+    },
+    {
+      "path": "fixtures/engineering/valid/output/email.html",
+      "bytes": 15224,
+      "sha256": "f9cd76ab2c7ddc10aa34dd03c13143bf76ff012a2af8a890de150405cb0b1bf2"
+    },
+    {
+      "path": "fixtures/engineering/valid/output/email.html.liquid",
+      "bytes": 15147,
+      "sha256": "a92433d63334b3748c578de90e0a4dfd2d1016eb8a6a1bc99d3f4e447822df37"
+    },
+    {
+      "path": "fixtures/engineering/valid/output/email.preview.html",
+      "bytes": 15080,
+      "sha256": "4770b53d95c34d2ca400894eccf002815887b2485eef43b281bc4a4666ed3d1c"
+    }
+  ],
+  "checks": [
+    {
+      "id": "approved-content-lock",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "approved-design-lock",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "mjml-strict-compile",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "liquid-sentinel-parity",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "shopify-liquid-allowlist",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "required-unsubscribe",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "required-open-tracking",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "html-size-limit",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "image-alt-parity",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "safe-links",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "email-structure",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "risky-css-baseline",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "liquid-placement",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    },
+    {
+      "id": "semantic-heading",
+      "result": "pass",
+      "evidence": "deterministic build validator"
+    }
+  ],
+  "warnings": []
+}

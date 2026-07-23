@@ -214,14 +214,14 @@ references:
     security_risks: includes/dependencies and remote API use must be constrained; prefer local pinned compiler
     compatibility_risks: Shopify Liquid constructs require round-trip fixtures; Gmail size and Outlook output need checks
     pinned_commit: 6c01d35af5da14108b86bbf052232e99de7ca755
-    last_verified: 2026-07-22
-    adoption_decision: first framework to spike; not yet selected
+    last_verified: 2026-07-23
+    adoption_decision: selected and exactly pinned at 5.4.0; Liquid uses opaque post-compile injection and includes remain unavailable
 
   - name: React Email and official React Email Skill
     repository: https://github.com/resend/react-email
     exact_paths_reviewed: [README.md, skills/react-email/SKILL.md, skills/react-email/references/]
     category: email-engineering-framework
-    current_activity: very active; official pages showed 2026 releases
+    current_activity: very active; React Email 6.9.0 and render 2.1.0 verified 2026-07-23
     license: MIT
     source_type: official
     relevant_capabilities: [React components, local preview, HTML/plain-text render, accessibility, editor]
@@ -232,15 +232,15 @@ references:
     security_risks: sending/API commands and dependency supply chain must be excluded from MVP
     compatibility_risks: post-render Liquid injection adds a second transformation and regression surface
     pinned_commit: web-reviewed-canary-2026-07-22
-    last_verified: 2026-07-22
-    adoption_decision: framework-spike comparator and fallback
+    last_verified: 2026-07-23
+    adoption_decision: not selected for MVP; preview ideas retained while React and JSX dependency surface is deferred
 
   - name: Maizzle starter and framework
     repository: https://github.com/maizzle/maizzle
     exact_paths_reviewed: [README.md, package.json, emails/, tailwind.css, tsconfig.json]
     category: email-engineering-framework
-    current_activity: active; audited starter commit dated 2026-06-16
-    license: no root license in audited starter; verify @maizzle/framework package before reuse
+    current_activity: active; framework 6.0.6 verified 2026-07-23; starter audit remains dated 2026-06-16
+    license: MIT for @maizzle/framework; audited starter repository had no root license
     source_type: community
     relevant_capabilities: [Tailwind/PostHTML pipeline, build environments, components, transforms]
     concepts_to_borrow: [configurable build pipeline, source partials, environment-specific builds]
@@ -250,8 +250,8 @@ references:
     security_risks: postinstall script and latest dependency require audit/pinning
     compatibility_risks: more transforms increase Liquid token and maintenance risk
     pinned_commit: 9fd85ab68d848c251da2faa39d4c48d9cf5ea056
-    last_verified: 2026-07-22
-    adoption_decision: later spike comparator; do not adopt yet
+    last_verified: 2026-07-23
+    adoption_decision: not selected for MVP; transformer and Vue Vite Tailwind surface is disproportionate
 
   - name: Claude-Skills email-template-builder
     repository: https://github.com/borghei/Claude-Skills
@@ -366,8 +366,8 @@ references:
     security_risks: incorrect variables may silently render null or fail campaign behavior
     compatibility_risks: official platform acceptance does not prove all inbox-client rendering
     pinned_commit: not-applicable
-    last_verified: 2026-07-22
-    adoption_decision: authoritative platform source; snapshot and reverify before adapter work
+    last_verified: 2026-07-23
+    adoption_decision: adopted as dated Messaging allowlist authority; generate open_tracking and retain the example inconsistency as a manual-verification risk
 
   - name: Can I Email
     repository: https://github.com/HTeuMeuLeu/caniemail
@@ -384,8 +384,8 @@ references:
     security_risks: low if consumed as pinned data; remote updates require provenance checks
     compatibility_risks: a supported CSS feature can still fail in a specific composition
     pinned_commit: 770fc00766a1b40f6fa1de4f15cc890abd57adc1
-    last_verified: 2026-07-22
-    adoption_decision: primary compatibility evidence source with pinned snapshots
+    last_verified: 2026-07-23
+    adoption_decision: adopted for static risk classification only; never treated as representative-client rendering proof
 
 
   - name: WCAG 2.2

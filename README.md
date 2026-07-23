@@ -4,13 +4,14 @@ A portable Agent Skills system that turns an ambiguous Shopify EDM request into 
 
 ## Current status
 
-Phases 0-5 are complete: research/architecture, project operating contracts, Campaign Brief and Context, Message Strategy, email creative design, and layout-bounded copy. Phase 6 email engineering, Phase 7 Quality Gate, and Phase 8 Campaign Memory remain on the roadmap.
+Phases 0-6 are complete: research/architecture, project operating contracts, Campaign Brief and Context, Message Strategy, email creative design, layout-bounded copy, and deterministic Shopify email engineering. Phase 7 Quality Gate and Phase 8 Campaign Memory remain on the roadmap.
 
 Implemented canonical Skills:
 
 - `edm-context-strategy`: gated Brief, Strategy, Claim evidence, and Creative Directions.
 - `edm-creative-design`: source-locked email archetype, module hierarchy, mobile/image-off/accessibility decisions, and anti-template checks.
 - `edm-copy-layout`: exact Claim-bound Subject, Preview, module copy, CTA, approved Asset-context Alt Text, Footer sentinels, and Plain Text.
+- `edm-email-engineering`: pinned MJML build, controlled components, opaque Shopify Liquid round-trip, safe preview, hashed manifest, and static Engineering gates.
 
 Read in this order when resuming work:
 
@@ -22,13 +23,13 @@ Read in this order when resuming work:
 
 ## Validate
 
-Requires Node.js 20 or newer and no installed packages:
+Requires Node.js 20 or newer. Install the exactly locked dependency set first with `npm ci`:
 
 ```text
 node scripts/validate-project.mjs --all
 ```
 
-The command runs positive, negative, conflict, and adversarial fixtures; then validates project JSON, JSONL, YAML contracts, state synchronization, provenance records, the canonical Skill template, and every implemented Skill under `skills/`.
+The command runs positive, negative, conflict, and adversarial fixtures, including the deterministic MJML/Shopify Liquid build; then validates project JSON, JSONL, YAML contracts, state synchronization, provenance records, the canonical Skill template, and every implemented Skill under `skills/`.
 
 Stage-specific adapter parity and Eval provenance checks are available through the scripts in `package.json`. Claude Code native execution is not claimed where unavailable; its stored results are explicitly labeled generated-package semantic simulations.
 

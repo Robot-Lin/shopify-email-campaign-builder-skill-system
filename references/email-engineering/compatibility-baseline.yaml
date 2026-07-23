@@ -1,0 +1,26 @@
+schema_version: 0.1.0
+verified_at: 2026-07-23
+baseline:
+  layout: nested-presentation-tables
+  css: inline-first
+  responsive: max-width-media-query-with-fluid-fallback
+  outlook: mjml-generated-conditional-tables
+  dark_mode: resilient-light-baseline-with-limited-enhancement
+  accessibility: semantic-heading-alt-text-language-role-presentation-and-visible-link-text
+rules:
+  prohibited_css: [display-grid, display-flex, css-variables, position-fixed, javascript]
+  gmail_clip_warning_bytes: 102400
+  shopify_code_your_own_block_bytes: 512000
+  custom_liquid_section_block_bytes: 51200
+  media_query_support_estimate_percent: 80.48
+  prefers_color_scheme_support_estimate_percent: 41.86
+sources:
+  - https://www.caniemail.com/features/css-at-media/
+  - https://www.caniemail.com/features/css-at-media-prefers-color-scheme/
+  - https://www.caniemail.com/features/html-style/
+  - https://www.caniemail.com/features/css-variables/
+interpretation:
+  - Media queries are progressive enhancement; core reading order and CTA cannot depend on them.
+  - Dark-mode media queries are not a universal baseline.
+  - Style blocks supplement but do not replace critical inline CSS.
+  - Passing static checks does not prove rendering in a live email client.

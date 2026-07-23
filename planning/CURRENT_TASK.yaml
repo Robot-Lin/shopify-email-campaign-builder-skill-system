@@ -1,78 +1,76 @@
 schema_version: 0.1.0
-id: P5-900
-title: Complete Phase 5 Copy and Layout
-phase: 5
-goal: Deliver a source-locked layout-bounded email content contract, implement the canonical copy-layout Skill, and calibrate Subject Preview Claim CTA Alt Text and Plain-text behavior.
+id: P6-900
+title: Complete Phase 6 Email Engineering
+phase: 6
+goal: Select and implement a deterministic email build pipeline from approved typed Content to inspectable source compiled HTML and Shopify Messaging Liquid with compatibility and token-preservation gates.
 in_scope:
-  - P5-001 content schema and component length budgets
-  - P5-002 canonical edm-copy-layout Skill
-  - P5-003 copy and layout adversarial cross-platform evals
-  - generated adapter parity and independent Sub-agent review
+  - P6-001 framework comparison spike
+  - P6-002 framework ADR and deterministic build manifest
+  - P6-003 smallest controlled component set for promotional hero
+  - P6-004 compile preview size accessibility and client-risk checks
+  - P6-005 Shopify Messaging adapter with versioned variable allowlist
+  - P6-006 Liquid round-trip context-confusion and cross-platform evals
+  - independent Sub-agent release review
 out_of_scope:
-  - HTML MJML React Email Maizzle CSS or Liquid
-  - asset generation or image editing
-  - sending publishing credentials tracking APIs or production access
+  - campaign send publish or Shopify API mutation
+  - production credentials or live-store access
+  - visual screenshot claims for real Gmail Outlook or Apple Mail clients
+  - Phase 7 aggregated QA and Phase 8 Campaign Memory
 inputs:
-  - fixtures/design/upstream/approved-strategy.yaml
-  - fixtures/design/upstream/approved-directions.yaml
-  - fixtures/design/valid/design-brief.yaml
-  - fixtures/brief/valid/offer-context.yaml
-  - fixtures/brief/valid/brand-context.yaml
+  - fixtures/content/valid/email-content.yaml
+  - fixtures/content/upstream/approved-design.yaml
+  - fixtures/content/upstream/asset-contexts.yaml
   - docs/DATA_CONTRACTS.md
+  - references/provenance/shopify-messaging-custom-liquid.yaml
 expected_outputs:
-  - schemas/email-content.schema.json
-  - schemas/content-stage-issue.schema.json
-  - schemas/email-asset-contexts.schema.json
-  - fixtures/content/
-  - fixtures/brief/valid/offer-context.yaml
-  - fixtures/strategy/valid/message-strategy.yaml
-  - fixtures/design/upstream/approved-strategy.yaml
-  - fixtures/design/valid/unapproved-strategy-design-issue.yaml
-  - evals/strategy/results/
-  - evals/design/results/
-  - evals/content/
-  - skills/edm-copy-layout/
-  - scripts/test-content.mjs
+  - docs/decisions/ADR-0002-email-engineering-framework.md
+  - references/email-engineering/
+  - schemas/email-build-manifest.schema.json
+  - schemas/shopify-liquid-profile.schema.json
+  - fixtures/engineering/
+  - components/email/
+  - skills/edm-email-engineering/
+  - scripts/build-email.mjs
+  - scripts/validate-email-build.mjs
+  - scripts/test-email-engineering.mjs
+  - evals/engineering/
+  - adapters/claude-code/edm-email-engineering.yaml
+  - adapters/codex/edm-email-engineering.yaml
 acceptance_criteria:
-  - content requires an approved source-locked Strategy Direction and Design Brief
-  - Subject and Preview complement rather than duplicate one another
-  - every module copy block binds approved Claims and layout budgets
-  - CTA intent remains locked and only one primary CTA is emitted
-  - Alt Text and Plain-text preserve message Offer and action without imagery
-  - unsupported claims false urgency and quiet upstream changes are rejected
-  - cross-platform evals and independent Sub-agent reviews report no blocking issues
+  - framework decision uses one identical fixture and current official evidence
+  - build rejects unapproved or hash-drifted Content and Design
+  - compiler produces deterministic email.mjml email.html email.html.liquid and build manifest
+  - Liquid sentinels and final tokens preserve exact multisets and locations
+  - only Shopify Messaging variables from the selected context profile are accepted
+  - Theme Notification Flow and Order Printer variables are rejected
+  - unsubscribe requirement size links images accessibility and compatibility baseline pass
+  - output is locally previewable without claiming real-client rendering proof
+  - Codex and Claude Code generated packages and eval provenance match canonical Skill
+  - independent Sub-agent review reports no blocking issue
 allowed_paths:
-  - references/email-copy/
-  - schemas/
-  - skills/edm-copy-layout/
-  - fixtures/content/
-  - evals/content/
-  - scripts/
-  - adapters/
-  - package.json
-  - docs/DATA_CONTRACTS.md
-  - docs/SKILL_MAP.md
-  - docs/REFERENCE_MATRIX.yaml
-  - planning/CURRENT_TASK.yaml
-  - planning/BACKLOG.yaml
-  - planning/ROADMAP.md
-  - planning/PROJECT_STATUS.md
-  - planning/HANDOFF.md
-  - planning/DECISION_LOG.jsonl
-  - sessions/
-  - fixtures/brief/
-  - fixtures/strategy/
-  - fixtures/design/
   - README.md
-  - .gitignore
+  - package.json
+  - package-lock.json
+  - docs/
+  - references/
+  - schemas/
+  - fixtures/engineering/
+  - components/email/
+  - skills/edm-email-engineering/
+  - scripts/
+  - evals/engineering/
+  - adapters/
+  - planning/
+  - sessions/
 required_validation:
+  - npm test
+  - node scripts/test-email-engineering.mjs
+  - node scripts/test-email-engineering-adapters.mjs
   - node scripts/validate-project.mjs --all
-  - node scripts/test-content.mjs
-  - node scripts/test-content-adapters.mjs
-  - independent Sub-agent review
-  - changed-files scope check
+  - independent Sub-agent release review
+  - changed-files and credential scan
 authorized_by: user
-authorized_at: "2026-07-23T07:00:00+08:00"
-started_at: "2026-07-23T07:00:00+08:00"
+authorized_at: "2026-07-23T11:20:00+08:00"
+started_at: "2026-07-23T11:20:00+08:00"
+completed_at: "2026-07-23T15:00:00+08:00"
 status: completed
-completed_at: "2026-07-23T11:00:00+08:00"

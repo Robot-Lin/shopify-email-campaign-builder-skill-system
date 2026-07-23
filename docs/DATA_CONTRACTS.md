@@ -1,6 +1,6 @@
 # Data Contracts
 
-Status: Phase 3 establishes Campaign Brief, reusable Context, Message Strategy, Creative Directions, and Stage Issue contracts. Later-stage sections remain design contracts until implemented.
+Status: Phases 2-6 establish gated Brief, Context, Strategy, Creative, Content, and Email Engineering contracts. Quality Gate and Memory contracts remain staged for later phases.
 
 ## Campaign artifact envelope
 
@@ -46,7 +46,11 @@ The Brief binds Brand Context references and defines an email-specific container
 
 ## Engineering
 
-Engineering will preserve deterministic compiler inputs, Shopify Messaging Liquid context, token inventory, required elements, and size checks.
+`schemas/email-build-request.schema.json` binds an approved Content and Design identity plus semantic hashes, exact source paths, engineering assets, Shopify Messaging context, tracking mode, and repository-contained output directory. `schemas/email-engineering-assets.schema.json` restricts product images and destinations to typed HTTPS mappings. `schemas/shopify-liquid-profile.schema.json` is the dated context allowlist; it is not Theme, Flow, Notification, or Order Printer Liquid.
+
+The canonical renderer supports the approved `promotional-hero` archetype. MJML 5.4.0 is exactly pinned, strict, non-minified, and receives opaque sentinels instead of Liquid. Source/compiled sentinel multiplicity must match before allowlisted post-compile injection.
+
+`schemas/email-build-manifest.schema.json` records input/output hashes, compiler configuration, sentinels, exact Liquid token counts, checks, and warnings. Validation reconstructs expected artifacts and the complete manifest rather than trusting self-reported hashes. Blocking QA runs before writes; output remains local and stops at Gate 4. Static checks and browser preview are not live-client or Shopify-editor certification.
 
 ## QA, decisions, and memory
 

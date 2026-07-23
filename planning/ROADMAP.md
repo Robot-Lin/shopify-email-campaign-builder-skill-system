@@ -44,12 +44,12 @@ Default: only one atomic item is current. An explicitly authorized phase batch m
 
 ## Phase 6 — Email Engineering
 
-- P6-001: Run MJML vs React Email vs Maizzle framework spike using identical fixtures.
-- P6-002: Record framework ADR and deterministic build manifest.
-- P6-003: Build the smallest controlled component set for one archetype.
-- P6-004: Add compile, preview, size, accessibility, and client-risk checks.
-- P6-005: Implement Shopify Messaging adapter with a versioned variable allowlist.
-- P6-006: Add Liquid token round-trip and context-confusion adversarial evals.
+- P6-001: Run MJML vs React Email vs Maizzle framework spike using identical fixtures. **Done 2026-07-23.**
+- P6-002: Record framework ADR and deterministic build manifest. **Done 2026-07-23.**
+- P6-003: Build the smallest controlled component set for one archetype. **Done 2026-07-23.**
+- P6-004: Add compile, preview, size, accessibility, and client-risk checks. **Done 2026-07-23.**
+- P6-005: Implement Shopify Messaging adapter with a versioned variable allowlist. **Done 2026-07-23.**
+- P6-006: Add Liquid token round-trip and context-confusion adversarial evals. **Done 2026-07-23.**
 
 ## Phase 7 — Quality Gate
 

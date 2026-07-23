@@ -1,24 +1,31 @@
 {
-  "name": "shopify-email-campaign-builder-skills",
-  "version": "0.1.0",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "validate": "node scripts/validate-project.mjs --all",
-    "test": "node scripts/validate-project.mjs --all",
-    "test:brief": "node scripts/test-brief.mjs",
-    "test:strategy": "node scripts/test-strategy.mjs",
-    "validate:stage-issue": "node scripts/validate-stage-issue.mjs",
-    "test:adapters": "node scripts/test-adapters.mjs",
-    "test:design": "node scripts/test-design.mjs",
-    "validate:design": "node scripts/validate-design-artifacts.mjs",
-    "validate:design-issue": "node scripts/validate-design-stage-issue.mjs",
-    "test:content": "node scripts/test-content.mjs",
-    "validate:content": "node scripts/validate-content-artifacts.mjs",
-    "validate:content-issue": "node scripts/validate-content-stage-issue.mjs",
-    "test:content-adapters": "node scripts/test-content-adapters.mjs"
-  },
-  "engines": {
-    "node": ">=20"
-  }
+    "name":  "shopify-email-campaign-builder-skills",
+    "version":  "0.1.0",
+    "private":  true,
+    "type":  "module",
+    "scripts":  {
+                    "validate":  "node scripts/validate-project.mjs --all",
+                    "test":  "node scripts/validate-project.mjs --all",
+                    "test:brief":  "node scripts/test-brief.mjs",
+                    "test:strategy":  "node scripts/test-strategy.mjs",
+                    "validate:stage-issue":  "node scripts/validate-stage-issue.mjs",
+                    "test:adapters":  "node scripts/test-adapters.mjs",
+                    "test:design":  "node scripts/test-design.mjs",
+                    "validate:design":  "node scripts/validate-design-artifacts.mjs",
+                    "validate:design-issue":  "node scripts/validate-design-stage-issue.mjs",
+                    "test:content":  "node scripts/test-content.mjs",
+                    "validate:content":  "node scripts/validate-content-artifacts.mjs",
+                    "validate:content-issue":  "node scripts/validate-content-stage-issue.mjs",
+                    "test:content-adapters":  "node scripts/test-content-adapters.mjs",
+                    "build:email":  "node scripts/build-email.mjs --request fixtures/engineering/valid/build-request.yaml",
+                    "test:engineering":  "node scripts/test-email-engineering.mjs",
+                    "validate:engineering":  "node scripts/validate-email-build.mjs --request fixtures/engineering/valid/build-request.yaml --manifest fixtures/engineering/valid/output/build-manifest.json",
+                    "test:engineering-adapters":  "node scripts/test-email-engineering-adapters.mjs"
+                },
+    "engines":  {
+                    "node":  "\u003e=20"
+                },
+    "dependencies":  {
+                         "mjml":  "5.4.0"
+                     }
 }

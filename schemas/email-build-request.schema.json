@@ -1,0 +1,131 @@
+{
+    "$schema":  "https://json-schema.org/draft/2020-12/schema",
+    "$id":  "https://shopify-email-builder.local/schemas/email-build-request.schema.json",
+    "title":  "Email Build Request",
+    "type":  "object",
+    "additionalProperties":  false,
+    "required":  [
+                     "schema_version",
+                     "request_id",
+                     "campaign_id",
+                     "build_id",
+                     "created_at",
+                     "content",
+                     "design",
+                     "sources",
+                     "liquid_profile",
+                     "liquid_context",
+                     "open_tracking_enabled",
+                     "output_dir",
+                     "engineering_assets"
+                 ],
+    "properties":  {
+                       "schema_version":  {
+                                              "const":  "0.1.0"
+                                          },
+                       "request_id":  {
+                                          "type":  "string",
+                                          "pattern":  "^BUILD-REQUEST-[A-Z0-9-]+$"
+                                      },
+                       "campaign_id":  {
+                                           "type":  "string",
+                                           "pattern":  "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                                       },
+                       "build_id":  {
+                                        "type":  "string",
+                                        "pattern":  "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                                    },
+                       "created_at":  {
+                                          "type":  "string",
+                                          "format":  "date-time"
+                                      },
+                       "content":  {
+                                       "$ref":  "#/$defs/lockedArtifact"
+                                   },
+                       "design":  {
+                                      "$ref":  "#/$defs/lockedArtifact"
+                                  },
+                       "sources":  {
+                                       "type":  "object",
+                                       "additionalProperties":  false,
+                                       "required":  [
+                                                        "strategy",
+                                                        "directions",
+                                                        "brand",
+                                                        "offer",
+                                                        "assets"
+                                                    ],
+                                       "properties":  {
+                                                          "strategy":  {
+                                                                           "$ref":  "#/$defs/path"
+                                                                       },
+                                                          "directions":  {
+                                                                             "$ref":  "#/$defs/path"
+                                                                         },
+                                                          "brand":  {
+                                                                        "$ref":  "#/$defs/path"
+                                                                    },
+                                                          "offer":  {
+                                                                        "$ref":  "#/$defs/path"
+                                                                    },
+                                                          "assets":  {
+                                                                         "$ref":  "#/$defs/path"
+                                                                     }
+                                                      }
+                                   },
+                       "liquid_profile":  {
+                                              "$ref":  "#/$defs/path"
+                                          },
+                       "liquid_context":  {
+                                              "enum":  [
+                                                           "general-campaign",
+                                                           "abandoned-checkout",
+                                                           "abandoned-browse",
+                                                           "abandoned-cart"
+                                                       ]
+                                          },
+                       "open_tracking_enabled":  {
+                                                     "type":  "boolean"
+                                                 },
+                       "output_dir":  {
+                                          "$ref":  "#/$defs/path"
+                                      },
+                       "engineering_assets":  {
+                                                  "$ref":  "#/$defs/lockedArtifact"
+                                              }
+                   },
+    "$defs":  {
+                  "path":  {
+                               "type":  "string",
+                               "minLength":  3,
+                               "pattern":  "^(?![A-Za-z]:|/|\\\\|~).+"
+                           },
+                  "lockedArtifact":  {
+                                         "type":  "object",
+                                         "additionalProperties":  false,
+                                         "required":  [
+                                                          "path",
+                                                          "artifact_id",
+                                                          "version",
+                                                          "sha256"
+                                                      ],
+                                         "properties":  {
+                                                            "path":  {
+                                                                         "$ref":  "#/$defs/path"
+                                                                     },
+                                                            "artifact_id":  {
+                                                                                "type":  "string",
+                                                                                "minLength":  3
+                                                                            },
+                                                            "version":  {
+                                                                            "type":  "integer",
+                                                                            "minimum":  1
+                                                                        },
+                                                            "sha256":  {
+                                                                           "type":  "string",
+                                                                           "pattern":  "^[a-f0-9]{64}$"
+                                                                       }
+                                                        }
+                                     }
+              }
+}

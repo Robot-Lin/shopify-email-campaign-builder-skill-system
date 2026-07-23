@@ -157,17 +157,53 @@ items:
     priority: P0
     status: completed
     depends_on: [P5-002]
+  - id: P6-900
+    title: Complete Phase 6 Email Engineering
+    phase: 6
+    priority: P0
+    status: completed
+    depends_on: [P5-003]
   - id: P6-001
     title: Run email framework comparison spike
     phase: 6
     priority: P0
-    status: backlog
+    status: completed
     depends_on: [P5-003]
+  - id: P6-002
+    title: Record framework ADR and deterministic build manifest
+    phase: 6
+    priority: P0
+    status: completed
+    depends_on: [P6-001]
+  - id: P6-003
+    title: Build the smallest controlled component set
+    phase: 6
+    priority: P0
+    status: completed
+    depends_on: [P6-002]
+  - id: P6-004
+    title: Add compile preview size accessibility and client-risk checks
+    phase: 6
+    priority: P0
+    status: completed
+    depends_on: [P6-003]
+  - id: P6-005
+    title: Implement the Shopify Messaging context adapter
+    phase: 6
+    priority: P0
+    status: completed
+    depends_on: [P6-004]
+  - id: P6-006
+    title: Add Liquid round-trip context-confusion and cross-platform evals
+    phase: 6
+    priority: P0
+    status: completed
+    depends_on: [P6-005]
   - id: R-001
     title: Reverify Shopify Messaging supported variables before adapter work
     phase: 6
     priority: P0
-    status: backlog
+    status: completed
     depends_on: []
   - id: R-002
     title: Reverify Claude Code and Codex adapter paths and config formats

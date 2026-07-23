@@ -1,0 +1,30 @@
+schema_version: 0.1.0
+request_id: BUILD-REQUEST-SUMMER-2026-P6
+campaign_id: summer-2026
+build_id: summer-2026-p6
+created_at: "2026-07-23T11:30:00+08:00"
+content:
+  path: fixtures/engineering/upstream/approved-content.yaml
+  artifact_id: CONTENT-SUMMER-2026
+  version: 1
+  sha256: adbbdbb4e3e1c0eaea8cc770efa642392029f3656d40c9cfb57a273e6e70be0f
+design:
+  path: fixtures/content/upstream/approved-design.yaml
+  artifact_id: DESIGN-SUMMER-2026
+  version: 1
+  sha256: d12191d1fd7ca4aabc5adb64c93025e95a9b9a76b9f5abba95ef23a6abf19ff6
+sources:
+  strategy: fixtures/content/upstream/approved-strategy.yaml
+  directions: fixtures/content/upstream/approved-directions.yaml
+  brand: fixtures/content/upstream/brand-context.yaml
+  offer: fixtures/content/upstream/offer-context.yaml
+  assets: fixtures/content/upstream/asset-contexts.yaml
+engineering_assets:
+  path: fixtures/engineering/upstream/engineering-assets.yaml
+  artifact_id: ENGINEERING-ASSETS-SUMMER-2026
+  version: 1
+  sha256: eccfc96f89a07504dfc1e6b84e045996f711564ff0be0d1427af92f2753eed5c
+liquid_profile: fixtures/engineering/shopify-liquid/general-campaign-v1.yaml
+liquid_context: general-campaign
+open_tracking_enabled: true
+output_dir: fixtures/engineering/valid/output

@@ -1,0 +1,54 @@
+<mjml lang="en">
+<mj-head>
+  <mj-title>20 percent off eligible products</mj-title>
+  <mj-preview>Offer applies only to the named summer collection. Offer ends July 27 at 11:59 PM HKT</mj-preview>
+  <mj-attributes>
+    <mj-all font-family="Arial, Helvetica, sans-serif" />
+    <mj-text padding="0" />
+  </mj-attributes>
+  <mj-style inline="inline">a[x-apple-data-detectors]{color:inherit!important;text-decoration:none!important}</mj-style>
+  <mj-style>@media only screen and (max-width:480px){.email-shell{width:100%!important}.email-shell td{box-sizing:border-box}}</mj-style>
+</mj-head>
+<mj-body background-color="#E9E7E2" width="620px" css-class="email-shell">
+  <mj-section background-color="#FFFFFF" padding="18px 20px">
+    <mj-column><mj-text color="#173F35" font-size="18px" font-weight="700">__SHOPIFY_LIQUID_SHOP_NAME__</mj-text></mj-column>
+  </mj-section>
+  <mj-section background-color="#FFFFFF" padding="32px 20px">
+  <mj-column>
+    <mj-image src="https://cdn.example.com/email/summer-products.jpg" alt="Three summer-collection products arranged on a pale blue background." width="580px" padding="0 0 24px 0" fluid-on-mobile="true" />
+    
+    <mj-text padding="0 0 12px"><h1 style="margin:0;color:#1C1C1C;font-size:30px;line-height:36px;font-weight:700">20 percent off eligible products</h1></mj-text>
+    <mj-text color="#292929" font-size="16px" line-height="24px" padding="0">Offer ends July 27 at 11:59 PM HKT. Offer applies only to the named summer collection.</mj-text>
+    
+    <mj-button href="https://example.com/collections/summer?utm_source=shopify_messaging&amp;utm_medium=email&amp;utm_campaign=summer_2026" background-color="#173F35" color="#FFFFFF" font-size="16px" font-weight="700" border-radius="2px" inner-padding="14px 24px" padding="12px 0 0" align="left">Shop the eligible collection</mj-button>
+  </mj-column>
+</mj-section>
+<mj-section background-color="#FFFFFF" padding="28px 20px">
+  <mj-column>
+    <mj-image src="https://cdn.example.com/email/replaceable-detail.jpg" alt="Close-up of the removable component beside the summer-collection product housing." width="580px" padding="0 0 24px 0" fluid-on-mobile="true" />
+    
+    
+    <mj-text color="#292929" font-size="16px" line-height="24px" padding="0">The component is replaceable.</mj-text>
+    
+    
+  </mj-column>
+</mj-section>
+<mj-section background-color="#F7F1E8" padding="28px 20px">
+  <mj-column>
+    
+    
+    
+    <mj-text color="#292929" font-size="16px" line-height="24px" padding="0">Use code SUMMER20. Cannot be combined.</mj-text>
+    
+    
+  </mj-column>
+</mj-section>
+<mj-section background-color="#F2F2F2" padding="28px 24px">
+  <mj-column>
+    <mj-text align="center" color="#4A4A4A" font-size="13px" line-height="20px">__SHOPIFY_LIQUID_SHOP_NAME__<br/>__SHOPIFY_LIQUID_SHOP_ADDRESS1__, __SHOPIFY_LIQUID_SHOP_CITY__, __SHOPIFY_LIQUID_SHOP_PROVINCE__ __SHOPIFY_LIQUID_SHOP_ZIP__, __SHOPIFY_LIQUID_SHOP_COUNTRY__</mj-text>
+    <mj-text align="center" color="#4A4A4A" font-size="13px" line-height="20px"><a href="__SHOPIFY_LIQUID_UNSUBSCRIBE_URL__" style="color:#1C1C1C;text-decoration:underline">Unsubscribe</a></mj-text>
+    <mj-raw>__SHOPIFY_LIQUID_OPEN_TRACKING__</mj-raw>
+  </mj-column>
+</mj-section>
+</mj-body>
+</mjml>

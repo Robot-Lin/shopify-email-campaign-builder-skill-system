@@ -1,0 +1,43 @@
+schema_version: 0.1.0
+source_id: REF-SHOPIFY-MESSAGING-CUSTOM-LIQUID
+title: Customize your Shopify Messaging campaigns using Liquid
+source_type: official
+source_kind: documentation
+canonical_url: https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/create-email/custom-liquid
+repository: null
+current_activity: Official Help Center page verified in current product documentation.
+exact_paths_reviewed:
+  - Considerations
+  - Liquid variables supported for all email templates
+  - Liquid variables supported for abandoned checkout emails
+  - Liquid variables for abandoned browse and abandoned cart emails
+  - Using required variables
+license: null
+license_evidence: null
+pinned_commit: null
+last_verified: 2026-07-23
+verification_state: verified-fact
+relevant_capabilities:
+  - Shopify Messaging Code Your Own HTML and Liquid
+  - General and automation-context variable boundaries
+  - Required unsubscribe and conditional open-tracking variables
+  - 50 KB section and 500 KB custom-coded email limits
+concepts_to_borrow:
+  - Versioned context-specific variable allowlist
+  - Static required-variable and size checks
+content_not_to_copy:
+  - Example campaign marketing copy
+  - Theme Liquid assumptions
+platform_assumptions:
+  - Generated output targets Shopify Messaging rather than Theme Notification Flow or Order Printer Liquid.
+  - Shopify editor and test-email verification remain human approval steps.
+known_issues:
+  - Normative prose and the variable table name open_tracking while one footer example uses open_tracking_block.
+security_risks:
+  - Arbitrary Liquid or untrusted URLs could expose unintended data or create unsafe links.
+compatibility_risks:
+  - Documentation cannot prove that open_tracking_block remains a runtime alias.
+adoption_decision:
+  status: adapt
+  rationale: Generate open_tracking from the normative allowlist and treat open_tracking_block only as an imported-code manual-verification risk.
+notes: Code Your Own maximum is 500 KB and Custom Liquid section maximum is 50 KB; require exactly one unsubscribe form and open_tracking when enabled.

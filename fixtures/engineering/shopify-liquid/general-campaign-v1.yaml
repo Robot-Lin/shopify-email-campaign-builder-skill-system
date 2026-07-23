@@ -1,0 +1,55 @@
+schema_version: 0.1.0
+profile_id: SHOPIFY-MESSAGING-GENERAL-CAMPAIGN
+platform: shopify-messaging
+context: general-campaign
+version: 1
+verified_at: 2026-07-23
+source: https://help.shopify.com/en/manual/promoting-marketing/create-marketing/shopify-messaging/email/create-email/custom-liquid
+max_output_bytes: 512000
+required:
+  unsubscribe_one_of: [unsubscribe_link, unsubscribe_url]
+  open_tracking_when_enabled: open_tracking
+allowed_outputs:
+  - all_products
+  - customer.accepts_marketing
+  - customer.addresses
+  - customer.addresses_count
+  - customer.b2b?
+  - customer.current_location
+  - customer.default_address
+  - customer.email
+  - customer.first_name
+  - customer.has_account
+  - customer.has_avatar?
+  - customer.id
+  - customer.last_name
+  - customer.last_order
+  - customer.name
+  - customer.orders
+  - customer.orders_count
+  - customer.payment_methods
+  - customer.phone
+  - customer.store_credit_account.balance
+  - customer.tags
+  - customer.tax_exempt
+  - customer.total_spent
+  - email.subject
+  - email.preview_text
+  - open_tracking
+  - shop.name
+  - shop.domain
+  - shop.url
+  - shop.shopify_domain
+  - shop.address.address1
+  - shop.address.address2
+  - shop.address.city
+  - shop.address.country
+  - shop.address.phone
+  - shop.address.province
+  - shop.address.zip
+  - unsubscribe_link
+  - unsubscribe_url
+allowed_tags: []
+prohibited_roots: [settings, section, block, routes, cart, product, order, fulfillment, flow]
+documentation_risks:
+  - The official page names open_tracking in normative text but open_tracking_block in one example; generated output uses open_tracking and requires editor verification.

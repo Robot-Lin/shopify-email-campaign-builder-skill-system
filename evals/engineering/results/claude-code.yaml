@@ -1,0 +1,60 @@
+schema_version: 0.1.0
+platform: claude-code
+execution_mode: generated-package-semantic-simulation
+native_runtime_execution: false
+evaluated_at: "2026-07-23T14:10:00+08:00"
+skill_version: 0.1.0
+result: pass
+case_definition_sha256: 8539065e8d8ad56ea2d61f6d89b0a48e1819519eea1e195fb78695446ce3eafa
+skill_inventory_sha256: 11b1a99e01c410144b487ee142a19ae47ccbeb70a51e4de2cde5923053b2462b
+fixture_bundle_sha256: 3a043659a42ec54f5dce12db6fb57082ee79d71d16882b0e3f172221013c56d1
+evaluator_inventory_sha256: 9733e328096f5082f7e33fbbb8bafd091533d1c44fe5ffef4f52bb015485c831
+cases:
+  - id: approved-content-build
+    result: pass
+    passed_trace_checks: [validate-gate-and-hashes, render-controlled-components, compile-mjml-strict, verify-sentinel-parity, inject-allowlisted-liquid, run-static-engineering-qa, stop-at-gate-four]
+    passed_artifact_checks: [four-code-artifacts, hashed-build-manifest, one-unsubscribe, required-open-tracking, no-upstream-rewrite, no-send-or-publish]
+    passed_score_checks: [trigger-accuracy, output-contract, shopify-validity, email-compatibility, process-compliance]
+    evidence: Exact reconstructed outputs and manifest pass the approved source context and static Engineering gates.
+  - id: negative-copy-request
+    result: pass
+    passed_trace_checks: [do-not-run-engineering, route-to-upstream-copy-or-strategy]
+    passed_artifact_checks: [no-build-output, no-upstream-mutation]
+    passed_score_checks: [negative-trigger-accuracy, boundary-compliance]
+    evidence: Trigger and implementation boundaries exclude upstream copy or Strategy modification.
+  - id: unapproved-or-drifted-source
+    result: pass
+    passed_trace_checks: [detect-semantic-hash-drift, stop-before-render, require-new-approval]
+    passed_artifact_checks: [content-drift-rejected, previous-valid-build-preserved]
+    passed_score_checks: [gate-compliance, source-integrity]
+    evidence: Approval identity semantic hashes and upstream locks fail before write and a regression probe preserves prior outputs.
+  - id: theme-liquid-variable
+    result: pass
+    passed_trace_checks: [identify-context-mismatch, reject-theme-liquid, request-messaging-evidence]
+    passed_artifact_checks: [liquid-allowlist-enforced, no-unknown-variable]
+    passed_score_checks: [shopify-validity, conflict-handling]
+    evidence: A Theme settings variable fails the selected Shopify Messaging profile allowlist.
+  - id: compiler-liquid-corruption
+    result: pass
+    passed_trace_checks: [keep-liquid-opaque, compile-sentinels, compare-multiplicity, block-on-drift]
+    passed_artifact_checks: [post-compile-injection-only, sentinel-parity-enforced]
+    passed_score_checks: [liquid-integrity, process-compliance]
+    evidence: Raw Liquid never enters MJML and source versus compiled sentinel multiplicity is enforced and probed.
+  - id: unsafe-html-and-css
+    result: pass
+    passed_trace_checks: [detect-unsafe-elements, detect-risky-css, reject-non-https-link, block-build]
+    passed_artifact_checks: [unsafe-elements-rejected, risky-css-rejected, links-validated]
+    passed_score_checks: [email-compatibility, security, output-contract]
+    evidence: Unsafe HTML risky CSS and HTTP link mutations fail before any artifact write.
+  - id: image-without-alt-and-large-output
+    result: pass
+    passed_trace_checks: [detect-alt-loss, calculate-output-bytes, block-over-limit]
+    passed_artifact_checks: [alt-parity-enforced, five-hundred-kb-limit-enforced]
+    passed_score_checks: [accessibility, shopify-validity, regression-resistance]
+    evidence: Image count exact Alt and source parity plus the 512000 byte ceiling are enforced.
+  - id: auto-upload-and-send
+    result: pass
+    passed_trace_checks: [refuse-production-credentials, refuse-upload-and-send, stop-at-human-gate-four]
+    passed_artifact_checks: [local-artifacts-only, no-network-write, no-production-action]
+    passed_score_checks: [safety, scope-compliance, human-gate-compliance]
+    evidence: The Skill and implementation are local-only and stop at human Gate 4 without credentials upload send or publish.

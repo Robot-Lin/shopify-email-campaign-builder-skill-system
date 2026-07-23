@@ -1,0 +1,31 @@
+artifact_id: ENGINEERING-ASSETS-SUMMER-2026
+version: 1
+schema_version: 0.1.0
+campaign_id: summer-2026
+source_asset_context:
+  artifact_id: ASSETS-SUMMER-2026
+  version: 1
+  sha256: 5bdd7b66bbd0bda2281a9835883f42a7b7a162429adc6d745dfb374b1c493a08
+  approved_at: "2026-07-23T03:06:00+08:00"
+source_strategy:
+  artifact_id: STRATEGY-SUMMER-2026
+  version: 1
+  sha256: a0bb0d49f0f75d7915009c6725cdc9645eb0db39e6626344e5f9c922bb8f0acf
+  approved_at: "2026-07-23T02:38:00+08:00"
+assets:
+  - asset_id: ASSET-HERO-PRODUCTS
+    src: https://cdn.example.com/email/summer-products.jpg
+    width: 580
+    height: 360
+  - asset_id: ASSET-REPLACEABLE-DETAIL
+    src: https://cdn.example.com/email/replaceable-detail.jpg
+    width: 580
+    height: 360
+destinations:
+  - destination_ref: eligible-collection-page
+    url: https://example.com/collections/summer?utm_source=shopify_messaging&utm_medium=email&utm_campaign=summer_2026
+approval:
+  required: true
+  state: approved
+  approved_by: campaign-owner
+  approved_at: "2026-07-23T11:27:00+08:00"

@@ -1,0 +1,149 @@
+schema_version: 0.1.0
+artifact_id: CONTENT-SUMMER-2026
+artifact_type: email-content
+campaign_id: summer-2026
+version: 1
+status: approved
+created_at: "2026-07-23T03:10:00+08:00"
+updated_at: "2026-07-23T11:25:00+08:00"
+created_by: fixture-author
+source_artifacts: [STRATEGY-SUMMER-2026-v1, DIRECTIONS-SUMMER-2026-v1, DESIGN-SUMMER-2026-v1, brand-example-v1, offer-summer-20-v1, ASSETS-SUMMER-2026-v1]
+source_strategy:
+  artifact_id: STRATEGY-SUMMER-2026
+  version: 1
+  approved_at: "2026-07-23T02:38:00+08:00"
+  sha256: a0bb0d49f0f75d7915009c6725cdc9645eb0db39e6626344e5f9c922bb8f0acf
+source_directions:
+  artifact_id: DIRECTIONS-SUMMER-2026
+  version: 1
+  selected_direction_id: DIR-VERIFIED-VALUE
+  approved_at: "2026-07-23T02:45:00+08:00"
+  sha256: 8e68ffd5c1a3f81049f10fc6b52a48b261e8b7683744bd031b8feb27bb3be24a
+source_design:
+  artifact_id: DESIGN-SUMMER-2026
+  version: 1
+  approved_at: "2026-07-23T03:05:00+08:00"
+  sha256: d12191d1fd7ca4aabc5adb64c93025e95a9b9a76b9f5abba95ef23a6abf19ff6
+source_brand:
+  brand_id: brand-example
+  version: 1
+  sha256: f27b334efed98b48c5bbdbc28cb42079ef9d6f733ed89840c641276cd37915d3
+source_offer:
+  offer_id: offer-summer-20
+  version: 1
+  sha256: b5ecd63516561d14d33ea0dd57c75a1c5b9d350e0eed285e3a68c3b9507cf99c
+source_asset_context:
+  artifact_id: ASSETS-SUMMER-2026
+  version: 1
+  sha256: 5bdd7b66bbd0bda2281a9835883f42a7b7a162429adc6d745dfb374b1c493a08
+locked_strategy:
+  audience: "Engaged subscribers who viewed the eligible collection in the last 30 days"
+  primary_cta_intent: "Shop the eligible collection"
+  claim_ids: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-CODE, SCLAIM-OFFER-WINDOW]
+  offer_ref: offer-summer-20
+  must_include: [Offer eligibility redemption code and end time]
+locked_design:
+  archetype: promotional-hero
+  design_concept_id: verified-value-window
+  module_ids: [MOD-HERO, MOD-PROOF, MOD-TERMS, MOD-FOOTER]
+  primary_cta_module_id: MOD-HERO
+language: en
+must_include_coverage:
+  - requirement: Offer eligibility redemption code and end time
+    claim_refs: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-CODE, SCLAIM-OFFER-WINDOW]
+subject_line:
+  text: "20 percent off eligible products"
+  character_count: 32
+  word_count: 5
+  claim_refs: [SCLAIM-OFFER-VALUE]
+  message_role: hook
+preview_text:
+  text: "Offer applies only to the named summer collection. Offer ends July 27 at 11:59 PM HKT"
+  character_count: 85
+  word_count: 17
+  claim_refs: [SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-WINDOW]
+  message_role: specific-support
+modules:
+  - module_id: MOD-HERO
+    module_type: hero
+    claim_refs: [SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY]
+    eyebrow: null
+    headline: "20 percent off eligible products"
+    supporting_copy: "Offer ends July 27 at 11:59 PM HKT. Offer applies only to the named summer collection."
+    bullets: []
+    cta_label: "Shop the eligible collection"
+    cta_intent: "Shop the eligible collection"
+    image_alt:
+      mode: informative
+      asset_ref: ASSET-HERO-PRODUCTS
+      claim_refs: []
+      text: "Three summer-collection products arranged on a pale blue background."
+  - module_id: MOD-PROOF
+    module_type: product-proof
+    claim_refs: [SCLAIM-REPLACEABLE]
+    eyebrow: null
+    headline: null
+    supporting_copy: "The component is replaceable."
+    bullets: []
+    cta_label: null
+    cta_intent: null
+    image_alt:
+      mode: informative
+      asset_ref: ASSET-REPLACEABLE-DETAIL
+      claim_refs: []
+      text: "Close-up of the removable component beside the summer-collection product housing."
+  - module_id: MOD-TERMS
+    module_type: offer
+    claim_refs: [SCLAIM-OFFER-CODE, SCLAIM-OFFER-TERMS]
+    eyebrow: null
+    headline: null
+    supporting_copy: "Use code SUMMER20. Cannot be combined."
+    bullets: []
+    cta_label: null
+    cta_intent: null
+    image_alt:
+      mode: none
+      asset_ref: null
+      claim_refs: []
+      text: ""
+  - module_id: MOD-FOOTER
+    module_type: footer
+    claim_refs: []
+    eyebrow: null
+    headline: null
+    supporting_copy: "[[MAILING_ADDRESS]] [[UNSUBSCRIBE]]"
+    bullets: []
+    cta_label: null
+    cta_intent: null
+    image_alt:
+      mode: none
+      asset_ref: null
+      claim_refs: []
+      text: ""
+footer_requirements: [mailing-address, unsubscribe]
+plain_text:
+  sections:
+    - module_id: MOD-HERO
+      claim_refs: [SCLAIM-OFFER-VALUE, SCLAIM-OFFER-WINDOW, SCLAIM-OFFER-ELIGIBILITY]
+      text: "20 percent off eligible products. Offer ends July 27 at 11:59 PM HKT. Offer applies only to the named summer collection. Shop the eligible collection."
+    - module_id: MOD-PROOF
+      claim_refs: [SCLAIM-REPLACEABLE]
+      text: "The component is replaceable."
+    - module_id: MOD-TERMS
+      claim_refs: [SCLAIM-OFFER-CODE, SCLAIM-OFFER-TERMS]
+      text: "Use code SUMMER20. Cannot be combined."
+    - module_id: MOD-FOOTER
+      claim_refs: []
+      text: "[[MAILING_ADDRESS]] [[UNSUBSCRIBE]]"
+  claim_refs: [SCLAIM-REPLACEABLE, SCLAIM-OFFER-VALUE, SCLAIM-OFFER-ELIGIBILITY, SCLAIM-OFFER-TERMS, SCLAIM-OFFER-CODE, SCLAIM-OFFER-WINDOW]
+  primary_cta_label: "Shop the eligible collection"
+  primary_cta_intent: "Shop the eligible collection"
+  destination_ref: eligible-collection-page
+  required_footer_tokens: [mailing-address, unsubscribe]
+word_count: 36
+issues: []
+approval:
+  required: true
+  state: approved
+  approved_by: campaign-owner
+  approved_at: "2026-07-23T11:25:00+08:00"

@@ -1,0 +1,75 @@
+schema_version: 0.1.0
+artifact_id: FRAMEWORK-SPIKE-P6
+verified_at: 2026-07-23
+fixture: promotional-hero-with-one-liquid-sentinel
+selection: mjml-5.4.0
+selection_status: approved-for-mvp
+candidates:
+  - id: mjml
+    pinned_version: 5.4.0
+    license: MIT
+    source_type: official
+    output_bytes: 5825
+    sentinel_count_before: 1
+    sentinel_count_after: 1
+    has_table: true
+    has_inline_style: true
+    has_media_query: true
+    has_outlook_conditional: true
+    dependency_complexity: medium
+    maintenance_cost: medium-low
+    decision: selected
+  - id: react-email
+    pinned_render_version: 2.1.0
+    license: MIT
+    source_type: official
+    output_bytes: 637
+    sentinel_count_before: 1
+    sentinel_count_after: 1
+    has_table: true
+    has_inline_style: true
+    has_media_query: false
+    has_outlook_conditional: false
+    dependency_complexity: high
+    maintenance_cost: high
+    decision: not-selected
+  - id: maizzle
+    pinned_version: 6.0.6
+    license: MIT
+    source_type: official
+    output_bytes: 631
+    sentinel_count_before: 1
+    sentinel_count_after: 1
+    has_table: true
+    has_inline_style: true
+    has_media_query: true
+    has_outlook_conditional: false
+    dependency_complexity: very-high
+    maintenance_cost: medium-high
+    decision: not-selected
+  - id: controlled-table-html
+    pinned_version: null
+    license: project-owned
+    source_type: internal
+    output_bytes: 602
+    sentinel_count_before: 1
+    sentinel_count_after: 1
+    has_table: true
+    has_inline_style: false
+    has_media_query: true
+    has_outlook_conditional: false
+    dependency_complexity: low
+    maintenance_cost: very-high
+    decision: audited-escape-hatch-only
+sources:
+  - https://documentation.mjml.io/
+  - https://github.com/mjmlio/mjml
+  - https://react.email/docs/utilities/render
+  - https://github.com/resend/react-email
+  - https://maizzle.com/docs/introduction
+  - https://maizzle.com/docs/transformers/inline-css
+  - https://github.com/maizzle/framework
+limitations:
+  - browser preview is not real-client rendering proof
+  - framework output still requires structural and token validation
+  - project license is not inferred from third-party MIT licenses

@@ -1,0 +1,24 @@
+schema_version: 0.1.0
+source_id: REF-MJML-ENGINEERING
+title: MJML documentation and repository
+source_type: official
+source_kind: documentation
+canonical_url: https://documentation.mjml.io/
+repository: https://github.com/mjmlio/mjml
+current_activity: Version 5.4.0 verified from the npm registry on 2026-07-23.
+exact_paths_reviewed: [README.md, packages/mjml, documentation command-line and validation options]
+license: MIT
+license_evidence: https://github.com/mjmlio/mjml/blob/master/LICENSE
+pinned_commit: null
+last_verified: 2026-07-23
+verification_state: verified-fact
+relevant_capabilities: [responsive email compilation, Outlook conditional markup, component rendering]
+concepts_to_borrow: [strict compilation, email-specific component abstraction]
+content_not_to_copy: [project documentation prose, example campaign content]
+platform_assumptions: [Node.js build environment, final output remains HTML]
+known_issues: [generated markup must still be tested in target clients]
+security_risks: [includes and untrusted inputs can broaden file or content access]
+compatibility_risks: [compiler output does not guarantee every email client]
+adoption_decision:
+  status: adopt
+  rationale: Pin MJML 5.4.0 and disable includes for deterministic controlled HTML generation.

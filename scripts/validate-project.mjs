@@ -19,6 +19,8 @@ import { runBriefTests } from "./test-brief.mjs";
 import { runStrategyTests } from "./test-strategy.mjs";
 import { runDesignTests } from "./test-design.mjs";
 import { runContentTests } from "./test-content.mjs";
+import { runEngineeringTests } from "./test-email-engineering.mjs";
+import { runEngineeringAdapterTests } from "./test-email-engineering-adapters.mjs";
 import { runAdapterTests } from "./test-adapters.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -107,14 +109,16 @@ export function validateProject(root = defaultRoot) {
   return issues;
 }
 
-export function run(root = defaultRoot, all = false) {
+export async function run(root = defaultRoot, all = false) {
   if (all) {
     runFixtureTests(root);
     runBriefTests();
     runStrategyTests();
     runDesignTests();
     runContentTests();
+    await runEngineeringTests();
     runAdapterTests();
+    runEngineeringAdapterTests();
   }
   const issues = validateProject(root);
   if (issues.length) {
@@ -126,4 +130,4 @@ export function run(root = defaultRoot, all = false) {
   return 0;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = run(defaultRoot, process.argv.includes("--all"));
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) process.exitCode = await run(defaultRoot, process.argv.includes("--all"));
