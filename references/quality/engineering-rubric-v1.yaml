@@ -1,0 +1,82 @@
+schema_version: "0.1.0"
+rubric_id: "RUBRIC-ENGINEERING"
+domain: "engineering"
+version: 1
+criteria:
+  - criterion_id: "ENG-INTEGRITY"
+    required: true
+    question: "Are approved source identities hashes and persisted outputs reconstructed exactly?"
+    evidence_requirements:
+      - "Build Request Manifest and reconstructed hashes"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "build-request"
+      - "build-manifest"
+    required_evidence_roles:
+      - "build-manifest"
+    min_evidence: 1
+  - criterion_id: "ENG-LIQUID"
+    required: true
+    question: "Are Liquid context allowlist multiplicity and typed placements valid for Messaging?"
+    evidence_requirements:
+      - "Liquid profile tokens and placement checks"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "build-manifest"
+    required_evidence_roles:
+      - "build-manifest"
+    min_evidence: 1
+  - criterion_id: "ENG-HTML"
+    required: true
+    question: "Does the HTML retain email-safe tables mobile baseline and Outlook fallbacks?"
+    evidence_requirements:
+      - "compiled HTML structural checks"
+    allowed_severities:
+      - "warning"
+      - "blocking"
+    evidence_roles:
+      - "build-manifest"
+    required_evidence_roles:
+      - "build-manifest"
+    min_evidence: 1
+  - criterion_id: "ENG-ASSETS"
+    required: true
+    question: "Are image sources Alt Text destinations and HTTPS links exact and approved?"
+    evidence_requirements:
+      - "asset mapping Alt and link checks"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "engineering-assets"
+      - "build-manifest"
+    required_evidence_roles:
+      - "engineering-assets"
+      - "build-manifest"
+    min_evidence: 4
+  - criterion_id: "ENG-SIZE"
+    required: true
+    question: "Is output below hard platform limits with clipping risk explicitly reported?"
+    evidence_requirements:
+      - "byte counts and configured limits"
+    allowed_severities:
+      - "warning"
+      - "blocking"
+    evidence_roles:
+      - "build-manifest"
+    required_evidence_roles:
+      - "build-manifest"
+    min_evidence: 1
+  - criterion_id: "ENG-EVIDENCE"
+    required: true
+    question: "Are static compatibility claims separated from Shopify editor and live-client evidence?"
+    evidence_requirements:
+      - "known risks and external verification state"
+    allowed_severities:
+      - "warning"
+    evidence_roles:
+      - "build-manifest"
+    required_evidence_roles:
+      - "build-manifest"
+    min_evidence: 1

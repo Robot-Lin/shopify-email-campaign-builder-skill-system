@@ -4,28 +4,29 @@
 
 1. `planning/CURRENT_TASK.yaml`
 2. `planning/PROJECT_STATUS.md`
-3. `docs/DATA_CONTRACTS.md`
-4. `skills/edm-email-engineering/SKILL.md`
-5. `evals/engineering/results/`
+3. `skills/edm-email-quality-gate/SKILL.md`
+4. `evals/quality/reviews/codex-forward-eval.yaml`
+5. `fixtures/quality/scenarios/clean/output/qa-report.yaml`
 
 ## What happened
 
-Phase 6 selected MJML 5.4.0 and delivered a deterministic approved-artifact-to-Shopify-Messaging build. It generates inspectable MJML, compiler HTML, Liquid HTML, and safe preview plus a reconstructed hash manifest. Review hardening closed path traversal, forged manifest/output evidence, pre-QA overwrite, Alt/source drift, tracking-mode inconsistency, ineffective Liquid placement, unlocked URL mapping, physical junction escape, and missing semantic heading risks. No Shopify mutation, credentials, upload, send, or publish occurred.
+Phase 7 delivered a read-only final-prelaunch Quality Gate. It reconstructs Strategy, Copy, Design, and Engineering truth from locked artifacts; requires complete source-bound reviewer evidence; separates local QA, typed external evidence, and human approval; and blocks source/output tampering. Four release scenarios and twenty security/evidence probes pass. No Shopify mutation, credentials, upload, send, or publish occurred.
 
 ## Key decisions
 
-- `DEC-0008`: use exactly pinned MJML with opaque sentinels and allowlisted post-compile Messaging Liquid injection.
-- Shopify adaptation remains an independently validated module inside Engineering for the MVP, not a second triggerable business Skill.
-- Build Request locks Content, Design, and approved Engineering Asset Mapping by semantic SHA-256; output validation reconstructs expected bytes and the complete manifest.
-- Gate 4 remains human: Shopify editor verification and representative client tests are external evidence, not static-check claims.
+- A versioned `QA_PROFILE_CHECKS` registry defines required checks independently of execution results.
+- Production QA is isolated to `campaigns/<campaign-id>/`; calibration remains under `fixtures/quality/`.
+- Cross-field reviewer criteria enforce required evidence roles and minimum evidence counts.
+- Shopify editor and representative-client results require typed hash-bound evidence; campaign-owner approval remains a separate pending human gate.
+- Static preview HTML supports bounded local Design inspection but never claims live-client certification.
 
 ## Next task
 
-Create one Phase 7 batch task `P7-900`: finalize the severity/report contract, implement deterministic four-domain QA aggregation, calibrate specialized reviewer rubrics, and run four-scenario cross-platform regression. Do not change approved artifacts or begin Campaign Memory.
+Paused. Do not start Phase 8 until the user explicitly resumes. The next roadmap candidate is P8-001 Campaign Package initialization/versioning.
 
 ## Risks to carry forward
 
-- Treat Phase 6 static compatibility as baseline evidence only, not live-client certification.
-- Preserve exact Shopify Messaging context profiles; never import Theme, Notification, Flow, or Order Printer variables.
-- Native Claude Code runtime remains unavailable; preserve truthful semantic-simulation provenance.
-- Consider staged atomic artifact promotion only as bounded hardening; do not broaden Phase 7 into deployment automation.
+- Preserve native-agent versus calibration/simulation provenance.
+- Do not weaken campaign-package path boundaries or physical alias checks.
+- External evidence cannot be replaced by request self-reporting.
+- No single campaign QA result may become a Proven Pattern automatically.

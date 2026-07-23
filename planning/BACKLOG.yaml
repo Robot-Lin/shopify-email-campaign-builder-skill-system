@@ -211,3 +211,33 @@ items:
     priority: P0
     status: completed
     depends_on: []
+  - id: P7-900
+    title: Complete Phase 7 Quality Gate
+    phase: 7
+    priority: P0
+    status: completed
+    depends_on: [P6-006]
+  - id: P7-001
+    title: Finalize severity model and QA report schema
+    phase: 7
+    priority: P0
+    status: completed
+    depends_on: [P6-006]
+  - id: P7-002
+    title: Implement deterministic four-domain QA aggregation
+    phase: 7
+    priority: P0
+    status: completed
+    depends_on: [P7-001]
+  - id: P7-003
+    title: Add reviewer rubrics and calibration cases
+    phase: 7
+    priority: P0
+    status: completed
+    depends_on: [P7-002]
+  - id: P7-004
+    title: Run four-scenario cross-platform regression
+    phase: 7
+    priority: P0
+    status: completed
+    depends_on: [P7-003]

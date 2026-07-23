@@ -21,6 +21,7 @@ import { runDesignTests } from "./test-design.mjs";
 import { runContentTests } from "./test-content.mjs";
 import { runEngineeringTests } from "./test-email-engineering.mjs";
 import { runEngineeringAdapterTests } from "./test-email-engineering-adapters.mjs";
+import { runQualityTests } from "./test-quality-gate.mjs";
 import { runAdapterTests } from "./test-adapters.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -119,6 +120,7 @@ export async function run(root = defaultRoot, all = false) {
     await runEngineeringTests();
     runAdapterTests();
     runEngineeringAdapterTests();
+    await runQualityTests();
   }
   const issues = validateProject(root);
   if (issues.length) {

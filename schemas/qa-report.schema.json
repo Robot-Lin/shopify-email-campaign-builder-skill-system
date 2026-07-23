@@ -1,0 +1,517 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopify-email-builder.local/schemas/qa-report.schema.json",
+  "title": "Quality Gate Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "artifact_id",
+    "campaign_id",
+    "qa_run_id",
+    "request",
+    "started_at",
+    "completed_at",
+    "observed_inputs",
+    "check_executions",
+    "reviewer_reports",
+    "findings",
+    "domain_summaries",
+    "coverage",
+    "qa_outcome",
+    "gate4_readiness",
+    "human_gate",
+    "input_integrity",
+    "known_risks"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "artifact_type": {
+      "const": "qa-report"
+    },
+    "artifact_id": {
+      "type": "string",
+      "pattern": "^QA-REPORT-[A-Z0-9-]+$"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "qa_run_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "raw_sha256",
+        "request_id"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "raw_sha256": {
+          "$ref": "#/$defs/hash"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^QA-REQUEST-[A-Z0-9-]+$"
+        }
+      }
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "observed_inputs": {
+      "type": "array",
+      "minItems": 17,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "path",
+          "raw_sha256",
+          "identity_verified",
+          "unchanged"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "minLength": 3
+          },
+          "path": {
+            "$ref": "#/$defs/path"
+          },
+          "raw_sha256": {
+            "$ref": "#/$defs/hash"
+          },
+          "identity_verified": {
+            "type": "boolean"
+          },
+          "unchanged": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "check_executions": {
+      "type": "array",
+      "minItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check_id",
+          "domain",
+          "kind",
+          "required",
+          "runner_id",
+          "runner_version",
+          "status",
+          "exit_code",
+          "evidence_refs"
+        ],
+        "properties": {
+          "check_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "domain": {
+            "enum": [
+              "strategy",
+              "copy",
+              "design",
+              "engineering",
+              "integrity"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "deterministic",
+              "reviewer",
+              "external"
+            ]
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "runner_id": {
+            "type": "string",
+            "minLength": 3
+          },
+          "runner_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "fail",
+              "not-run",
+              "unavailable",
+              "error"
+            ]
+          },
+          "exit_code": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 2
+            }
+          }
+        }
+      }
+    },
+    "reviewer_reports": {
+      "type": "array",
+      "minItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "path",
+          "raw_sha256",
+          "schema_valid",
+          "rubric_complete",
+          "overall_valid"
+        ],
+        "properties": {
+          "domain": {
+            "enum": [
+              "strategy",
+              "copy",
+              "design",
+              "engineering"
+            ]
+          },
+          "path": {
+            "$ref": "#/$defs/path"
+          },
+          "raw_sha256": {
+            "$ref": "#/$defs/hash"
+          },
+          "schema_valid": {
+            "type": "boolean"
+          },
+          "rubric_complete": {
+            "type": "boolean"
+          },
+          "overall_valid": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "domain_summaries": {
+      "type": "array",
+      "minItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "required_checks",
+          "passed_checks",
+          "blocking_count",
+          "warning_count",
+          "advisory_count",
+          "outcome"
+        ],
+        "properties": {
+          "domain": {
+            "enum": [
+              "strategy",
+              "copy",
+              "design",
+              "engineering"
+            ]
+          },
+          "required_checks": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "passed_checks": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "blocking_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "warning_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "advisory_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "fail",
+              "incomplete"
+            ]
+          }
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_check_ids",
+        "executed_check_ids",
+        "missing_check_ids",
+        "expected_reviewer_domains",
+        "valid_reviewer_domains"
+      ],
+      "properties": {
+        "expected_check_ids": {
+          "type": "array",
+          "minItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "executed_check_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "missing_check_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string"
+          }
+        },
+        "expected_reviewer_domains": {
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "strategy",
+              "copy",
+              "design",
+              "engineering"
+            ]
+          }
+        },
+        "valid_reviewer_domains": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "strategy",
+              "copy",
+              "design",
+              "engineering"
+            ]
+          }
+        }
+      }
+    },
+    "qa_outcome": {
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "gate4_readiness": {
+      "enum": [
+        "blocked",
+        "pending-external-evidence",
+        "ready-for-human-decision"
+      ]
+    },
+    "human_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "gate_id",
+        "required",
+        "state",
+        "approved_by",
+        "approved_at"
+      ],
+      "properties": {
+        "gate_id": {
+          "const": "gate-4-shopify-code-launch"
+        },
+        "required": {
+          "const": true
+        },
+        "state": {
+          "const": "pending"
+        },
+        "approved_by": {
+          "type": "null"
+        },
+        "approved_at": {
+          "type": "null"
+        }
+      }
+    },
+    "input_integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "all_inputs_unchanged",
+        "checked_before_at",
+        "checked_after_at"
+      ],
+      "properties": {
+        "all_inputs_unchanged": {
+          "type": "boolean"
+        },
+        "checked_before_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "checked_after_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "known_risks": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 10
+      }
+    }
+  },
+  "$defs": {
+    "path": {
+      "type": "string",
+      "minLength": 3
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "finding_id",
+        "domain",
+        "source_type",
+        "source_ref",
+        "severity",
+        "code",
+        "message",
+        "evidence_refs",
+        "resolution_state",
+        "owner"
+      ],
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "pattern": "^QAF-[A-Z0-9-]+$"
+        },
+        "domain": {
+          "enum": [
+            "strategy",
+            "copy",
+            "design",
+            "engineering",
+            "integrity"
+          ]
+        },
+        "source_type": {
+          "enum": [
+            "deterministic-check",
+            "reviewer-criterion",
+            "integrity-check",
+            "external-verification"
+          ]
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 2
+        },
+        "severity": {
+          "enum": [
+            "blocking",
+            "warning",
+            "advisory"
+          ]
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^QA_[A-Z0-9_]+$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 8
+        },
+        "evidence_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "resolution_state": {
+          "enum": [
+            "open",
+            "resolved",
+            "accepted-risk"
+          ]
+        },
+        "owner": {
+          "enum": [
+            "strategy-owner",
+            "copy-owner",
+            "design-owner",
+            "engineering-owner",
+            "campaign-owner"
+          ]
+        }
+      }
+    }
+  }
+}

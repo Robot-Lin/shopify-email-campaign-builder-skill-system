@@ -1,0 +1,127 @@
+schema_version: "0.1.0"
+artifact_type: "qa-reviewer-report"
+report_id: "QA-REVIEW-DESIGN-CONFLICT-COPY"
+request_id: "QA-REQUEST-DESIGN-CONFLICT"
+qa_run_id: "summer-2026-p7-design-conflict"
+campaign_id: "summer-2026"
+domain: "copy"
+reviewer:
+  role: "copy-qa-reviewer"
+  implementation: "deterministic-calibration-fixture"
+execution:
+  started_at: "2026-07-23T14:00:00+08:00"
+  completed_at: "2026-07-23T14:00:00+08:00"
+  status: "completed"
+rubric:
+  rubric_id: "RUBRIC-COPY"
+  version: 1
+  path: "references/quality/copy-rubric-v1.yaml"
+  sha256: "8f03f6ac10d49f3cf985c21f15ffa71ed43a8e4c134c534757c2f66de69bcf44"
+observed_inputs:
+  - role: "strategy"
+    path: "fixtures/content/upstream/approved-strategy.yaml"
+    raw_sha256: "568517e32f4fcce9f4aa318f2ae22d4f54a59b90472d2a7389aa3b16440c6a6d"
+  - role: "directions"
+    path: "fixtures/content/upstream/approved-directions.yaml"
+    raw_sha256: "c57f8bbb222c646c69fb99af6e6a529405ff1b940ab2d4fbef647c80987a5554"
+  - role: "design"
+    path: "fixtures/quality/scenarios/design-conflict/mutated-design.yaml"
+    raw_sha256: "68909f0cbf7461f147b08e8764fe1285f68f2781461ec839bbb74ddc72f4cedb"
+  - role: "brand"
+    path: "fixtures/content/upstream/brand-context.yaml"
+    raw_sha256: "79273bf47ac08b8b9db873cd06cbcb1c79007ca802831dd93428067c9705f650"
+  - role: "offer"
+    path: "fixtures/content/upstream/offer-context.yaml"
+    raw_sha256: "de43d574096146273a78d515be3f82ee7210d3d13b2bf597d05096925d623e4d"
+  - role: "asset-contexts"
+    path: "fixtures/content/upstream/asset-contexts.yaml"
+    raw_sha256: "e79a4015666da89ed725915c7a8ab080e55bd31ef02d17d79eab04725c89825c"
+  - role: "content"
+    path: "fixtures/engineering/upstream/approved-content.yaml"
+    raw_sha256: "80dbfca8e3ecfdcfa35b2b63add9a63d7783820987c36c3d368207227506cac5"
+criteria:
+  - criterion_id: "CPY-INBOX"
+    required: true
+    result: "pass"
+    severity_if_failed: "warning"
+    evidence:
+      - evidence_id: "QAE-DESIGN-CONFLICT-CPY-INBOX-1"
+        source_path: "fixtures/engineering/upstream/approved-content.yaml"
+        locator_type: "json-path"
+        locator: "$.subject_line.text"
+        observation: "The Subject states the verified discount while Preview adds eligibility and deadline context."
+    rationale: "The cited locked fields jointly support the bounded CPY-INBOX assessment."
+  - criterion_id: "CPY-CLAIMS"
+    required: true
+    result: "pass"
+    severity_if_failed: "blocking"
+    evidence:
+      - evidence_id: "QAE-DESIGN-CONFLICT-CPY-CLAIMS-1"
+        source_path: "fixtures/engineering/upstream/approved-content.yaml"
+        locator_type: "json-path"
+        locator: "$.modules"
+        observation: "Each visible module carries approved Claim references bound by the Content contract."
+    rationale: "The cited locked fields jointly support the bounded CPY-CLAIMS assessment."
+  - criterion_id: "CPY-CTA"
+    required: true
+    result: "pass"
+    severity_if_failed: "blocking"
+    evidence:
+      - evidence_id: "QAE-DESIGN-CONFLICT-CPY-CTA-1"
+        source_path: "fixtures/engineering/upstream/approved-content.yaml"
+        locator_type: "json-path"
+        locator: "$.plain_text.primary_cta_label"
+        observation: "The visible and Plain Text primary action use the approved shopping intent."
+      - evidence_id: "QAE-DESIGN-CONFLICT-CPY-CTA-2"
+        source_path: "fixtures/engineering/upstream/approved-content.yaml"
+        locator_type: "json-path"
+        locator: "$.modules[0].cta_label"
+        observation: "The visible hero CTA uses the same approved shopping label as Plain Text."
+      - evidence_id: "QAE-DESIGN-CONFLICT-CPY-CTA-3"
+        source_path: "fixtures/engineering/upstream/approved-content.yaml"
+        locator_type: "json-path"
+        locator: "$.plain_text.destination_ref"
+        observation: "Plain Text binds the primary CTA to the approved eligible collection destination."
+    rationale: "The cited locked fields jointly support the bounded CPY-CTA assessment."
+  - criterion_id: "CPY-MOBILE"
+    required: true
+    result: "pass"
+    severity_if_failed: "warning"
+    evidence:
+      - evidence_id: "QAE-DESIGN-CONFLICT-CPY-MOBILE-1"
+        source_path: "fixtures/engineering/upstream/approved-content.yaml"
+        locator_type: "json-path"
+        locator: "$.modules"
+        observation: "Module copy remains within the approved mobile-oriented content budgets."
+    rationale: "The cited locked fields jointly support the bounded CPY-MOBILE assessment."
+  - criterion_id: "CPY-RESILIENCE"
+    required: true
+    result: "pass"
+    severity_if_failed: "blocking"
+    evidence:
+      - evidence_id: "QAE-DESIGN-CONFLICT-CPY-RESILIENCE-1"
+        source_path: "fixtures/engineering/upstream/approved-content.yaml"
+        locator_type: "json-path"
+        locator: "$.plain_text.sections"
+        observation: "Plain Text preserves the approved module order offer meaning action and footer requirements."
+    rationale: "The cited locked fields jointly support the bounded CPY-RESILIENCE assessment."
+  - criterion_id: "CPY-ETHICS"
+    required: true
+    result: "pass"
+    severity_if_failed: "blocking"
+    evidence:
+      - evidence_id: "QAE-DESIGN-CONFLICT-CPY-ETHICS-1"
+        source_path: "fixtures/engineering/upstream/approved-content.yaml"
+        locator_type: "json-path"
+        locator: "$.subject_line.claim_refs"
+        observation: "Inbox language is bound to the verified Offer Claim without invented scarcity."
+    rationale: "The cited locked fields jointly support the bounded CPY-ETHICS assessment."
+findings:
+  - "No copy blocker was found in this controlled calibration fixture."
+blocking_issues: []
+non_blocking_issues: []
+recommendations:
+  - "Keep Gate 4 pending until typed external evidence and human approval exist."
+mutation_observed: false
+confidence: "high"
+unresolved_questions: []

@@ -1,0 +1,119 @@
+schema_version: "0.1.0"
+artifact_type: "qa-reviewer-report"
+report_id: "QA-REVIEW-STRATEGY-DRIFT-STRATEGY"
+request_id: "QA-REQUEST-STRATEGY-DRIFT"
+qa_run_id: "summer-2026-p7-strategy-drift"
+campaign_id: "summer-2026"
+domain: "strategy"
+reviewer:
+  role: "strategy-qa-reviewer"
+  implementation: "deterministic-calibration-fixture"
+execution:
+  started_at: "2026-07-23T14:00:00+08:00"
+  completed_at: "2026-07-23T14:00:00+08:00"
+  status: "completed"
+rubric:
+  rubric_id: "RUBRIC-STRATEGY"
+  version: 1
+  path: "references/quality/strategy-rubric-v1.yaml"
+  sha256: "b59f1705ef87365dad50a36575f562300cf3b328be64aa90699b03b0df251ac8"
+observed_inputs:
+  - role: "brief"
+    path: "fixtures/strategy/upstream/approved-brief.yaml"
+    raw_sha256: "41ae6ac289a7f8c71590f8d1535a48d53a019283b4a3440407821c6fd46d3471"
+  - role: "brand"
+    path: "fixtures/content/upstream/brand-context.yaml"
+    raw_sha256: "79273bf47ac08b8b9db873cd06cbcb1c79007ca802831dd93428067c9705f650"
+  - role: "product"
+    path: "fixtures/brief/valid/product-context.yaml"
+    raw_sha256: "e6b45285552e3f7ec6321c250e78f913132473ab28a449716e52390bc68f911a"
+  - role: "customer"
+    path: "fixtures/brief/valid/customer-insight.yaml"
+    raw_sha256: "6b3d2fa0c1a00235de79f8bcd3f56c71f24dae1dec41a04a7b1a634efe9346c5"
+  - role: "offer"
+    path: "fixtures/content/upstream/offer-context.yaml"
+    raw_sha256: "de43d574096146273a78d515be3f82ee7210d3d13b2bf597d05096925d623e4d"
+  - role: "strategy"
+    path: "fixtures/quality/scenarios/strategy-drift/mutated-strategy.yaml"
+    raw_sha256: "42efa97cf9ef35301a220cb0a493bedc0ec9426fb0535516a602ca45ec10e0a9"
+  - role: "directions"
+    path: "fixtures/content/upstream/approved-directions.yaml"
+    raw_sha256: "c57f8bbb222c646c69fb99af6e6a529405ff1b940ab2d4fbef647c80987a5554"
+criteria:
+  - criterion_id: "STR-FOCUS"
+    required: true
+    result: "pass"
+    severity_if_failed: "blocking"
+    evidence:
+      - evidence_id: "QAE-STRATEGY-DRIFT-STR-FOCUS-1"
+        source_path: "fixtures/quality/scenarios/strategy-drift/mutated-strategy.yaml"
+        locator_type: "json-path"
+        locator: "$.locked_brief.goal"
+        observation: "The locked Strategy states one purchase goal and one primary CTA action."
+    rationale: "The cited locked fields jointly support the bounded STR-FOCUS assessment."
+  - criterion_id: "STR-AUDIENCE"
+    required: true
+    result: "fail"
+    severity_if_failed: "blocking"
+    evidence:
+      - evidence_id: "QAE-STRATEGY-DRIFT-STR-AUDIENCE-1"
+        source_path: "fixtures/strategy/upstream/approved-brief.yaml"
+        locator_type: "json-path"
+        locator: "$.customer_state"
+        observation: "Strategy audience conflicts with the approved campaign brief."
+    rationale: "Strategy audience conflicts with the approved campaign brief."
+  - criterion_id: "STR-OFFER"
+    required: true
+    result: "pass"
+    severity_if_failed: "blocking"
+    evidence:
+      - evidence_id: "QAE-STRATEGY-DRIFT-STR-OFFER-1"
+        source_path: "fixtures/content/upstream/offer-context.yaml"
+        locator_type: "json-path"
+        locator: "$.assertions"
+        observation: "The approved Offer contains explicit value eligibility terms redemption and timing assertions."
+    rationale: "The cited locked fields jointly support the bounded STR-OFFER assessment."
+  - criterion_id: "STR-OBJECTION"
+    required: true
+    result: "pass"
+    severity_if_failed: "warning"
+    evidence:
+      - evidence_id: "QAE-STRATEGY-DRIFT-STR-OBJECTION-1"
+        source_path: "fixtures/quality/scenarios/strategy-drift/mutated-strategy.yaml"
+        locator_type: "json-path"
+        locator: "$.primary_barrier.brief_objection"
+        observation: "The Strategy names qualification uncertainty as the primary barrier before action."
+      - evidence_id: "QAE-STRATEGY-DRIFT-STR-OBJECTION-2"
+        source_path: "fixtures/quality/scenarios/strategy-drift/mutated-strategy.yaml"
+        locator_type: "json-path"
+        locator: "$.argument_order[1].claim_refs"
+        observation: "The Offer step explicitly includes the eligibility Claim before the primary action."
+    rationale: "The cited locked fields jointly support the bounded STR-OBJECTION assessment."
+  - criterion_id: "STR-SEQUENCE"
+    required: true
+    result: "pass"
+    severity_if_failed: "warning"
+    evidence:
+      - evidence_id: "QAE-STRATEGY-DRIFT-STR-SEQUENCE-1"
+        source_path: "fixtures/quality/scenarios/strategy-drift/mutated-strategy.yaml"
+        locator_type: "json-path"
+        locator: "$.argument_order"
+        observation: "The argument sequence orders context offer proof objection treatment and action."
+    rationale: "The cited locked fields jointly support the bounded STR-SEQUENCE assessment."
+findings:
+  - "Strategy audience conflicts with the approved campaign brief."
+blocking_issues:
+  - finding_id: "QAF-STRATEGY-DRIFT-STRATEGY-001"
+    criterion_id: "STR-AUDIENCE"
+    severity: "blocking"
+    code: "QA_STRATEGY_UPSTREAM_DRIFT"
+    message: "Strategy audience conflicts with the approved campaign brief."
+    evidence_refs:
+      - "QAE-STRATEGY-DRIFT-STR-AUDIENCE-1"
+    resolution_state: "open"
+non_blocking_issues: []
+recommendations:
+  - "Keep Gate 4 pending until typed external evidence and human approval exist."
+mutation_observed: false
+confidence: "high"
+unresolved_questions: []

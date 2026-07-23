@@ -1,0 +1,8 @@
+schema_version: 0.1.0
+platform: claude-code
+canonical_skill: skills/edm-email-quality-gate
+discovery_target: .claude/skills/edm-email-quality-gate
+copy_mode: generated-copy
+business_logic_owner: canonical
+verified_source: references/provenance/anthropic-claude-skills.yaml
+last_verified: 2026-07-23

@@ -1,0 +1,83 @@
+schema_version: "0.1.0"
+rubric_id: "RUBRIC-COPY"
+domain: "copy"
+version: 1
+criteria:
+  - criterion_id: "CPY-INBOX"
+    required: true
+    question: "Do Subject and Preview complement each other and accurately frame the body?"
+    evidence_requirements:
+      - "Subject Preview and body Claims"
+    allowed_severities:
+      - "warning"
+      - "blocking"
+    evidence_roles:
+      - "content"
+    required_evidence_roles:
+      - "content"
+    min_evidence: 1
+  - criterion_id: "CPY-CLAIMS"
+    required: true
+    question: "Is every factual statement entailed by approved Claims without overpromising?"
+    evidence_requirements:
+      - "Claim references and visible copy"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "content"
+      - "strategy"
+    required_evidence_roles:
+      - "content"
+    min_evidence: 1
+  - criterion_id: "CPY-CTA"
+    required: true
+    question: "Is there one primary CTA whose label intent and destination agree?"
+    evidence_requirements:
+      - "visible CTA Plain Text CTA and destination"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "content"
+    required_evidence_roles:
+      - "content"
+    min_evidence: 3
+  - criterion_id: "CPY-MOBILE"
+    required: true
+    question: "Is the copy concise scannable and credible at mobile layout widths?"
+    evidence_requirements:
+      - "component budgets and module density"
+    allowed_severities:
+      - "warning"
+      - "blocking"
+    evidence_roles:
+      - "content"
+      - "design"
+    required_evidence_roles:
+      - "content"
+    min_evidence: 1
+  - criterion_id: "CPY-RESILIENCE"
+    required: true
+    question: "Do Alt Text Plain Text and Footer preserve meaning without images?"
+    evidence_requirements:
+      - "Alt Text Plain Text and Footer requirements"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "content"
+      - "asset-contexts"
+    required_evidence_roles:
+      - "content"
+    min_evidence: 1
+  - criterion_id: "CPY-ETHICS"
+    required: true
+    question: "Does the copy avoid false urgency deceptive scarcity and unsupported promises?"
+    evidence_requirements:
+      - "urgency language prohibitions and evidence"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "content"
+      - "offer"
+    required_evidence_roles:
+      - "content"
+    min_evidence: 1

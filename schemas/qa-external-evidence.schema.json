@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopify-email-builder.local/schemas/qa-external-evidence.schema.json",
+  "title": "QA External Evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "evidence_id",
+    "verification_id",
+    "campaign_id",
+    "qa_run_id",
+    "result",
+    "performed_at",
+    "performed_by",
+    "environment",
+    "observations",
+    "attachments"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "artifact_type": {
+      "const": "qa-external-evidence"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "^QA-EXTERNAL-[A-Z0-9-]+$"
+    },
+    "verification_id": {
+      "enum": [
+        "shopify-editor-validation",
+        "representative-client-rendering"
+      ]
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "qa_run_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "result": {
+      "enum": [
+        "passed",
+        "failed"
+      ]
+    },
+    "performed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "performed_by": {
+      "type": "string",
+      "minLength": 3
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 5
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 12
+      }
+    },
+    "attachments": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "raw_sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 3,
+            "pattern": "^(?![A-Za-z]:|/|~|.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+"
+          },
+          "raw_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

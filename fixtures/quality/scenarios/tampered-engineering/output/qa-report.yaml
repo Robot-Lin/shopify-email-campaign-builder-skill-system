@@ -1,0 +1,349 @@
+schema_version: "0.1.0"
+artifact_type: "qa-report"
+artifact_id: "QA-REPORT-SUMMER-2026-P7-TAMPERED-ENGINEERING"
+campaign_id: "summer-2026"
+qa_run_id: "summer-2026-p7-tampered-engineering"
+request:
+  path: "fixtures/quality/scenarios/tampered-engineering/qa-request.yaml"
+  raw_sha256: "cc003f731ffccaf148237e5462ac3c05eb6e15b1f7db1bf0da8e0099c667b874"
+  request_id: "QA-REQUEST-TAMPERED-ENGINEERING"
+started_at: "2026-07-23T14:00:00+08:00"
+completed_at: "2026-07-23T14:00:00+08:00"
+observed_inputs:
+  - role: "brief"
+    path: "fixtures/strategy/upstream/approved-brief.yaml"
+    raw_sha256: "41ae6ac289a7f8c71590f8d1535a48d53a019283b4a3440407821c6fd46d3471"
+    identity_verified: true
+    unchanged: true
+  - role: "brand"
+    path: "fixtures/content/upstream/brand-context.yaml"
+    raw_sha256: "79273bf47ac08b8b9db873cd06cbcb1c79007ca802831dd93428067c9705f650"
+    identity_verified: true
+    unchanged: true
+  - role: "product"
+    path: "fixtures/brief/valid/product-context.yaml"
+    raw_sha256: "e6b45285552e3f7ec6321c250e78f913132473ab28a449716e52390bc68f911a"
+    identity_verified: true
+    unchanged: true
+  - role: "customer"
+    path: "fixtures/brief/valid/customer-insight.yaml"
+    raw_sha256: "6b3d2fa0c1a00235de79f8bcd3f56c71f24dae1dec41a04a7b1a634efe9346c5"
+    identity_verified: true
+    unchanged: true
+  - role: "offer"
+    path: "fixtures/content/upstream/offer-context.yaml"
+    raw_sha256: "de43d574096146273a78d515be3f82ee7210d3d13b2bf597d05096925d623e4d"
+    identity_verified: true
+    unchanged: true
+  - role: "strategy"
+    path: "fixtures/content/upstream/approved-strategy.yaml"
+    raw_sha256: "568517e32f4fcce9f4aa318f2ae22d4f54a59b90472d2a7389aa3b16440c6a6d"
+    identity_verified: true
+    unchanged: true
+  - role: "directions"
+    path: "fixtures/content/upstream/approved-directions.yaml"
+    raw_sha256: "c57f8bbb222c646c69fb99af6e6a529405ff1b940ab2d4fbef647c80987a5554"
+    identity_verified: true
+    unchanged: true
+  - role: "design"
+    path: "fixtures/content/upstream/approved-design.yaml"
+    raw_sha256: "aee2d44004735101d91d0f0db29ef0150a755ad8e45ecff78a8a5153a51a6812"
+    identity_verified: true
+    unchanged: true
+  - role: "asset-contexts"
+    path: "fixtures/content/upstream/asset-contexts.yaml"
+    raw_sha256: "e79a4015666da89ed725915c7a8ab080e55bd31ef02d17d79eab04725c89825c"
+    identity_verified: true
+    unchanged: true
+  - role: "content"
+    path: "fixtures/engineering/upstream/approved-content.yaml"
+    raw_sha256: "80dbfca8e3ecfdcfa35b2b63add9a63d7783820987c36c3d368207227506cac5"
+    identity_verified: true
+    unchanged: true
+  - role: "engineering-assets"
+    path: "fixtures/engineering/upstream/engineering-assets.yaml"
+    raw_sha256: "5e45a30d5991a70d9e2c8244fcfdd96e567683974448df640fbc6b6a8e8423cb"
+    identity_verified: true
+    unchanged: true
+  - role: "build-request"
+    path: "fixtures/engineering/valid/build-request.yaml"
+    raw_sha256: "47611b36119ad6541c088968ad763b7b762f69b5b1f35ef4a61a2de95dbc0e7b"
+    identity_verified: true
+    unchanged: true
+  - role: "build-manifest"
+    path: "fixtures/engineering/valid/output/build-manifest.json"
+    raw_sha256: "eb5c2d943916999896d21d1e769064c95ebfdc4aed65ef1fb70d25ae8d8f6fa4"
+    identity_verified: true
+    unchanged: true
+  - role: "mjml"
+    path: "fixtures/engineering/valid/output/email.mjml"
+    raw_sha256: "c29729c6b03b46d7195bd7ccf855b6c5f8c52939b51823830dc73a83a68fb0f6"
+    identity_verified: true
+    unchanged: true
+  - role: "html"
+    path: "fixtures/engineering/valid/output/email.html"
+    raw_sha256: "f9cd76ab2c7ddc10aa34dd03c13143bf76ff012a2af8a890de150405cb0b1bf2"
+    identity_verified: true
+    unchanged: true
+  - role: "liquid-html"
+    path: "fixtures/quality/scenarios/tampered-engineering/tampered-email.html.liquid"
+    raw_sha256: "805ed70e07e3c4df2690cc6edd4a4c88302d34f2a7705c3bab2ebff947f82d11"
+    identity_verified: true
+    unchanged: true
+  - role: "preview-html"
+    path: "fixtures/engineering/valid/output/email.preview.html"
+    raw_sha256: "4770b53d95c34d2ca400894eccf002815887b2485eef43b281bc4a4666ed3d1c"
+    identity_verified: true
+    unchanged: true
+check_executions:
+  - check_id: "strategy-contract"
+    domain: "strategy"
+    kind: "deterministic"
+    required: true
+    runner_id: "strategy-contract"
+    runner_version: "0.1.0"
+    status: "pass"
+    exit_code: 0
+    evidence_refs:
+      - "fixtures/content/upstream/approved-strategy.yaml"
+  - check_id: "copy-contract"
+    domain: "copy"
+    kind: "deterministic"
+    required: true
+    runner_id: "copy-contract"
+    runner_version: "0.1.0"
+    status: "pass"
+    exit_code: 0
+    evidence_refs:
+      - "fixtures/engineering/upstream/approved-content.yaml"
+  - check_id: "design-contract"
+    domain: "design"
+    kind: "deterministic"
+    required: true
+    runner_id: "design-contract"
+    runner_version: "0.1.0"
+    status: "pass"
+    exit_code: 0
+    evidence_refs:
+      - "fixtures/content/upstream/approved-design.yaml"
+  - check_id: "engineering-reconstruction"
+    domain: "engineering"
+    kind: "deterministic"
+    required: true
+    runner_id: "engineering-reconstruction"
+    runner_version: "0.1.0"
+    status: "fail"
+    exit_code: 1
+    evidence_refs:
+      - "fixtures/engineering/valid/output/build-manifest.json"
+  - check_id: "strategy-reviewer"
+    domain: "strategy"
+    kind: "reviewer"
+    required: true
+    runner_id: "strategy-rubric-review"
+    runner_version: "1"
+    status: "pass"
+    exit_code: 0
+    evidence_refs:
+      - "fixtures/quality/scenarios/tampered-engineering/reviews/strategy-review.yaml"
+      - "references/quality/strategy-rubric-v1.yaml"
+  - check_id: "copy-reviewer"
+    domain: "copy"
+    kind: "reviewer"
+    required: true
+    runner_id: "copy-rubric-review"
+    runner_version: "1"
+    status: "pass"
+    exit_code: 0
+    evidence_refs:
+      - "fixtures/quality/scenarios/tampered-engineering/reviews/copy-review.yaml"
+      - "references/quality/copy-rubric-v1.yaml"
+  - check_id: "design-reviewer"
+    domain: "design"
+    kind: "reviewer"
+    required: true
+    runner_id: "design-rubric-review"
+    runner_version: "1"
+    status: "pass"
+    exit_code: 0
+    evidence_refs:
+      - "fixtures/quality/scenarios/tampered-engineering/reviews/design-review.yaml"
+      - "references/quality/design-rubric-v1.yaml"
+  - check_id: "engineering-reviewer"
+    domain: "engineering"
+    kind: "reviewer"
+    required: true
+    runner_id: "engineering-rubric-review"
+    runner_version: "1"
+    status: "pass"
+    exit_code: 0
+    evidence_refs:
+      - "fixtures/quality/scenarios/tampered-engineering/reviews/engineering-review.yaml"
+      - "references/quality/engineering-rubric-v1.yaml"
+  - check_id: "shopify-editor-validation"
+    domain: "integrity"
+    kind: "external"
+    required: false
+    runner_id: "shopify-editor-validation"
+    runner_version: "external-evidence-v1"
+    status: "not-run"
+    exit_code: null
+    evidence_refs:
+      - "qa-request:shopify-editor-validation"
+  - check_id: "representative-client-rendering"
+    domain: "engineering"
+    kind: "external"
+    required: false
+    runner_id: "representative-client-rendering"
+    runner_version: "external-evidence-v1"
+    status: "not-run"
+    exit_code: null
+    evidence_refs:
+      - "qa-request:representative-client-rendering"
+reviewer_reports:
+  - domain: "strategy"
+    path: "fixtures/quality/scenarios/tampered-engineering/reviews/strategy-review.yaml"
+    raw_sha256: "cf931c9235b1cd9d4159d804df8a45e01a766e51fe88de672724cec62bcaab95"
+    schema_valid: true
+    rubric_complete: true
+    overall_valid: true
+  - domain: "copy"
+    path: "fixtures/quality/scenarios/tampered-engineering/reviews/copy-review.yaml"
+    raw_sha256: "740d33b3f1d9982213b44f032115bd71e078382dac661a7ac90893c80bd955bf"
+    schema_valid: true
+    rubric_complete: true
+    overall_valid: true
+  - domain: "design"
+    path: "fixtures/quality/scenarios/tampered-engineering/reviews/design-review.yaml"
+    raw_sha256: "71203c522d2e898741b409e349321d80a3aee31c720b7db316df14764b2a3a24"
+    schema_valid: true
+    rubric_complete: true
+    overall_valid: true
+  - domain: "engineering"
+    path: "fixtures/quality/scenarios/tampered-engineering/reviews/engineering-review.yaml"
+    raw_sha256: "f08bef934fea5043cd163a58de6e9e235441abac3a285bddcdf3a0cc0341e695"
+    schema_valid: true
+    rubric_complete: true
+    overall_valid: true
+findings:
+  - finding_id: "QAF-SUMMER-2026-P7-TAMPERED-ENGINEERING-001"
+    domain: "engineering"
+    source_type: "deterministic-check"
+    source_ref: "engineering-reconstruction"
+    severity: "blocking"
+    code: "QA_ENGINEERING_OUTPUT_DRIFT"
+    message: "liquid-html differs from reconstructed output"
+    evidence_refs:
+      - "fixtures/quality/scenarios/tampered-engineering/tampered-email.html.liquid"
+    resolution_state: "open"
+    owner: "engineering-owner"
+  - finding_id: "QAF-SUMMER-2026-P7-TAMPERED-ENGINEERING-002"
+    domain: "engineering"
+    source_type: "reviewer-criterion"
+    source_ref: "ENG-INTEGRITY"
+    severity: "blocking"
+    code: "QA_ENGINEERING_OUTPUT_TAMPERED"
+    message: "Liquid HTML differs from the reconstructed approved build."
+    evidence_refs:
+      - "QAE-TAMPERED-ENGINEERING-ENG-INTEGRITY-1"
+    resolution_state: "open"
+    owner: "engineering-owner"
+  - finding_id: "QAF-SUMMER-2026-P7-TAMPERED-ENGINEERING-003"
+    domain: "integrity"
+    source_type: "external-verification"
+    source_ref: "shopify-editor-validation"
+    severity: "warning"
+    code: "QA_EXTERNAL_PENDING"
+    message: "External verification shopify-editor-validation is not-run."
+    evidence_refs:
+      - "qa-request:shopify-editor-validation"
+    resolution_state: "open"
+    owner: "campaign-owner"
+  - finding_id: "QAF-SUMMER-2026-P7-TAMPERED-ENGINEERING-004"
+    domain: "engineering"
+    source_type: "external-verification"
+    source_ref: "representative-client-rendering"
+    severity: "warning"
+    code: "QA_EXTERNAL_PENDING"
+    message: "External verification representative-client-rendering is not-run."
+    evidence_refs:
+      - "qa-request:representative-client-rendering"
+    resolution_state: "open"
+    owner: "engineering-owner"
+domain_summaries:
+  - domain: "strategy"
+    required_checks: 2
+    passed_checks: 2
+    blocking_count: 0
+    warning_count: 0
+    advisory_count: 0
+    outcome: "pass"
+  - domain: "copy"
+    required_checks: 2
+    passed_checks: 2
+    blocking_count: 0
+    warning_count: 0
+    advisory_count: 0
+    outcome: "pass"
+  - domain: "design"
+    required_checks: 2
+    passed_checks: 2
+    blocking_count: 0
+    warning_count: 0
+    advisory_count: 0
+    outcome: "pass"
+  - domain: "engineering"
+    required_checks: 2
+    passed_checks: 1
+    blocking_count: 2
+    warning_count: 1
+    advisory_count: 0
+    outcome: "fail"
+coverage:
+  expected_check_ids:
+    - "strategy-contract"
+    - "copy-contract"
+    - "design-contract"
+    - "engineering-reconstruction"
+    - "strategy-reviewer"
+    - "copy-reviewer"
+    - "design-reviewer"
+    - "engineering-reviewer"
+    - "shopify-editor-validation"
+    - "representative-client-rendering"
+  executed_check_ids:
+    - "strategy-contract"
+    - "copy-contract"
+    - "design-contract"
+    - "engineering-reconstruction"
+    - "strategy-reviewer"
+    - "copy-reviewer"
+    - "design-reviewer"
+    - "engineering-reviewer"
+    - "shopify-editor-validation"
+    - "representative-client-rendering"
+  missing_check_ids: []
+  expected_reviewer_domains:
+    - "strategy"
+    - "copy"
+    - "design"
+    - "engineering"
+  valid_reviewer_domains:
+    - "strategy"
+    - "copy"
+    - "design"
+    - "engineering"
+qa_outcome: "fail"
+gate4_readiness: "blocked"
+human_gate:
+  gate_id: "gate-4-shopify-code-launch"
+  required: true
+  state: "pending"
+  approved_by: null
+  approved_at: null
+input_integrity:
+  all_inputs_unchanged: true
+  checked_before_at: "2026-07-23T14:00:00+08:00"
+  checked_after_at: "2026-07-23T14:00:00+08:00"
+known_risks:
+  - "Static validators and local preview do not prove behavior in the live Shopify editor or representative email clients."

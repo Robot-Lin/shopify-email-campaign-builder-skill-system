@@ -1,0 +1,105 @@
+schema_version: "0.1.0"
+rubric_id: "RUBRIC-DESIGN"
+domain: "design"
+version: 1
+criteria:
+  - criterion_id: "DSG-FIRST-SCREEN"
+    required: true
+    question: "Can the first screen communicate value context and primary action within seconds?"
+    evidence_requirements:
+      - "first-screen modules Claims and CTA visibility"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "design"
+      - "preview-html"
+    required_evidence_roles:
+      - "design"
+      - "preview-html"
+    min_evidence: 3
+  - criterion_id: "DSG-HIERARCHY"
+    required: true
+    question: "Does visual hierarchy express the approved argument rather than equal-weight blocks?"
+    evidence_requirements:
+      - "module roles density and material hierarchy decisions"
+    allowed_severities:
+      - "warning"
+      - "blocking"
+    evidence_roles:
+      - "design"
+      - "preview-html"
+    required_evidence_roles:
+      - "design"
+      - "preview-html"
+    min_evidence: 2
+  - criterion_id: "DSG-BRAND"
+    required: true
+    question: "Are brand-specific visual and voice decisions observable rather than generic labels?"
+    evidence_requirements:
+      - "brand expression and anti-template evidence"
+    allowed_severities:
+      - "advisory"
+      - "warning"
+      - "blocking"
+    evidence_roles:
+      - "design"
+      - "brand"
+      - "preview-html"
+    required_evidence_roles:
+      - "design"
+      - "preview-html"
+    min_evidence: 2
+  - criterion_id: "DSG-IMAGE-OFF"
+    required: true
+    question: "Is essential meaning and action complete when images are unavailable?"
+    evidence_requirements:
+      - "image policies fallbacks and visible text"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "design"
+    required_evidence_roles:
+      - "design"
+    min_evidence: 1
+  - criterion_id: "DSG-MOBILE"
+    required: true
+    question: "Does mobile stacking preserve reading order meaning and usable CTA targets?"
+    evidence_requirements:
+      - "mobile order reflow and touch targets"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "design"
+    required_evidence_roles:
+      - "design"
+    min_evidence: 1
+  - criterion_id: "DSG-ACCESSIBILITY"
+    required: true
+    question: "Are contrast semantics Alt planning and dark-mode baseline explicitly safe?"
+    evidence_requirements:
+      - "contrast heading language Alt and dark-mode fields"
+    allowed_severities:
+      - "warning"
+      - "blocking"
+    evidence_roles:
+      - "design"
+      - "preview-html"
+    required_evidence_roles:
+      - "design"
+      - "preview-html"
+    min_evidence: 2
+  - criterion_id: "DSG-ANTI-TEMPLATE"
+    required: true
+    question: "Do material choices avoid generic hero plus repeated-card AI template structure?"
+    evidence_requirements:
+      - "material decisions and excluded patterns"
+    allowed_severities:
+      - "warning"
+      - "blocking"
+    evidence_roles:
+      - "design"
+      - "preview-html"
+    required_evidence_roles:
+      - "design"
+      - "preview-html"
+    min_evidence: 2

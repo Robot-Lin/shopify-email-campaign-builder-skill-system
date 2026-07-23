@@ -1,76 +1,75 @@
 schema_version: 0.1.0
-id: P6-900
-title: Complete Phase 6 Email Engineering
-phase: 6
-goal: Select and implement a deterministic email build pipeline from approved typed Content to inspectable source compiled HTML and Shopify Messaging Liquid with compatibility and token-preservation gates.
+id: P7-900
+title: Complete Phase 7 Quality Gate
+phase: 7
+goal: Aggregate Strategy Copy Design and Engineering evidence into a source-bound QA report with calibrated severity reviewer contracts cross-platform Evals and an explicit human release gate.
 in_scope:
-  - P6-001 framework comparison spike
-  - P6-002 framework ADR and deterministic build manifest
-  - P6-003 smallest controlled component set for promotional hero
-  - P6-004 compile preview size accessibility and client-risk checks
-  - P6-005 Shopify Messaging adapter with versioned variable allowlist
-  - P6-006 Liquid round-trip context-confusion and cross-platform evals
-  - independent Sub-agent release review
+  - P7-001 severity model QA request reviewer output and QA report contracts
+  - P7-002 deterministic four-domain QA aggregation
+  - P7-003 specialized reviewer rubrics and calibration cases
+  - P7-004 four release-scenario cross-platform regression
+  - canonical Quality Gate Skill and generated adapters
+  - independent Sub-agent blocking release review
 out_of_scope:
-  - campaign send publish or Shopify API mutation
-  - production credentials or live-store access
-  - visual screenshot claims for real Gmail Outlook or Apple Mail clients
-  - Phase 7 aggregated QA and Phase 8 Campaign Memory
+  - silent edits to approved Brief Strategy Design Content or Engineering output
+  - live Shopify editor or inbox-client certification
+  - campaign upload send publish or production credentials
+  - Phase 8 Campaign Memory implementation
 inputs:
-  - fixtures/content/valid/email-content.yaml
-  - fixtures/content/upstream/approved-design.yaml
-  - fixtures/content/upstream/asset-contexts.yaml
+  - planning/HANDOFF.md
   - docs/DATA_CONTRACTS.md
-  - references/provenance/shopify-messaging-custom-liquid.yaml
-expected_outputs:
-  - docs/decisions/ADR-0002-email-engineering-framework.md
-  - references/email-engineering/
-  - schemas/email-build-manifest.schema.json
-  - schemas/shopify-liquid-profile.schema.json
-  - fixtures/engineering/
-  - components/email/
+  - skills/edm-context-strategy/
+  - skills/edm-creative-design/
+  - skills/edm-copy-layout/
   - skills/edm-email-engineering/
-  - scripts/build-email.mjs
-  - scripts/validate-email-build.mjs
-  - scripts/test-email-engineering.mjs
-  - evals/engineering/
-  - adapters/claude-code/edm-email-engineering.yaml
-  - adapters/codex/edm-email-engineering.yaml
+  - fixtures/engineering/valid/build-request.yaml
+  - fixtures/engineering/valid/output/build-manifest.json
+expected_outputs:
+  - schemas/qa-request.schema.json
+  - schemas/qa-reviewer-report.schema.json
+  - schemas/qa-report.schema.json
+  - fixtures/quality/
+  - scripts/lib/quality-gate.mjs
+  - scripts/run-quality-gate.mjs
+  - scripts/validate-qa-report.mjs
+  - scripts/test-quality-gate.mjs
+  - skills/edm-email-quality-gate/
+  - adapters/claude-code/edm-email-quality-gate.yaml
+  - adapters/codex/edm-email-quality-gate.yaml
+  - evals/quality/
 acceptance_criteria:
-  - framework decision uses one identical fixture and current official evidence
-  - build rejects unapproved or hash-drifted Content and Design
-  - compiler produces deterministic email.mjml email.html email.html.liquid and build manifest
-  - Liquid sentinels and final tokens preserve exact multisets and locations
-  - only Shopify Messaging variables from the selected context profile are accepted
-  - Theme Notification Flow and Order Printer variables are rejected
-  - unsubscribe requirement size links images accessibility and compatibility baseline pass
-  - output is locally previewable without claiming real-client rendering proof
-  - Codex and Claude Code generated packages and eval provenance match canonical Skill
+  - QA request locks every reviewed artifact and reviewer report by exact SHA-256
+  - four domains execute against actual artifacts and cannot self-report a pass
+  - blocking warning advisory and manual-required states cannot be conflated
+  - deterministic and reviewer findings include source evidence resolution ownership and stable codes
+  - invalid or missing reviewer output cannot become a clean result
+  - QA never mutates approved artifacts and never authorizes upload send or publish
+  - Gate 4 remains pending until required human and external checks are explicitly completed
+  - four distinct release scenarios cover clean upstream drift design conflict and tampered Engineering output
+  - Codex and Claude Code packages share one canonical Skill and exact Eval provenance
   - independent Sub-agent review reports no blocking issue
 allowed_paths:
   - README.md
   - package.json
-  - package-lock.json
   - docs/
   - references/
   - schemas/
-  - fixtures/engineering/
-  - components/email/
-  - skills/edm-email-engineering/
+  - fixtures/quality/
+  - skills/edm-email-quality-gate/
   - scripts/
-  - evals/engineering/
+  - evals/quality/
   - adapters/
   - planning/
   - sessions/
 required_validation:
   - npm test
-  - node scripts/test-email-engineering.mjs
-  - node scripts/test-email-engineering-adapters.mjs
+  - node scripts/test-quality-gate.mjs
+  - node scripts/test-quality-gate-adapters.mjs
   - node scripts/validate-project.mjs --all
   - independent Sub-agent release review
   - changed-files and credential scan
 authorized_by: user
-authorized_at: "2026-07-23T11:20:00+08:00"
-started_at: "2026-07-23T11:20:00+08:00"
-completed_at: "2026-07-23T15:00:00+08:00"
+authorized_at: "2026-07-23T15:20:00+08:00"
+started_at: "2026-07-23T15:20:00+08:00"
 status: completed
+completed_at: "2026-07-23T17:45:00+08:00"

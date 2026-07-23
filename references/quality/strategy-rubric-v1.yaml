@@ -1,0 +1,74 @@
+schema_version: "0.1.0"
+rubric_id: "RUBRIC-STRATEGY"
+domain: "strategy"
+version: 1
+criteria:
+  - criterion_id: "STR-FOCUS"
+    required: true
+    question: "Does the campaign preserve one primary business goal and one coherent action?"
+    evidence_requirements:
+      - "goal and primary CTA fields"
+      - "argument sequence"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "strategy"
+    required_evidence_roles:
+      - "strategy"
+    min_evidence: 1
+  - criterion_id: "STR-AUDIENCE"
+    required: true
+    question: "Are audience customer state and awareness specific enough to guide the message?"
+    evidence_requirements:
+      - "locked audience"
+      - "awareness stage"
+      - "motivation"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "brief"
+      - "strategy"
+    required_evidence_roles:
+      - "brief"
+    min_evidence: 1
+  - criterion_id: "STR-OFFER"
+    required: true
+    question: "Is the Offer exact eligible time-bound and ordered without hidden conditions?"
+    evidence_requirements:
+      - "Offer assertions"
+      - "eligibility redemption terms and deadline"
+    allowed_severities:
+      - "blocking"
+    evidence_roles:
+      - "offer"
+      - "strategy"
+    required_evidence_roles:
+      - "offer"
+    min_evidence: 1
+  - criterion_id: "STR-OBJECTION"
+    required: true
+    question: "Does the argument address the primary obstacle with relevant proof or risk reversal?"
+    evidence_requirements:
+      - "objection proof and risk-reversal fields"
+    allowed_severities:
+      - "warning"
+      - "blocking"
+    evidence_roles:
+      - "strategy"
+    required_evidence_roles:
+      - "strategy"
+    min_evidence: 2
+  - criterion_id: "STR-SEQUENCE"
+    required: true
+    question: "Does the reasoning order match the audience state and lead naturally to the CTA?"
+    evidence_requirements:
+      - "argument sequence and Claim placement"
+    allowed_severities:
+      - "warning"
+      - "blocking"
+    evidence_roles:
+      - "strategy"
+      - "directions"
+    required_evidence_roles:
+      - "strategy"
+    min_evidence: 1

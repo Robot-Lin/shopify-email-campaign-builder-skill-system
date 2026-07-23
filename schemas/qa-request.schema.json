@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://shopify-email-builder.local/schemas/qa-request.schema.json",
+  "title": "Quality Gate Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_type",
+    "request_id",
+    "campaign_id",
+    "qa_run_id",
+    "created_at",
+    "target_stage",
+    "execution_context",
+    "mode",
+    "profile",
+    "inputs",
+    "reviewer_reports",
+    "external_verifications",
+    "output_path"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "artifact_type": {
+      "const": "qa-request"
+    },
+    "request_id": {
+      "type": "string",
+      "pattern": "^QA-REQUEST-[A-Z0-9-]+$"
+    },
+    "campaign_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "qa_run_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "target_stage": {
+      "const": "final-prelaunch"
+    },
+    "mode": {
+      "const": "read-only"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profile_id",
+        "version"
+      ],
+      "properties": {
+        "profile_id": {
+          "const": "QA-PROFILE-FINAL-PRELAUNCH"
+        },
+        "version": {
+          "const": 1
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 17,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/lockedFile"
+      }
+    },
+    "reviewer_reports": {
+      "type": "array",
+      "minItems": 4,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "domain",
+          "path",
+          "expected_raw_sha256"
+        ],
+        "properties": {
+          "domain": {
+            "enum": [
+              "strategy",
+              "copy",
+              "design",
+              "engineering"
+            ]
+          },
+          "path": {
+            "$ref": "#/$defs/path"
+          },
+          "expected_raw_sha256": {
+            "$ref": "#/$defs/hash"
+          }
+        }
+      }
+    },
+    "external_verifications": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "verification_id",
+          "required_for",
+          "state",
+          "evidence_artifact"
+        ],
+        "properties": {
+          "verification_id": {
+            "enum": [
+              "shopify-editor-validation",
+              "representative-client-rendering"
+            ]
+          },
+          "required_for": {
+            "const": "gate-4"
+          },
+          "state": {
+            "enum": [
+              "not-run",
+              "unavailable",
+              "passed",
+              "failed"
+            ]
+          },
+          "evidence_artifact": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/lockedEvidence"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "output_path": {
+      "$ref": "#/$defs/path"
+    },
+    "execution_context": {
+      "enum": [
+        "production",
+        "calibration"
+      ]
+    }
+  },
+  "$defs": {
+    "path": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^(?![A-Za-z]:|/|~|.*\\\\)(?!.*(?:^|/)\\.\\.(?:/|$)).+"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "lockedFile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "path",
+        "expected_raw_sha256"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "brief",
+            "brand",
+            "product",
+            "customer",
+            "offer",
+            "strategy",
+            "directions",
+            "design",
+            "asset-contexts",
+            "content",
+            "engineering-assets",
+            "build-request",
+            "build-manifest",
+            "mjml",
+            "html",
+            "liquid-html",
+            "preview-html"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "expected_raw_sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    },
+    "lockedEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "expected_raw_sha256"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "expected_raw_sha256": {
+          "$ref": "#/$defs/hash"
+        }
+      }
+    }
+  }
+}

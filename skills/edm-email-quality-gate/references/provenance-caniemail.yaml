@@ -1,0 +1,24 @@
+schema_version: 0.1.0
+source_id: REF-CAN-I-EMAIL-ENGINEERING
+title: Can I Email feature support tables
+source_type: community
+source_kind: documentation
+canonical_url: https://www.caniemail.com/
+repository: https://github.com/HTeuMeuLeu/caniemail
+current_activity: Feature pages verified on 2026-07-23.
+exact_paths_reviewed: [features/css-at-media, features/css-at-media-prefers-color-scheme, features/html-style]
+license: MIT
+license_evidence: https://github.com/HTeuMeuLeu/caniemail/blob/main/LICENSE
+pinned_commit: null
+last_verified: 2026-07-23
+verification_state: verified-fact
+relevant_capabilities: [email-client HTML and CSS compatibility evidence]
+concepts_to_borrow: [progressive enhancement, client-specific risk labels]
+content_not_to_copy: [support tables, site prose]
+platform_assumptions: [support varies by client version and account configuration]
+known_issues: [aggregated support percentages are not campaign-specific proof]
+security_risks: [none beyond normal external-source trust]
+compatibility_risks: [static tables can lag releases or omit configuration differences]
+adoption_decision:
+  status: adapt
+  rationale: Use as risk evidence and require representative live-client testing.

@@ -20,7 +20,10 @@
                     "build:email":  "node scripts/build-email.mjs --request fixtures/engineering/valid/build-request.yaml",
                     "test:engineering":  "node scripts/test-email-engineering.mjs",
                     "validate:engineering":  "node scripts/validate-email-build.mjs --request fixtures/engineering/valid/build-request.yaml --manifest fixtures/engineering/valid/output/build-manifest.json",
-                    "test:engineering-adapters":  "node scripts/test-email-engineering-adapters.mjs"
+                    "test:engineering-adapters":  "node scripts/test-email-engineering-adapters.mjs",
+                    "qa:email":  "node scripts/run-quality-gate.mjs --request fixtures/quality/scenarios/clean/qa-request.yaml",
+                    "validate:qa":  "node scripts/validate-qa-report.mjs --request fixtures/quality/scenarios/clean/qa-request.yaml --report fixtures/quality/scenarios/clean/output/qa-report.yaml",
+                    "test:quality":  "node scripts/test-quality-gate.mjs"
                 },
     "engines":  {
                     "node":  "\u003e=20"
